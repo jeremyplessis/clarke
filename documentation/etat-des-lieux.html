@@ -236,10 +236,10 @@
     <h2>🗺️ La carte des outils (aujourd'hui)</h2>
     <p>Pour gérer toute son activité, Cécile jongle aujourd'hui avec <strong>une dizaine d'outils</strong> qui ne se parlent pas entre eux :</p>
     <div class="grille-outils">
-      <div class="carte"><span class="emoji">🌐</span><h3><a href="https://cecileplessis.com">Site web</a></h3><p>Vitrine : prestations, blog, collections, témoignages, RDV</p><span class="type">WordPress</span></div>
-      <div class="carte"><span class="emoji">📋</span><h3><a href="https://www.fotostudio.io/fr">Fotostudio</a></h3><p>CRM, réservations, contrats, facturation, galeries</p><span class="type">SaaS photo</span></div>
+      <div class="carte"><span class="emoji">🌐</span><h3><a href="https://cecileplessis.com">Site web</a></h3><p>Vitrine : prestations, blog, collections, témoignages, RDV</p><span class="type"><a href="glossaire.html#wordpress">WordPress</a></span></div>
+      <div class="carte"><span class="emoji">📋</span><h3><a href="https://www.fotostudio.io/fr">Fotostudio</a></h3><p><a href="glossaire.html#crm">CRM</a>, réservations, contrats, facturation, galeries</p><span class="type"><a href="glossaire.html#saas">SaaS</a> photo</span></div>
       <div class="carte"><span class="emoji">📊</span><h3>Excel</h3><p>Comptabilité, suivi d'activité, gestion des charges</p><span class="type">Classeurs locaux</span></div>
-      <div class="carte"><span class="emoji">📈</span><h3><a href="https://github.com/jeremyplessis/kpi">KPI</a></h3><p>Suivi des demandes et calcul des indicateurs</p><span class="type">Appli maison Python/SQLite</span></div>
+      <div class="carte"><span class="emoji">📈</span><h3><a href="https://github.com/jeremyplessis/kpi">KPI</a></h3><p>Suivi des demandes et calcul des indicateurs</p><span class="type">Appli maison Python/<a href="glossaire.html#sqlite">SQLite</a></span></div>
       <div class="carte"><span class="emoji">🤳</span><h3>Instagram</h3><p>Présence et prospection sociale</p><span class="type">Réseau social</span></div>
       <div class="carte"><span class="emoji">👍</span><h3>Facebook</h3><p>Présence et prospection sociale</p><span class="type">Réseau social</span></div>
       <div class="carte"><span class="emoji">📌</span><h3>Pinterest</h3><p>Présence et prospection (visuels, collections)</p><span class="type">Réseau social</span></div>
@@ -332,7 +332,7 @@
       <h3>📊 Excel</h3>
       <p>Plusieurs classeurs servent de registre historique : comptabilité (recettes/dépenses au régime micro-fiscal), suivi d'activité et gestion des charges. Ces données alimentent les KPI mais demandent une saisie manuelle répétée.</p>
       <h3>📈 Outil KPI (github.com/jeremyplessis/kpi)</h3>
-      <p>Application personnalisée développée en interne (<strong>Python 3.13 / SQLite</strong>) : saisie du suivi des demandes, calcul des indicateurs, tableau de bord, import du classeur Excel d'origine. En cours de développement : export PDF et connecteur Google Analytics 4. Il remplace progressivement le classeur Excel de suivi.</p>
+      <p>Application personnalisée développée en interne (<strong>Python 3.13 / SQLite</strong>) : saisie du suivi des demandes, calcul des indicateurs, tableau de bord, import du classeur Excel d'origine. En cours de développement : export PDF et connecteur <a href="glossaire.html#ga4">Google Analytics 4</a>. Il remplace progressivement le classeur Excel de suivi.</p>
       <h3>🤳👍📌 Réseaux sociaux (Instagram, Facebook, Pinterest)</h3>
       <p>Canaux de visibilité et de prospection ; Pinterest valorise notamment les visuels et les collections artistiques.</p>
       <h3>🗓️ Metricool</h3>
@@ -350,7 +350,7 @@
       <p>L'ensemble fonctionne… mais la <strong>dispersion des outils rend la gestion quotidienne compliquée</strong> :</p>
     </div>
     <ol>
-      <li>🔀 <strong>Les données sont éparpillées</strong> : infos clients et finances réparties entre Fotostudio, Excel, KPI et le site, sans source unique de vérité.</li>
+      <li>🔀 <strong>Les données sont éparpillées</strong> : infos clients et finances réparties entre Fotostudio, Excel, KPI et le site, sans <a href="glossaire.html#source-verite">source unique de vérité</a>.</li>
       <li>⌨️ <strong>Trop de ressaisies</strong> : une même info (une demande, une séance, un paiement) est tapée plusieurs fois — temps perdu et risque d'erreur.</li>
       <li>🕶️ <strong>Pas de vue d'ensemble</strong> : aucun endroit où voir ensemble l'activité commerciale, la compta, les KPI et la communication.</li>
       <li>💸 <strong>Des abonnements qui s'additionnent</strong> : Fotostudio, Metricool, Canva, Claude Pro… parfois pour des besoins qui se recouvrent.</li>
@@ -360,7 +360,7 @@
     <details>
       <summary>🔎 Pour les curieux · le détail des risques techniques</summary>
       <ul>
-        <li>Fotostudio ne propose pas d'API publique documentée : les échanges automatiques avec cet outil sont fragiles (exports CSV, e-mails, saisie manuelle).</li>
+        <li>Fotostudio ne propose pas d'<a href="glossaire.html#api">API</a> publique documentée : les échanges automatiques avec cet outil sont fragiles (exports CSV, e-mails, saisie manuelle).</li>
         <li>Les API d'Instagram/Facebook/Pinterest restreignent la publication automatique depuis un outil tiers ; Metricool reste utile pour cela.</li>
         <li>Les classeurs Excel locaux ne disposent ni de sauvegarde automatisée ni de contrôle de cohérence ; l'outil KPI (SQLite) sauvegarde déjà la base, mais la donnée de référence reste double.</li>
         <li>Le site WordPress et les formulaires de contact ne sont pas interconnectés avec Fotostudio : les demandes arrivent par e-mail et doivent être recopiées.</li>
@@ -371,18 +371,18 @@
   <section>
     <h2>🎯 Ce qu'on veut : un outil unique qui bosse pour Cécile</h2>
     <div class="encadre but">
-      <p>Le but du projet : <strong>créer un outil unique</strong> qui couvre tous ces besoins et <strong>automatise au maximum le workflow</strong> — moins de saisie manuelle, plus de choses qui se font toutes seules ✨.</p>
+      <p>Le but du projet : <strong>créer un outil unique</strong> qui couvre tous ces besoins et <strong>automatise au maximum le <a href="glossaire.html#workflow">workflow</a></strong> — moins de saisie manuelle, plus de choses qui se font toutes seules ✨.</p>
     </div>
     <ul>
       <li>✅ <strong>Gestion clients et demandes</strong> : suivi des demandes entrantes (site, réseaux), CRM et historique client.</li>
       <li>✅ <strong>Planification</strong> : agenda des séances, réservations, rappels.</li>
       <li>✅ <strong>Comptabilité micro-entreprise</strong> : recettes, charges, régime micro-fiscal, exports pour la déclaration.</li>
-      <li>✅ <strong>Suivi d'activité et KPI</strong> : reprise des indicateurs existants de l'outil KPI, tableau de bord consolidé.</li>
+      <li>✅ <strong>Suivi d'activité et <a href="glossaire.html#kpi">KPI</a></strong> : reprise des indicateurs existants de l'outil KPI, tableau de bord consolidé.</li>
       <li>✅ <strong>Communication</strong> : planification des publications réseaux sociaux, statistiques d'audience, visuels.</li>
       <li>✅ <strong>Appui IA</strong> : un assistant IA intégré dans le quotidien.</li>
       <li>✅ <strong>Vitrine cohérente</strong> : en lien avec le site web existant (ou refonte intégrée, selon l'étude).</li>
     </ul>
-    <p>🤖 <strong>L'intégration d'un agent IA</strong>, 🔗 <strong>l'interconnexion des outils existants</strong>, ou les deux à la fois, constituent une <strong>piste sérieuse</strong> : faire en sorte que les étapes récurrentes s'enchaînent automatiquement, sans ressaisie :</p>
+    <p>🤖 <strong>L'intégration d'un <a href="glossaire.html#agent-ia">agent IA</a></strong>, 🔗 <strong>l'interconnexion des outils existants</strong>, ou les deux à la fois, constituent une <strong>piste sérieuse</strong> : faire en sorte que les étapes récurrentes s'enchaînent automatiquement, sans ressaisie :</p>
     <div class="schema">
       <div class="workflow">
         <span class="etape">📥 Demande</span><span class="sep">→</span>

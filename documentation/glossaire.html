@@ -83,6 +83,8 @@
   td:first-child { white-space: nowrap; font-weight: 700; }
   em { color: var(--vert); }
 
+  tr[id] { scroll-margin-top: 1.5rem; }
+
   footer {
     text-align: center;
     margin-top: 3rem;
@@ -110,26 +112,27 @@
     <table>
       <thead><tr><th>Terme</th><th>Ce que ça veut dire, simplement</th></tr></thead>
       <tbody>
-        <tr><td>🤖 Agent IA</td><td>Un assistant informatique capable de réaliser des tâches (rédiger, classer, automatiser) en suivant des consignes.</td></tr>
-        <tr><td>🔌 API</td><td>La « prise » par laquelle deux logiciels se parlent et échangent des données, sans intervention humaine.</td></tr>
-        <tr><td>🏠 Auto-hébergé / auto-hébergement</td><td>Un logiciel installé sur son propre serveur (à domicile par exemple) au lieu d'un service loué en ligne.</td></tr>
-        <tr><td>🗂️ CRM</td><td><em>Customer Relationship Management</em> — le carnet d'adresses enrichi de l'entreprise : coordonnées, demandes, séances et achats de chaque client·e.</td></tr>
-        <tr><td>📄 CSV</td><td>Format de fichier tableur universel (une ligne par enregistrement, colonnes séparées par des virgules) que presque tous les outils savent exporter et importer.</td></tr>
-        <tr><td>📊 GA4</td><td><em>Google Analytics 4</em> — l'outil de Google qui mesure la fréquentation d'un site web.</td></tr>
-        <tr><td>⚙️ Hub d'automatisation</td><td>Le chef d'orchestre qui fait se déclencher les actions les unes après les autres, automatiquement. Ici : n8n.</td></tr>
-        <tr><td>📈 KPI</td><td><em>Key Performance Indicator</em> — indicateur chiffré qui mesure la santé de l'activité (nombre de demandes, chiffre d'affaires, marge…).</td></tr>
-        <tr><td>🔗 MCP</td><td><em>Model Context Protocol</em> — protocole ouvert qui permet de brancher n'importe quel agent IA à des outils et des données, sans dépendre d'un fournisseur.</td></tr>
-        <tr><td>🧠 Mémoire (d'un agent IA)</td><td>Ce que l'agent garde en tête entre deux tâches : préférences, contexte, historique.</td></tr>
-        <tr><td>⚙️ n8n</td><td>Un outil libre de hub d'automatisation qui relie des centaines de services entre eux (site, tableurs, réseaux sociaux, IA…).</td></tr>
-        <tr><td>💬 Prompt</td><td>La consigne donnée à un agent IA pour obtenir une réponse ou déclencher une action.</td></tr>
-        <tr><td>🔒 RGPD</td><td><em>Règlement Général sur la Protection des Données</em> — la loi européenne qui encadre l'usage des données personnelles.</td></tr>
-        <tr><td>☁️ SaaS</td><td><em>Software as a Service</em> — logiciel en ligne loué par abonnement, utilisable dans un navigateur sans rien installer (ex. : Fotostudio, Canva, Metricool).</td></tr>
-        <tr><td>🕸️ Scraping</td><td>Lecture automatique d'une page web pour en extraire des données. Fragile, et souvent interdit par les conditions d'utilisation.</td></tr>
-        <tr><td>🎯 Source de vérité unique</td><td>Un seul endroit où la donnée de référence est stockée ; toutes les autres vues en découlent.</td></tr>
-        <tr><td>💽 SQLite</td><td>Une petite base de données rangée dans un fichier unique, sans serveur — simple à sauvegarder et à transporter.</td></tr>
-        <tr><td>🖥️ VPS</td><td><em>Virtual Private Server</em> — un serveur loué en ligne : une tranche de machine qui fait tourner vos logiciels 24 h/24.</td></tr>
-        <tr><td>📬 Webhook</td><td>Une notification automatique envoyée par un logiciel vers un autre quand un événement se produit (« une nouvelle demande vient d'arriver ! »).</td></tr>
-        <tr><td>🔁 Workflow</td><td>L'enchaînement des étapes d'un processus métier (ex. : demande → rendez-vous → séance → galerie → facturation).</td></tr>
+        <tr id="agent-ia"><td>🤖 Agent IA</td><td>Un assistant informatique capable de réaliser des tâches (rédiger, classer, automatiser) en suivant des consignes.</td></tr>
+        <tr id="api"><td>🔌 API</td><td>La « prise » par laquelle deux logiciels se parlent et échangent des données, sans intervention humaine.</td></tr>
+        <tr id="auto-hebergement"><td>🏠 Auto-hébergé / auto-hébergement</td><td>Un logiciel installé sur son propre serveur (à domicile par exemple) au lieu d'un service loué en ligne.</td></tr>
+        <tr id="crm"><td>🗂️ CRM</td><td><em>Customer Relationship Management</em> — le carnet d'adresses enrichi de l'entreprise : coordonnées, demandes, séances et achats de chaque client·e.</td></tr>
+        <tr id="csv"><td>📄 CSV</td><td>Format de fichier tableur universel (une ligne par enregistrement, colonnes séparées par des virgules) que presque tous les outils savent exporter et importer.</td></tr>
+        <tr id="ga4"><td>📊 GA4</td><td><em>Google Analytics 4</em> — l'outil de Google qui mesure la fréquentation d'un site web.</td></tr>
+        <tr id="hub-automatisation"><td>⚙️ Hub d'automatisation</td><td>Le chef d'orchestre qui fait se déclencher les actions les unes après les autres, automatiquement. Ici : n8n.</td></tr>
+        <tr id="kpi"><td>📈 KPI</td><td><em>Key Performance Indicator</em> — indicateur chiffré qui mesure la santé de l'activité (nombre de demandes, chiffre d'affaires, marge…).</td></tr>
+        <tr id="mcp"><td>🔗 MCP</td><td><em>Model Context Protocol</em> — protocole ouvert qui permet de brancher n'importe quel agent IA à des outils et des données, sans dépendre d'un fournisseur.</td></tr>
+        <tr id="memoire"><td>🧠 Mémoire (d'un agent IA)</td><td>Ce que l'agent garde en tête entre deux tâches : préférences, contexte, historique.</td></tr>
+        <tr id="n8n"><td>⚙️ n8n</td><td>Un outil libre de hub d'automatisation qui relie des centaines de services entre eux (site, tableurs, réseaux sociaux, IA…).</td></tr>
+        <tr id="prompt"><td>💬 Prompt</td><td>La consigne donnée à un agent IA pour obtenir une réponse ou déclencher une action.</td></tr>
+        <tr id="rgpd"><td>🔒 RGPD</td><td><em>Règlement Général sur la Protection des Données</em> — la loi européenne qui encadre l'usage des données personnelles.</td></tr>
+        <tr id="saas"><td>☁️ SaaS</td><td><em>Software as a Service</em> — logiciel en ligne loué par abonnement, utilisable dans un navigateur sans rien installer (ex. : Fotostudio, Canva, Metricool).</td></tr>
+        <tr id="scraping"><td>🕸️ Scraping</td><td>Lecture automatique d'une page web pour en extraire des données. Fragile, et souvent interdit par les conditions d'utilisation.</td></tr>
+        <tr id="source-verite"><td>🎯 Source de vérité unique</td><td>Un seul endroit où la donnée de référence est stockée ; toutes les autres vues en découlent.</td></tr>
+        <tr id="sqlite"><td>💽 SQLite</td><td>Une petite base de données rangée dans un fichier unique, sans serveur — simple à sauvegarder et à transporter.</td></tr>
+        <tr id="vps"><td>🖥️ VPS</td><td><em>Virtual Private Server</em> — un serveur loué en ligne : une tranche de machine qui fait tourner vos logiciels 24 h/24.</td></tr>
+        <tr id="webhook"><td>📬 Webhook</td><td>Une notification automatique envoyée par un logiciel vers un autre quand un événement se produit (« une nouvelle demande vient d'arriver ! »).</td></tr>
+        <tr id="workflow"><td>🔁 Workflow</td><td>L'enchaînement des étapes d'un processus métier (ex. : demande → rendez-vous → séance → galerie → facturation).</td></tr>
+      <tr id="wordpress"><td>🌐 WordPress</td><td>Le système le plus répandu pour créer des sites web : des pages assemblées avec des thèmes et des extensions, sans programmer.</td></tr>
       </tbody>
     </table>
   </section>

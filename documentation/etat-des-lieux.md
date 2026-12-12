@@ -19,10 +19,10 @@ Pour gérer toute son activité, Cécile jongle aujourd'hui avec **une dizaine d
 
 | Outil | À quoi ça sert | Type |
 |---|---|---|
-| 🌐 [cecileplessis.com](https://cecileplessis.com) | Vitrine : prestations, blog, collections, témoignages, prise de rendez-vous | Site WordPress |
-| 📋 [Fotostudio](https://www.fotostudio.io/fr) | CRM, réservations, contrats, facturation, galeries clients, bons cadeaux | SaaS photo |
+| 🌐 [cecileplessis.com](https://cecileplessis.com) | Vitrine : prestations, blog, collections, témoignages, prise de rendez-vous | Site [WordPress](glossaire.md#wordpress) |
+| 📋 [Fotostudio](https://www.fotostudio.io/fr) | [CRM](glossaire.md#crm), réservations, contrats, facturation, galeries clients, bons cadeaux | [SaaS](glossaire.md#saas) photo |
 | 📊 Excel | Comptabilité, suivi d'activité, gestion des charges | Classeurs locaux |
-| 📈 [KPI](https://github.com/jeremyplessis/kpi) | Suivi des demandes et calcul des indicateurs | Appli maison Python/SQLite |
+| 📈 [KPI](https://github.com/jeremyplessis/kpi) | Suivi des demandes et calcul des indicateurs | Appli maison Python/[SQLite](glossaire.md#sqlite) |
 | 🤳 Instagram | Présence et prospection sociale | Réseau social |
 | 👍 Facebook | Présence et prospection sociale | Réseau social |
 | 📌 Pinterest | Présence et prospection (visuels, collections) | Réseau social |
@@ -66,7 +66,7 @@ flowchart LR
 
 **📊 Excel** — plusieurs classeurs servent de registre historique : comptabilité (recettes/dépenses au régime micro-fiscal), suivi d'activité et gestion des charges. Ces données alimentent les KPI mais demandent une saisie manuelle répétée.
 
-**📈 Outil KPI (github.com/jeremyplessis/kpi)** — application personnalisée développée en interne (**Python 3.13 / SQLite**) : saisie du suivi des demandes, calcul des indicateurs, tableau de bord, import du classeur Excel d'origine. En cours de développement : export PDF et connecteur Google Analytics 4. Il remplace progressivement le classeur Excel de suivi.
+**📈 Outil KPI (github.com/jeremyplessis/kpi)** — application personnalisée développée en interne (**Python 3.13 / SQLite**) : saisie du suivi des demandes, calcul des indicateurs, tableau de bord, import du classeur Excel d'origine. En cours de développement : export PDF et connecteur [Google Analytics 4](glossaire.md#ga4). Il remplace progressivement le classeur Excel de suivi.
 
 **🤳👍📌 Réseaux sociaux (Instagram, Facebook, Pinterest)** — canaux de visibilité et de prospection ; Pinterest valorise notamment les visuels et les collections artistiques.
 
@@ -82,7 +82,7 @@ flowchart LR
 
 L'ensemble fonctionne… mais la **dispersion des outils rend la gestion quotidienne compliquée** :
 
-1. 🔀 **Les données sont éparpillées** : infos clients et finances réparties entre Fotostudio, Excel, KPI et le site, sans source unique de vérité.
+1. 🔀 **Les données sont éparpillées** : infos clients et finances réparties entre Fotostudio, Excel, KPI et le site, sans [source unique de vérité](glossaire.md#source-verite).
 2. ⌨️ **Trop de ressaisies** : une même info (une demande, une séance, un paiement) est tapée plusieurs fois — temps perdu et risque d'erreur.
 3. 🕶️ **Pas de vue d'ensemble** : aucun endroit où voir ensemble l'activité commerciale, la compta, les KPI et la communication.
 4. 💸 **Des abonnements qui s'additionnent** : Fotostudio, Metricool, Canva, Claude Pro… parfois pour des besoins qui se recouvrent.
@@ -92,7 +92,7 @@ L'ensemble fonctionne… mais la **dispersion des outils rend la gestion quotidi
 <details>
 <summary>🔎 Pour les curieux · le détail des risques techniques</summary>
 
-- Fotostudio ne propose pas d'API publique documentée : les échanges automatiques avec cet outil sont fragiles (exports CSV, e-mails, saisie manuelle).
+- Fotostudio ne propose pas d'[API](glossaire.md#api) publique documentée : les échanges automatiques avec cet outil sont fragiles (exports CSV, e-mails, saisie manuelle).
 - Les API d'Instagram/Facebook/Pinterest restreignent la publication automatique depuis un outil tiers ; Metricool reste utile pour cela.
 - Les classeurs Excel locaux ne disposent ni de sauvegarde automatisée ni de contrôle de cohérence ; l'outil KPI (SQLite) sauvegarde déjà la base, mais la donnée de référence reste double.
 - Le site WordPress et les formulaires de contact ne sont pas interconnectés avec Fotostudio : les demandes arrivent par e-mail et doivent être recopiées.
@@ -101,17 +101,17 @@ L'ensemble fonctionne… mais la **dispersion des outils rend la gestion quotidi
 
 ## 🎯 Ce qu'on veut : un outil unique qui bosse pour Cécile
 
-Le but du projet : **créer un outil unique** qui couvre tous ces besoins et **automatise au maximum le workflow** — moins de saisie manuelle, plus de choses qui se font toutes seules ✨.
+Le but du projet : **créer un outil unique** qui couvre tous ces besoins et **automatise au maximum le [workflow](glossaire.md#workflow)** — moins de saisie manuelle, plus de choses qui se font toutes seules ✨.
 
 - ✅ **Gestion clients et demandes** : suivi des demandes entrantes (site, réseaux), CRM et historique client.
 - ✅ **Planification** : agenda des séances, réservations, rappels.
 - ✅ **Comptabilité micro-entreprise** : recettes, charges, régime micro-fiscal, exports pour la déclaration.
-- ✅ **Suivi d'activité et KPI** : reprise des indicateurs existants de l'outil KPI, tableau de bord consolidé.
+- ✅ **Suivi d'activité et [KPI](glossaire.md#kpi)** : reprise des indicateurs existants de l'outil KPI, tableau de bord consolidé.
 - ✅ **Communication** : planification des publications réseaux sociaux, statistiques d'audience, visuels.
 - ✅ **Appui IA** : un assistant IA intégré dans le quotidien.
 - ✅ **Vitrine cohérente** : en lien avec le site web existant (ou refonte intégrée, selon l'étude).
 
-🤖 **L'intégration d'un agent IA**, 🔗 **l'interconnexion des outils existants**, ou les deux à la fois, constituent une **piste sérieuse** : faire en sorte que les étapes récurrentes (demande → rendez-vous → séance → galerie → facturation → suivi) s'enchaînent automatiquement, sans ressaisie.
+🤖 **L'intégration d'un [agent IA](glossaire.md#agent-ia)**, 🔗 **l'interconnexion des outils existants**, ou les deux à la fois, constituent une **piste sérieuse** : faire en sorte que les étapes récurrentes (demande → rendez-vous → séance → galerie → facturation → suivi) s'enchaînent automatiquement, sans ressaisie.
 
 <details>
 <summary>🔎 Pour les curieux · workflow actuel cible</summary>

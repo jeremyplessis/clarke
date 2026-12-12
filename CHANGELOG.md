@@ -1,5 +1,11 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 10:17
+
+- Ancres ajoutées dans le glossaire (md : balises `<a id>` ; HTML : `id` sur chaque ligne du tableau) + nouveau terme **WordPress** (22 termes au total).
+- Liens hypertexte ajoutés depuis les documents vers les entrées du glossaire : première occurrence de chaque terme technique liée dans l'état des lieux et l'étude technique (md + HTML) — SaaS, API, CRM, KPI, VPS, RGPD, webhook, MCP, n8n, workflow, agent IA, prompt, mémoire, SQLite, GA4, CSV, source de vérité unique, WordPress, auto-hébergement, hub d'automatisation.
+- AGENTS.md : la règle glossaire précise la liaison hypertexte de la première occurrence.
+
 ## Le 12/12/2026 à 10:14
 
 - Création du glossaire partagé `documentation/glossaire.md` + version HTML : 21 termes techniques définis en langage courant (SaaS, API, CRM, KPI, VPS, RGPD, webhook, MCP, n8n, etc.), dans le style du projet (ton léger, émoticônes).
