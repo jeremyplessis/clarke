@@ -45,6 +45,7 @@ Pour gérer toute son activité, Cécile jongle aujourd'hui avec **une petite do
 | 🗓️ Metricool | Programmation et stats des publications sur Google My Business et Pinterest uniquement | SaaS |
 | 🤖 Claude Pro | Assistant IA au quotidien : rédaction, analyse, appui | SaaS IA |
 | 🎨 [Canva](https://www.canva.com/fr_fr/) (abonnement en cours) | Création des visuels et supports de communication | SaaS création |
+| 📝 Word | Mémorisation des réponses rédigées par Claude — impression et conservation papier sur le bureau | Traitement de texte local |
 
 Et voici comment tout ce petit monde s'articule (ou plutôt… cohabite 😅) :
 
@@ -64,7 +65,8 @@ flowchart LR
         foto["📋 Fotostudio<br/>CRM · RDV · galeries"]
         excel["📊 Excel<br/>compta · charges"]
         kpi["📈 KPI<br/>suivi · indicateurs"]
-        metr["🗓️ Metricool<br/>program. réseaux"]
+        metr["🗓️ Metricool<br/>GMB · Pinterest"]
+        word["📝 Word<br/>réponses Claude imprimées"]
     end
     clients --> site
     clients --> insta & fb & pin & gmb
@@ -96,6 +98,8 @@ flowchart LR
 **🤖 Claude (Pro)** — assistant IA utilisé au quotidien pour la rédaction (posts, newsletters, réponses clients), l'analyse et l'appui administratif.
 
 **🎨 Canva** — création des visuels de communication (posts réseaux sociaux, supports imprimés, éléments graphiques), abonnement en cours.
+
+**📝 Word** — mémorisation des réponses rédigées par l'assistant IA (Claude) : Cécile copie les textes utiles dans Word, les imprime et les conserve sur papier sur son bureau. Une mémoire « physique » des meilleures réponses 🤖➡️📄.
 
 </details>
 

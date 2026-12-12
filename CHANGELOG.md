@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 18:15
+
+- État des lieux (md + HTML) : ajout de **Word** dans la carte des outils — Cécile y mémorise les réponses rédigées par Claude, les imprime et les conserve sur papier sur son bureau (mémoire physique des meilleures réponses IA).
+
 ## Le 12/12/2026 à 18:10
 
 - État des lieux (md + HTML) : précision sur l'usage de **Metricool** — utilisé uniquement pour **Google My Business et Pinterest**, pas pour Instagram ni Facebook (tableau, schéma Mermaid/SVG et repli de détail corrigés).
