@@ -11,9 +11,16 @@ Une grosse journée de lancement du projet 🚀 : l'état des lieux du système 
 - 🗺️ **Planification de la migration C→B** créée : 5 jalons, 5 à 10 mois, 300 à 1 050 € de réalisation, 300 à 600 €/an ensuite.
 - 📐 **AGENTS.md** consolidé : style de rédaction, replis, glossaire, écosystème matériel, hébergement, connecteurs MCP, tâches planifiées, agent IA interchangeable, équipe de réalisation, commits à chaque étape.
 - 📝 **CHANGELOG mis en forme** : résumé + détails en repli, puis passage à **une entrée maximum par jour** (résumé de 20 lignes maximum, détails horodatés en repli).
+- ✍️ **Premières fiches d'entretien remplies** avec Cécile : échauffement (semaine type, saison mariages, origine des demandes) et fiche A « Attirer » (story Instagram cartes de Noël, workflow Canva/Photoshop/Instagram) — md + HTML.
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 23:02 · Fiches échauffement et A remplies avec Cécile
+
+- `echauffement.md` (+ HTML) : réponses de Cécile intégrées — semaine type sans régularité (articulée autour des séances), semaine en pleine saison mariages (25 h de traitement, visionnage à 1 mois et demi), origine des 10 dernières demandes (formulaire de contact, site trouvé via Google), bonne/mauvaise semaine.
+- `fiche-a.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Attirer » — story Instagram cartes de Noël (vidéo sapin + visuel carte cadeau), workflow multi-outils (Claude → Canva → Photoshop → Photos → Instagram) avec programmation manuelle à 7:00, douleur : trop d'étapes et impossibilité de programmer des stories avec liens, priorité **S** (bloquant).
+- Corrections orthographe : « Canva », « Photoshop », « Instagram », « Google », « Quelques jours se sont passés ».
 
 ### 22:45 · Une entrée maximum par jour
 
