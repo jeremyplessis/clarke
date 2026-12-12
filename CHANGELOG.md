@@ -1,5 +1,16 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 22:30
+
+Nouvelle règle de contribution au CHANGELOG : toujours relire `CHANGELOG.md` juste avant d'écrire, le fichier pouvant être modifié par d'autres outils entre deux de nos modifications.
+
+<details>
+<summary>🔎 Le détail des changements</summary>
+
+- AGENTS.md (section « Suivi des changements ») : **relire `CHANGELOG.md` juste avant d'écrire dedans** — le fichier peut être accédé et modifié par d'autres outils entre deux de nos modifications ; ne jamais repartir d'une version en cache ou en mémoire.
+
+</details>
+
 ## Le 12/12/2026 à 22:25
 
 Mise en forme du CHANGELOG : chaque entrée commence par une phrase de résumé (50 mots maximum), sa liste de détails est masquée dans un repli, et l'ordre chronologique décroissant est corrigé (l'entrée 18:41 était passée sous les entrées 18:04 à 18:25). Même structure dans la version HTML.
