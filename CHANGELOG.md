@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 18:04
+
+- État des lieux (md + HTML) : ajout de **Google My Business** dans la carte des outils — fiche d'établissement Google (visibilité Google Maps, recherche locale, avis clients) ajoutée au tableau des outils, au schéma Mermaid et au repli de détail.
+
 ## Le 12/12/2026 à 18:41
 
 - Étude technique (md + HTML) : prise en compte de l'hébergement **OVH mutualisé** et de **Thrive Architect** — nouvelle hypothèse « Site web existant » dans le repli des hypothèses (le serveur mutualisé ne peut pas héberger le hub ni l'outil sur mesure, qui auront leur propre serveur) ; piste A : le site reste à l'identique, rien à migrer ; piste B : l'outil unique aura son propre serveur et un nouveau point faible (refonte éventuelle du site = reconstituer les pages Thrive Architect).

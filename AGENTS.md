@@ -39,6 +39,7 @@ La solution retenue doit être **parfaitement compatible Apple** (macOS / iOS) :
 - Le **site WordPress** (cecileplessis.com) est **hébergé chez OVH sur un serveur mutualisé** et sa mise en page est assurée par **Thrive Architect** (extension WordPress de construction de pages visuelle).
 - **Fotostudio** et le **site WordPress** disposent de **connecteurs MCP**, utilisables pour automatiser des tâches.
 - **Gmail** est utilisé par Fotostudio pour envoyer les messages mis en forme par ses soins ; lorsqu'un message client arrive sur Gmail, il est **automatiquement repris dans Fotostudio** et **rattaché au dossier** du prospect / client.
+- **Google My Business** est utilisé pour la fiche établissement : visibilité sur Google Maps et la recherche locale, gestion des avis clients.
 
 ## Tâches planifiées
 

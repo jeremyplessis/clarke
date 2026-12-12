@@ -40,6 +40,7 @@ Pour gérer toute son activité, Cécile jongle aujourd'hui avec **une petite do
 | 🤳 Instagram | Présence et prospection sociale | Réseau social |
 | 👍 Facebook | Présence et prospection sociale | Réseau social |
 | 📌 Pinterest | Présence et prospection (visuels, collections) | Réseau social |
+| 📍 Google My Business | Fiche établissement : visibilité sur Google Maps et recherche locale, avis clients | Fiche d'établissement Google |
 | 📧 Gmail | Échanges de mails avec les client·es et prospects ; utilisé par Fotostudio pour envoyer ses messages mis en forme | Webmail |
 | 🗓️ Metricool | Programmation et stats des publications | SaaS |
 | 🤖 Claude Pro | Assistant IA au quotidien : rédaction, analyse, appui | SaaS IA |
@@ -57,6 +58,7 @@ flowchart LR
         insta["🤳 Instagram"]
         fb["👍 Facebook"]
         pin["📌 Pinterest"]
+        gmb["📍 Google My Business"]
     end
     subgraph gestion["🗂️ Gestion (sans lien entre eux)"]
         foto["📋 Fotostudio<br/>CRM · RDV · galeries"]
@@ -65,7 +67,7 @@ flowchart LR
         metr["🗓️ Metricool<br/>program. réseaux"]
     end
     clients --> site
-    clients --> insta & fb & pin
+    clients --> insta & fb & pin & gmb
     metr -.-> insta & fb & pin
     clients -. "demandes" .-> foto
     foto -. "ressaisie 😩" .-> excel
@@ -84,6 +86,8 @@ flowchart LR
 **📈 Outil KPI (github.com/jeremyplessis/kpi)** — application personnalisée développée en interne (**Python 3.13 / SQLite**) : saisie du suivi des demandes, calcul des indicateurs, tableau de bord, import du classeur Excel d'origine. En cours de développement : export PDF et connecteur [Google Analytics 4](glossaire.md#ga4). Il remplace progressivement le classeur Excel de suivi.
 
 **🤳👍📌 Réseaux sociaux (Instagram, Facebook, Pinterest)** — canaux de visibilité et de prospection ; Pinterest valorise notamment les visuels et les collections artistiques.
+
+**📍 Google My Business** — fiche d'établissement Google : visibilité sur **Google Maps** et dans la recherche locale (« photographe Cahors »), gestion des **avis clients**, publication d'actualités et de photos. Essentiel pour le référencement local autour de Cahors.
 
 **📧 Gmail** — boîte mail des échanges avec les client·es et prospects. Gmail est relié à Fotostudio : les messages mis en forme par Fotostudio partent par Gmail, et chaque message client arrivant sur Gmail est automatiquement repris dans Fotostudio et rattaché au dossier du prospect ou du client 🤝.
 
