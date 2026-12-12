@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 18:25
+
+- État des lieux (md + HTML) : nouveau besoin ajouté à la cible — l'outil devra **maintenir le référencement naturel (SEO) du site Internet à jour**. Nouveau terme « SEO / référencement naturel » ajouté au glossaire (md + HTML, 25 termes au total), lié depuis l'état des lieux.
+
 ## Le 12/12/2026 à 18:20
 
 - État des lieux (md + HTML) : ajout des **clients lourds de retouche photo** dans la carte des outils — DesignCraft, Lightroom, Photoshop, Evoto, Photomecanic, XnConvert (installés sur le Mac Studio, « labo photo » local non remis en cause par la refonte).

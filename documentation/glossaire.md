@@ -22,6 +22,7 @@
 | 🔒 <a id="rgpd"></a>**RGPD** | *Règlement Général sur la Protection des Données* — la loi européenne qui encadre l'usage des données personnelles. |
 | ☁️ <a id="saas"></a>**SaaS** | *Software as a Service* — logiciel en ligne loué par abonnement, utilisable dans un navigateur sans rien installer (ex. : Fotostudio, Canva, Metricool). |
 | 🕸️ <a id="scraping"></a>**Scraping** | Lecture automatique d'une page web pour en extraire des données. Fragile, et souvent interdit par les conditions d'utilisation. |
+| 🔍 <a id="seo"></a>**SEO / référencement naturel** | *Search Engine Optimization* — l'ensemble des techniques qui font qu'un site apparaît en bonne position dans les résultats de Google : qualité du contenu, performance technique, vitesse de chargement, liens entrants… |
 | 🎯 <a id="source-verite"></a>**Source de vérité unique** | Un seul endroit où la donnée de référence est stockée ; toutes les autres vues en découlent. |
 | 💽 <a id="sqlite"></a>**SQLite** | Une petite base de données rangée dans un fichier unique, sans serveur — simple à sauvegarder et à transporter. |
 | 🧱 <a id="thrive-architect"></a>**Thrive Architect** | L'extension WordPress avec laquelle Cécile met en page son site : on compose chaque page par blocs visuels, sans coder. |
