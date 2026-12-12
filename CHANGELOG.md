@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 18:20
+
+- État des lieux (md + HTML) : ajout des **clients lourds de retouche photo** dans la carte des outils — DesignCraft, Lightroom, Photoshop, Evoto, Photomecanic, XnConvert (installés sur le Mac Studio, « labo photo » local non remis en cause par la refonte).
+
 ## Le 12/12/2026 à 18:15
 
 - État des lieux (md + HTML) : ajout de **Word** dans la carte des outils — Cécile y mémorise les réponses rédigées par Claude, les imprime et les conserve sur papier sur son bureau (mémoire physique des meilleures réponses IA).

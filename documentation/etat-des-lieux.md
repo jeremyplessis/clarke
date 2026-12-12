@@ -46,6 +46,7 @@ Pour gérer toute son activité, Cécile jongle aujourd'hui avec **une petite do
 | 🤖 Claude Pro | Assistant IA au quotidien : rédaction, analyse, appui | SaaS IA |
 | 🎨 [Canva](https://www.canva.com/fr_fr/) (abonnement en cours) | Création des visuels et supports de communication | SaaS création |
 | 📝 Word | Mémorisation des réponses rédigées par Claude — impression et conservation papier sur le bureau | Traitement de texte local |
+| 🖌️ Retouche photo (clients lourds) | DesignCraft, Lightroom, Photoshop, Evoto, Photomecanic, XnConvert — traitement et retouche des photos sur le Mac Studio | Logiciels locaux (Mac) |
 
 Et voici comment tout ce petit monde s'articule (ou plutôt… cohabite 😅) :
 
@@ -100,6 +101,8 @@ flowchart LR
 **🎨 Canva** — création des visuels de communication (posts réseaux sociaux, supports imprimés, éléments graphiques), abonnement en cours.
 
 **📝 Word** — mémorisation des réponses rédigées par l'assistant IA (Claude) : Cécile copie les textes utiles dans Word, les imprime et les conserve sur papier sur son bureau. Une mémoire « physique » des meilleures réponses 🤖➡️📄.
+
+**🖌️ Logiciels de retouche photo (clients lourds sur Mac Studio)** — toute la chaîne de post-traitement installée localement : **Adobe Lightroom** et **Adobe Photoshop** (retouche avancée), **Evoto** (sélection et tri de photos par IA), **Photomecanic** (ingestion et renommage rapide des RAW), **XnConvert** (conversion et traitement par lots), **DesignCraft** (mise en page et création graphique). Ces outils restent indispensables au métier de photographe et ne sont pas remis en cause par la refonte du SI — ils constituent le « labo photo » local 🖥️📸.
 
 </details>
 
