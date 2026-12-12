@@ -16,6 +16,10 @@ Une grosse journée de lancement du projet 🚀 : l'état des lieux du système 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
 
+### 23:10 · Metricool en version gratuite
+
+- État des lieux (md + HTML) : précision ajoutée — l'abonnement Metricool actuel est la **version gratuite** (1 marque), mentionnée dans le tableau des outils et le paragraphe détaillé.
+
 ### 23:02 · Fiches échauffement et A remplies avec Cécile
 
 - `echauffement.md` (+ HTML) : réponses de Cécile intégrées — semaine type sans régularité (articulée autour des séances), semaine en pleine saison mariages (25 h de traitement, visionnage à 1 mois et demi), origine des 10 dernières demandes (formulaire de contact, site trouvé via Google), bonne/mauvaise semaine.
