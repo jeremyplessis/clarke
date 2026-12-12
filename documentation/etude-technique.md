@@ -140,6 +140,7 @@ flowchart LR
 - 🚧 **Limites des API réseaux sociaux** : Metricool pourrait devoir être conservé malgré tout.
 - ⚠️ **Risque de sous-estimation** : c'est le scénario le plus coûteux du projet.
 - 🌐 **Site vitrine sur serveur mutualisé OVH** : l'outil unique devra avoir son propre hébergement (VPS ou serveur dédié) ; et si le site est refondu, il faudra reconstituer les pages composées avec Thrive Architect.
+- ⚖️ **Normes légales de facturation à respecter** : en micro-entreprise, Cécile est soumise à des obligations précises — mentions obligatoires sur chaque facture, numérotation séquentielle sans trou, TVA en franchise de base, archivage légal des factures 10 ans, etc. L'outil sur mesure devra les implémenter **et les maintenir à jour** au fil des évolutions réglementaires, sous peine de non-conformité (voir le repli ci-dessous).
 
 ### 💶 Estimations
 
@@ -163,6 +164,21 @@ flowchart LR
 | Canva (visuels, conservé) | ~120 € |
 | Domaine | ~15 € |
 | **Total** | **≈ 600 – 1 000 €/an** |
+
+</details>
+
+<details>
+<summary>⚖️ Pour les curieux · les normes légales de facturation à prendre en compte (piste B)</summary>
+
+Pour une activité en **micro-entreprise** (régime de Cécile), la facturation est encadrée :
+
+- **Mentions obligatoires** sur chaque facture : identité de l'entreprise (nom, adresse, SIRET), numéro de facture, date, désignation des prestations, prix HT, taux de TVA applicable (ou mention « TVA non applicable, art. 293 B du CGI » en franchise de base), conditions de règlement, pénalités de retard.
+- **Numérotation séquentielle** des factures, sans trou ni doublon.
+- **TVA en franchise de base** tant que le chiffre d'affaires reste sous les seuils (91 900 € de ventes de marchandises / 36 800 € de prestations de services en 2026) — à surveiller et à basculer si dépassement.
+- **Archivage légal** des factures pendant **10 ans**.
+- **Facturation électronique** : obligation progressive de recevoir des factures électroniques (septembre 2026 pour les grandes entreprises, étendu ensuite aux TPE/micro-entreprises) — l'outil devra pouvoir importer/exporter dans un format conforme.
+
+👉 Conséquence pour la piste B : le module facturation de l'outil sur mesure devra embarquer ces règles **et les faire évoluer** avec la réglementation, ce qui ajoute du périmètre et une responsabilité juridique.
 
 </details>
 

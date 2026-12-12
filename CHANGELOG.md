@@ -16,6 +16,10 @@ Une grosse journée de lancement du projet 🚀 : l'état des lieux du système 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
 
+### 23:15 · Normes légales de facturation — piste B
+
+- Étude technique (md + HTML) : la piste B (outil unique sur mesure) mentionne désormais explicitement les **normes légales de facturation** applicables en micro-entreprise — nouveau point faible ⚖️ + repli détaillé (mentions obligatoires, numérotation séquentielle, TVA franchise de base, archivage 10 ans, facturation électronique progressive).
+
 ### 23:10 · Metricool en version gratuite
 
 - État des lieux (md + HTML) : précision ajoutée — l'abonnement Metricool actuel est la **version gratuite** (1 marque), mentionnée dans le tableau des outils et le paragraphe détaillé.
