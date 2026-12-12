@@ -20,12 +20,7 @@ Chaque fiche remplie donnera directement un **cas d'utilisation minimal** : nom,
 
 ## 🌤️ Échauffement (10 min) — poser le terrain
 
-À poser en début de première session, réponses notées ci-dessous :
-
-- « Décris-moi une **semaine type** en ce moment. » → *…*
-- « Et une semaine en **pleine saison mariages** 🤍 ? » → *…*
-- « Sur les **10 dernières demandes**, elles venaient d'où ? » → *…*
-- « C'est quoi une **bonne semaine** pour toi ? Une mauvaise ? » → *…*
+👉 Les questions d'échauffement à poser en début de première session sont dans leur propre fiche : [fiches-cas-utilisation/echauffement.md](fiches-cas-utilisation/echauffement.md).
 
 ## 🃏 La fiche type
 
@@ -74,180 +69,30 @@ flowchart LR
     L["L · Tâches récurrentes & planifiées"]
 ```
 
-### A · Attirer — réseaux sociaux, vitrine
+### 🗂️ Les fiches à remplir (une par page)
 
-*Amorces : « Comment décides-tu de ce que tu publies ? Raconte-moi la dernière publication, de l'idée au post. »*
+Chaque moment du métier a sa **fiche à part**, plus pratique à remplir pendant l'entretien :
 
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
+| Fiche | Moment | Lien |
+|---|---|---|
+| A | Attirer — réseaux sociaux, vitrine | [fiche-a](fiches-cas-utilisation/fiche-a.md) |
+| B | Demande entrante | [fiche-b](fiches-cas-utilisation/fiche-b.md) |
+| C | Qualifier, devis, rendez-vous | [fiche-c](fiches-cas-utilisation/fiche-c.md) |
+| D | Contrat et acompte | [fiche-d](fiches-cas-utilisation/fiche-d.md) |
+| E | Séance — préparation, déplacement | [fiche-e](fiches-cas-utilisation/fiche-e.md) |
+| F | Post-traitement et galerie | [fiche-f](fiches-cas-utilisation/fiche-f.md) |
+| G | Facturation et paiement — relances, impayés | [fiche-g](fiches-cas-utilisation/fiche-g.md) |
+| H | Comptabilité, charges, déclarations | [fiche-h](fiches-cas-utilisation/fiche-h.md) |
+| I | Fidélisation — relances, anniversaires, newsletter | [fiche-i](fiches-cas-utilisation/fiche-i.md) |
+| J | Photographie artistique — collections, expositions, ventes | [fiche-j](fiches-cas-utilisation/fiche-j.md) |
+| K | Pilotage et [KPI](glossaire.md#kpi) | [fiche-k](fiches-cas-utilisation/fiche-k.md) |
+| L | Tâches récurrentes et planifiées | [fiche-l](fiches-cas-utilisation/fiche-l.md) |
 
-### B · Demande entrante — site, réseaux, recommandation, bon cadeau
-
-*Amorces : « Raconte-moi la dernière demande reçue. Comment est-elle arrivée ? Qu'as-tu fait dans l'heure qui a suivi ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
-
-### C · Qualifier, devis, rendez-vous
-
-*Amorces : « Comment passes-tu d'une demande à un RDV confirmé ? Qui relance qui ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
-
-### D · Contrat et acompte
-
-*Amorces : « Raconte-moi le dernier contrat signé. Et le dernier acompte encaissé ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
-
-### E · Séance — préparation, déplacement
-
-*Amorces : « La veille d'une séance, tu prépares quoi ? Le jour J, tu vérifies quoi, dans quel ordre ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
-
-### F · Post-traitement et galerie — livraison, choix photos
-
-*Amorces : « Après une séance, raconte-moi tout ce qui se passe jusqu'à la livraison. Combien de temps prend chaque étape ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
-
-### G · Facturation et paiement — relances, impayés
-
-*Amorces : « Raconte-moi la dernière facture envoyée. Et la dernière fois qu'un client a traîné pour payer ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
-
-### H · Comptabilité, charges, déclarations
-
-*Amorces : « À quoi ressemble ta fin de mois comptable ? Et le trimestre, pour la déclaration ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
-
-### I · Fidélisation — relances, anniversaires, newsletter, bons cadeaux
-
-*Amorces : « Quand recontacterais-tu une cliente photographiée à la naissance de son bébé ? Comment t'y prends-tu aujourd'hui ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
-
-### J · Photographie artistique — collections, expositions, ventes d'œuvres
-
-*Amorces : « Comment prépares-tu une exposition ? Comment se passe une vente d'œuvre ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
-
-### K · Pilotage et [KPI](glossaire.md#kpi)
-
-*Amorces : « Qu'est-ce que tu regardes pour savoir si ça va ? Combien de temps avant d'avoir la réponse ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
-
-### L · Tâches récurrentes et planifiées
-
-*Amorces : « Qu'est-ce que tu refais chaque semaine / chaque mois sans réfléchir ? Qu'est-ce que tu oublies régulièrement ? »*
-
-- 🎬 Déclencheur : *…*
-- 🛤️ Aujourd'hui : *…*
-- 😩 Ce qui coince : *…*
-- ✅ Réglé si : *…*
-- 🤖 Tout seul : *…*
-- 📊 Fréquence : *…*
-- 🖥️📱 Où : *…*
-- 🌪️ Exceptions : *…*
-- 🏷️ Priorité : *…*
+> 📚 Toutes les fiches sont indexées dans [fiches-cas-utilisation/index.md](fiches-cas-utilisation/index.md).
 
 ## 🧰 Questions transverses (en fin d'entretien)
 
-- 🚫 **Anti-buts** : « Qu'est-ce qui te ferait dire que l'outil est raté, même s'il fonctionne ? » → *…*
-- 🔔 **Notifications** : où et comment veux-tu être alertée (mail, iPhone, récap quotidien…) ? → *…*
-- 💾 **Données** : quoi conserver, combien de temps (compta), quoi exporter ? → *…*
-- 🗓️ **Saisonnalité** : quel est ton calendrier fort / creux ? → *…*
+👉 Les questions transverses (anti-buts, notifications, données, saisonnalité) sont dans leur propre fiche : [fiches-cas-utilisation/questions-transverses.md](fiches-cas-utilisation/questions-transverses.md).
 
 ## 📦 Ce qu'on fera des fiches remplies
 

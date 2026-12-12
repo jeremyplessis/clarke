@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 13:42
+
+- Recueil des cas d'utilisation : les parties à compléter sont sorties du guide d'entretien dans un sous-dossier dédié **`documentation/fiches-cas-utilisation/`** (30 fichiers, md + HTML chacun) — `index.md` (schéma des moments A–L + table des liens), `echauffement.md`, `questions-transverses.md` et les 12 fiches `fiche-a.md` à `fiche-l.md`, chacune avec sa trame à remplir (déclencheur, étapes, douleurs, version minimale, automatisation, fréquence, appareil, exceptions, priorité S/C/W/Won't) et ses amorces. Le guide `cas-utilisation-entretien.md` (+ HTML) conserve l'intro, les règles d'or, la fiche type et pointe désormais vers les fiches individuelles.
+
 ## Le 12/12/2026 à 13:38
 
 - Étude technique (md + HTML) : nouveau repli « abonnement chat vs API agent — tarifs décembre 2026 » détaillant la différence entre l'abonnement conversationnel (Mistral Le Chat Pro 14,99 €/mois, Claude Pro ~20 $, ChatGPT Plus ~20 $, Gemini Advanced 21,99 €) et l'API agent facturée au token (Claude Haiku 5.5 / Mistral Small 4 / GPT-4o-mini ≈ 1 €/an à l'usage prévu, Sonnet ≈ 35 €/an, Opus ≈ 70 €/an). Poste « API IA » de la piste C revu à ≈ 20–400 €/an (marge haute), total annuel piste C ajusté à ≈ 750–1 400 €/an (md + HTML de l'étude technique et de la migration C→B). Nouveau terme « token » ajouté au glossaire (md + HTML).
