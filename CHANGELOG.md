@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 17:45
+
+- Consignation de l'hébergement du site : **OVH, serveur mutualisé**, et de la mise en page réalisée avec **Thrive Architect** (extension WordPress de construction de pages) — AGENTS.md (section « Intégrations existantes ») et état des lieux (md + HTML). Deux nouveaux termes au glossaire (md + HTML) : **hébergement mutualisé** et **Thrive Architect** (24 termes au total), liés depuis l'état des lieux.
+
 ## Le 12/12/2026 à 13:44
 
 - Étude technique (md + HTML) : ajout des replis « détail des coûts annuels » pour les pistes **A** (≈ 900–1 300 €/an : Fotostudio, Metricool, Canva, Claude Pro, API IA, hub Activepieces gratuit, VPS, domaine) et **B** (≈ 600–1 000 €/an : hébergement, stockage galeries, API IA, Claude Pro, Metricool si conservé, Canva, domaine) — la piste C en avait déjà un. Estimation annuelle de la piste A ajustée en conséquence (900 à 1 300 €/an, comparatif mis à jour).

@@ -75,7 +75,7 @@ flowchart LR
 <details>
 <summary>🔎 Pour les curieux · le détail de chaque outil</summary>
 
-**🌐 Site web (cecileplessis.com)** — vitrine métier sous **WordPress** : pages prestations (mariage, famille, grossesse, nouveau-né), blog, collections artistiques, témoignages et formulaires de prise de rendez-vous. C'est le point d'entrée principal des prospects, mais son contenu n'est pas relié aux outils de gestion. Lui aussi dispose d'un connecteur MCP, utilisable pour automatiser des tâches (publications, mises à jour de contenus).
+**🌐 Site web (cecileplessis.com)** — vitrine métier sous **WordPress** : pages prestations (mariage, famille, grossesse, nouveau-né), blog, collections artistiques, témoignages et formulaires de prise de rendez-vous. Le site est hébergé chez **OVH** sur un serveur [mutualisé](glossaire.md#hebergement-mutualise), et sa mise en page est réalisée avec l'extension [Thrive Architect](glossaire.md#thrive-architect). C'est le point d'entrée principal des prospects, mais son contenu n'est pas relié aux outils de gestion. Lui aussi dispose d'un connecteur MCP, utilisable pour automatiser des tâches (publications, mises à jour de contenus).
 
 **📋 Fotostudio** — plateforme SaaS dédiée aux photographes : CRM clients, calendrier et réservations en ligne, contrats, facturation, galeries photo livrées aux clients, bons cadeaux, newsletters. C'est l'outil métier le plus complet, mais il n'est pas connecté aux tableaux de suivi ni au site. Il dispose d'un **connecteur [MCP](glossaire.md#mcp)**, qui permet de le piloter depuis un agent IA.
 

@@ -11,6 +11,7 @@
 | 🗂️ <a id="crm"></a>**CRM** | *Customer Relationship Management* — le carnet d'adresses enrichi de l'entreprise : coordonnées, demandes, séances et achats de chaque client·e. |
 | 📄 <a id="csv"></a>**CSV** | Format de fichier tableur universel (une ligne par enregistrement, colonnes séparées par des virgules) que presque tous les outils savent exporter et importer. |
 | 📊 <a id="ga4"></a>**GA4** | *Google Analytics 4* — l'outil de Google qui mesure la fréquentation d'un site web. |
+| 🏢 <a id="hebergement-mutualise"></a>**Hébergement mutualisé** | Louer une petite part d'un serveur partagé avec plein d'autres sites (ici chez OVH) : très abordable, mais on ne contrôle ni la machine ni ses réglages. |
 | ⚙️ <a id="hub-automatisation"></a>**Hub d'automatisation** | Le chef d'orchestre qui fait se déclencher les actions les unes après les autres, automatiquement. Ici : Activepieces. |
 | 📈 <a id="kpi"></a>**KPI** | *Key Performance Indicator* — indicateur chiffré qui mesure la santé de l'activité (nombre de demandes, chiffre d'affaires, marge…). |
 | 🔗 <a id="mcp"></a>**MCP** | *Model Context Protocol* — protocole ouvert qui permet de brancher n'importe quel agent IA à des outils et des données, sans dépendre d'un fournisseur. Fotostudio et le site WordPress disposent déjà d'un connecteur MCP. |
@@ -23,6 +24,7 @@
 | 🕸️ <a id="scraping"></a>**Scraping** | Lecture automatique d'une page web pour en extraire des données. Fragile, et souvent interdit par les conditions d'utilisation. |
 | 🎯 <a id="source-verite"></a>**Source de vérité unique** | Un seul endroit où la donnée de référence est stockée ; toutes les autres vues en découlent. |
 | 💽 <a id="sqlite"></a>**SQLite** | Une petite base de données rangée dans un fichier unique, sans serveur — simple à sauvegarder et à transporter. |
+| 🧱 <a id="thrive-architect"></a>**Thrive Architect** | L'extension WordPress avec laquelle Cécile met en page son site : on compose chaque page par blocs visuels, sans coder. |
 | 🖥️ <a id="vps"></a>**VPS** | *Virtual Private Server* — un serveur loué en ligne : une tranche de machine qui fait tourner vos logiciels 24 h/24. |
 | 📬 <a id="webhook"></a>**Webhook** | Une notification automatique envoyée par un logiciel vers un autre quand un événement se produit (« une nouvelle demande vient d'arriver ! »). |
 | 🔁 <a id="workflow"></a>**Workflow** | L'enchaînement des étapes d'un processus métier (ex. : demande → rendez-vous → séance → galerie → facturation). |
