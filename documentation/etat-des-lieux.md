@@ -13,6 +13,20 @@
 - 📍 un ancrage à **Cahors (Lot)**, auprès des familles du territoire ;
 - 🌐 une vitrine en ligne : **[cecileplessis.com](https://cecileplessis.com)**.
 
+## 🍎 L'atelier : tout Apple
+
+Cécile travaille dans un écosystème matériel **100 % Apple** 🍎 :
+
+| Matériel | Rôle |
+|---|---|
+| 🖥️ **Mac Studio M2** | Poste de travail principal : retouche photo, classeurs, gestion au quotidien |
+| 📱 **iPhone 16 Pro** | Nomade : mails, réseaux sociaux, photos, prises de vue |
+
+Concrètement, ça oriente le projet de refonte :
+
+- ✅ la solution retenue doit tourner **sans friction sur Mac et iPhone** (interface agréable sur petit écran, aucune dépendance à Windows) ;
+- 🏠 le **Mac Studio M2** est assez costaud pour jouer le rôle de **serveur à domicile** si l'option d'hébergement local est retenue (voir l'[étude technique](etude-technique.md)).
+
 ## 🗺️ La carte des outils (aujourd'hui)
 
 Pour gérer toute son activité, Cécile jongle aujourd'hui avec **une petite douzaine d'outils** qui ne se parlent pas entre eux :

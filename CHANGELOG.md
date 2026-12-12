@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 10:54
+
+- Consignation de l'écosystème matériel de Cécile, **100 % Apple** : **iPhone 16 Pro** (nomade) et **Mac Studio M2** (poste principal) — nouvelle section « L'atelier : tout Apple » dans l'état des lieux (md + HTML), hypothèse et option d'hébergement actualisées dans l'étude technique (le Mac Studio M2 comme serveur à domicile ; exigence de compatibilité macOS / iOS), et nouvelle section dans AGENTS.md.
+
 ## Le 12/12/2026 à 10:25
 
 - Présentation des documents HTML : zone d'affichage élargie à **85 % minimum de la largeur** et corps de texte en **17 px** (au lieu de 16) — appliqué aux 4 documents HTML ; règle consignée dans AGENTS.md.

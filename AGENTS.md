@@ -25,6 +25,15 @@ Le suivi des changements est fait dans le fichier `CHANGELOG.md` :
 
 Un **serveur dédié à domicile** peut être hébergé si besoin. C'est une option d'hébergement à considérer pour la solution : elle évite les coûts de location (VPS), au prix d'une maintenance et de sauvegardes à assumer localement (disponibilité, sécurité, accès distant).
 
+## Écosystème matériel
+
+Tout l'écosystème matériel de travail de Cécile est **Apple** :
+
+- **iPhone 16 Pro** — appareil nomade (mails, réseaux sociaux, photos, prises de vue) ;
+- **Mac Studio M2** — poste de travail principal.
+
+La solution retenue doit être **parfaitement compatible Apple** (macOS / iOS) : interface utilisable sur iPhone, aucune dépendance à Windows. Le **Mac Studio M2** est le candidat naturel pour l'option d'hébergement à domicile décrite ci-dessus.
+
 ## Intégrations existantes
 
 - **Fotostudio** et le **site WordPress** disposent de **connecteurs MCP**, utilisables pour automatiser des tâches.
