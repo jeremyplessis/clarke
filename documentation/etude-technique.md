@@ -1,0 +1,220 @@
+# 🛠️ Étude technique — trois pistes pour un outil qui bosse pour toi
+
+> Analyse comparative des solutions pour l'outil unique visé (voir l'[état des lieux](etat-des-lieux.md)).
+> Date : 12/12/2026
+
+Objectif : transformer le petit bazar d'outils décrit dans l'état des lieux en **un système qui travaille pour Cécile**, avec un maximum d'automatisation 🤖.
+
+## 🧭 Les trois pistes étudiées
+
+| Piste | L'idée en une phrase |
+|---|---|
+| 🧩 **A — Interconnexion** | On garde tous les outils actuels, on les branche entre eux avec un hub d'automatisation et un agent IA |
+| 🏗️ **B — Outil unique sur mesure** | On développe une application qui remplace Fotostudio, Excel/KPI et Metricool, avec l'agent IA intégré |
+| 🌿 **C — Mixte** | On développe le cœur métier (compta, charges, KPI, demandes), on garde Fotostudio et le site, et on relie tout avec un hub + agent IA |
+
+### 🔄 Une exigence commune aux trois pistes : un agent IA interchangeable
+
+Quelle que soit la piste retenue, **l'agent IA chargé de l'automatisation doit être interchangeable** : aucune dépendance à un agent plutôt qu'un autre (Claude, ChatGPT, Gemini, Mistral, modèle local… 🤝).
+
+Concrètement :
+
+- 🧩 l'agent est un **composant branché derrière une interface standard**, jamais câblé en dur dans le reste du système ;
+- 🗺️ ses prompts, outils et mémoires sont **documentés et versionnés** indépendamment du fournisseur ;
+- 🔁 **changer d'agent = changer une configuration, pas réécrire l'outil**.
+
+Les bénéfices : choisir au meilleur rapport qualité/prix, continuer à fonctionner même si un fournisseur change ses tarifs ou ses conditions, et ne perdre aucun savoir-faire en route ✨.
+
+<details>
+<summary>🔎 Pour les curieux · comment on rend ça concret techniquement</summary>
+
+- **Orchestration découplée** : n8n (ou équivalent) gère les flux ; l'agent IA est appelé comme un nœud interchangeable du hub, pas comme le cœur du système.
+- **Interfaces standard** : appels via des API compatibles OpenAI et/ou un protocole ouvert comme MCP (Model Context Protocol) pour brancher outils et données, quel que soit le fournisseur.
+- **Couche d'abstraction fournisseur** (ex. LiteLLM ou équivalent) : un seul endroit à modifier pour changer d'agent.
+- **Prompts et définitions d'outils stockés dans le dépôt** du projet, pas dans la console d'un fournisseur — ils suivent le projet, pas l'abonnement.
+
+</details>
+
+<details>
+<summary>🔎 Pour les curieux · les hypothèses derrière les estimations</summary>
+
+Les estimations reposent sur des hypothèses explicites, à affiner dans le cahier des charges :
+
+- **Équipe de réalisation** : le développement est **majoritairement réalisé par un agent IA Claude Pro** (ou un abonnement supérieur si nécessaire), **guidé par Cécile** (orientations, validation) et **aidé par Jérémy** (revue, appui technique).
+- **Rythme de travail** : temps partiel, 1 à 2 jours par semaine de disponibilité pour guider, tester et valider (l'activité photo continue par ailleurs).
+- **Coût de réalisation** : la **dépense réelle** se limite aux abonnements (Claude Pro ~21 €/mois, jusqu'à ~100 €/mois pour un abonnement supérieur si nécessaire) et à l'infrastructure (VPS, domaine). Le **temps humain de guidage** est estimé à environ un tiers de la charge et **valorisé indicativement à 50 €/h** à titre de comparaison — ce n'est pas une dépense.
+- **Prix des abonnements** : tarifs constatés en décembre 2026 (TTC) — Fotostudio dès 29 €/mois, Metricool offre gratuite pour 1 marque (payant au-delà, ~20 $/mois), n8n Cloud 24 €/mois (ou auto-hébergé sur VPS ~8 €/mois), Claude Pro ~21 €/mois, Canva ~13 €/mois (~120 €/an).
+- **Marge d'incertitude** : les durées et coûts sont donnés à **±30 %** ; les coûts annuels dépendent de l'usage réel (galerie, volume IA).
+
+</details>
+
+## 🧩 Piste A — Interconnexion des outils existants
+
+### 💡 Le principe
+
+On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un hub d'automatisation (**n8n**) et un agent IA **interchangeable** (voir l'exigence transverse 🔄) qui font circuler les informations : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus.
+
+```mermaid
+flowchart LR
+    subgraph hub["🤖 Hub d'automatisation + agent IA (n8n)"]
+        h(("⚙️"))
+    end
+    site["🌐 Site"] & foto["📋 Fotostudio"] & excel["📊 Excel"] & kpi["📈 KPI"] & metr["🗓️ Metricool"] & ia["🤖 Claude"] --- hub
+```
+
+### 👍 Points forts
+
+- ⚡ **Rapide** : pas de développement lourd, pas de migration, premier bénéfice en quelques semaines.
+- ↩️ **Réversible** : chaque automatisation peut être arrêtée sans rien casser.
+- 🛟 **Peu risqué** : les outils qui fonctionnent restent en l'état.
+- 📈 **Le KPI existant continue de servir** de référentiel de suivi.
+- 🧱 **Progressif** : on commence par les flux les plus pénibles (demandes, compta).
+
+### 👎 Points faibles
+
+- 🔀 **La fragmentation reste** : les données restent réparties entre plusieurs SaaS, pas de source de vérité unique.
+- 🚧 **Frein majeur** : Fotostudio n'a pas d'API publique documentée — les connexions seront fragiles (exports, e-mails parsés) ; les API réseaux sociaux sont restrictives.
+- 💸 **Les abonnements restent**, et s'ajoutent n8n + hébergement.
+- 🔧 **Maintenance continue** : les scénarios cassent quand un outil tiers évolue.
+- ⌨️ **La ressaisie est réduite, pas éliminée**.
+
+### 💶 Estimations
+
+| Élément | Estimation |
+|---|---|
+| ⏱️ Durée | **2 à 3 mois** à temps partiel (≈ 120 à 200 h de chantier, rythme limité par le guidage et la validation) |
+| 💰 Coût de réalisation (dépense réelle) | **≈ 150 à 400 €** : Claude Pro ~65 € sur la période (jusqu'à ~300 € avec un abonnement supérieur si nécessaire) + VPS et domaine ≈ 100 € |
+| 🧑‍💼 Temps humain de guidage | ≈ 40 à 70 h (Cécile + Jérémy), valorisés ≈ 2 000 à 3 500 € — pas une dépense |
+| 🔁 Coût annuel | **≈ 1 100 à 1 400 €/an** (abonnements actuels conservés + n8n) |
+
+**Concrètement pour Cécile** : moins d'allers-retours entre les outils sur les tâches répétitives, mais le tableur de bord et la vue d'ensemble n'existent toujours pas à terme.
+
+## 🏗️ Piste B — Outil unique sur mesure avec agent IA intégré
+
+### 💡 Le principe
+
+On développe une application qui prend **tout** en charge : CRM et demandes, agenda et réservations, contrats et facturation, galeries clients, comptabilité micro-fiscale, KPI, publications réseaux sociaux et agent IA intégré. Le socle KPI existant (Python/SQLite) sert de fondation, Fotostudio et Metricool disparaissent, le site WordPress est conservé (et interconnecté, ou refondu au choix).
+
+```mermaid
+flowchart LR
+    coeur["🏢 Outil unique<br/>CRM · agenda · galeries · compta · KPI<br/>+ 🤖 agent IA intégré"]
+    site["🌐 Site WordPress"] <--> coeur
+    rs["🤳👍📌 Réseaux sociaux"] <--> coeur
+```
+
+### 👍 Points forts
+
+- 🎯 **Une seule source de vérité** : toutes les données au même endroit, cohérence garantie.
+- 🚀 **Automatisation maximale** : chaque étape du workflow s'enchaîne dans un seul outil, piloté par l'IA.
+- 💸 **Coût récurrent minimal** : plus de Fotostudio ni de Metricool — il reste l'hébergement, le stockage et l'IA.
+- 🤝 **Parfaitement adapté** au régime micro-entreprise et aux besoins exacts de Cécile (zéro fonctionnalité inutile).
+- 🔐 **Données maîtrisées** : export, sauvegardes, réversibilité totale, socle KPI déjà éprouvé.
+
+### 👎 Points faibles
+
+- 🏋️ **Périmètre énorme** : reconstruire CRM, agenda, galeries, facturation, compta et publication = viser la parité avec un SaaS métier.
+- 🐌 **Long avant le premier bénéfice** : l'outillage actuel doit tourner en parallèle pendant tout le développement.
+- 🔧 **Toute la maintenance** (correctifs, sauvegardes, sécurité, RGPD, stockage des galeries) repose sur l'entreprise.
+- 🚧 **Limites des API réseaux sociaux** : Metricool pourrait devoir être conservé malgré tout.
+- ⚠️ **Risque de sous-estimation** : c'est le scénario le plus coûteux du projet.
+
+### 💶 Estimations
+
+| Élément | Estimation |
+|---|---|
+| ⏱️ Durée | **9 à 14 mois** à temps partiel (≈ 600 à 900 h de chantier), livré par modules : compta/KPI, demandes/CRM, agenda/galeries/facturation |
+| 💰 Coût de réalisation (dépense réelle) | **≈ 500 à 1 700 €** : Claude Pro ~190 à 300 € sur la période (jusqu'à ~1 400 € avec un abonnement supérieur si nécessaire) + VPS, stockage, domaine ≈ 300 € |
+| 🧑‍💼 Temps humain de guidage | ≈ 200 à 300 h (Cécile + Jérémy), valorisés ≈ 10 000 à 15 000 € — pas une dépense |
+| 🔁 Coût annuel | **≈ 600 à 1 000 €/an** (hébergement + stockage + IA ; + Metricool 0-250 € si nécessaire) |
+
+**Concrètement pour Cécile** : l'outil rêvé à terme… mais il faudra patienter près d'un an avant de tout avoir, et en attendant le quotidien ne change pas.
+
+## 🌿 Piste C — Mixte : cœur sur mesure + interconnexion ciblée + agent IA
+
+### 💡 Le principe
+
+On développe **uniquement ce que les SaaS couvrent mal** : comptabilité micro-fiscale, gestion des charges, KPI et suivi des demandes — en étendant l'outil KPI existant. Fotostudio reste pour ce qu'il fait très bien (réservations, contrats, facturation, galeries), le site WordPress reste comme vitrine. Un hub (n8n) et un agent IA **interchangeable** (voir l'exigence transverse 🔄) relient le tout : les demandes du site nourrissent automatiquement Fotostudio et le cœur métier, la facturation alimente la compta, les publications passent par Metricool, l'IA génère récapitulatifs, relances et contenus.
+
+```mermaid
+flowchart LR
+    coeur["🏢 Cœur métier sur mesure<br/>compta · charges · KPI · demandes<br/>(socle KPI existant)"]
+    hub(("🤖 Hub + agent IA"))
+    site["🌐 Site"] --> hub
+    hub --> foto["📋 Fotostudio<br/>RDV · contrats · factures · galeries"]
+    foto --> hub
+    hub --> coeur
+    coeur --> metr["🗓️ Metricool"] --> rs["🤳👍📌 Réseaux"]
+    hub --> ia["🤖 Claude"]
+```
+
+### 👍 Points forts
+
+- ✂️ **Supprime la double saisie là où elle coûte le plus** (compta, charges, suivi) sans réinventer Fotostudio.
+- ♻️ **Tire parti de l'existant** : socle KPI déjà développé, Fotostudio, site WordPress — les investissements sont préservés.
+- 🧱 **Livrable par étapes** : chaque étape apporte un bénéfice immédiat, pas besoin d'attendre la fin pour gagner du temps.
+- 🤖 **Automatisation forte sans dépendre d'API fragiles** : les flux critiques (compta, KPI) sont internes à l'outil.
+- 🚪 **Porte ouverte vers la piste B** : si Fotostudio ou Metricool ne conviennent plus, leurs modules peuvent être ajoutés au cœur métier plus tard.
+
+### 👎 Points faibles
+
+- 🔗 **Dépendance maintenue** envers Fotostudio et Metricool (abonnements conservés, tarifs subis).
+- 🏗️ **Architecture en trois briques** (cœur, hub, IA) plus complexe à maintenir qu'un outil unique.
+- 🔌 **Interconnexions à fiabiliser** : les échanges Fotostudio ↔ cœur métier dépendent des moyens d'intégration réellement disponibles (exports CSV, webhooks, e-mails parsés).
+- 🔄 **Cohérence des données** à surveiller entre le cœur et Fotostudio.
+
+### 💶 Estimations
+
+| Élément | Estimation |
+|---|---|
+| ⏱️ Durée | **5 à 8 mois** à temps partiel (≈ 300 à 450 h de chantier), par étapes : compta/charges (mois 1-2), KPI et demandes (mois 3-4), hub + IA (mois 5-6), rodage (mois 7-8) |
+| 💰 Coût de réalisation (dépense réelle) | **≈ 250 à 950 €** : Claude Pro ~105 à 170 € sur la période (jusqu'à ~800 € avec un abonnement supérieur si nécessaire) + VPS et domaine ≈ 150 € |
+| 🧑‍💼 Temps humain de guidage | ≈ 100 à 150 h (Cécile + Jérémy), valorisés ≈ 5 000 à 7 500 € — pas une dépense |
+| 🔁 Coût annuel | **≈ 1 000 à 1 500 €/an** (Fotostudio + Metricool + n8n + IA + hébergement + Canva + domaine) |
+
+**Concrètement pour Cécile** : la compta et le suivi se font dans un outil fait pour elle dès le mois 2, les demandes arrivent toutes seules, les récapitulatifs tombent chaque semaine — et le reste continue de fonctionner comme aujourd'hui.
+
+<details>
+<summary>🔎 Pour les curieux · le détail des coûts annuels de la piste C</summary>
+
+| Poste | €/an |
+|---|---|
+| Fotostudio (29 €/mois) | 348 € |
+| Metricool (gratuit pour 1 marque, ~20 $/mois au-delà) | 0 – 250 € |
+| n8n auto-hébergé (VPS ~8 €/mois) ou cloud (24 €/mois) | ~100 € (ou 288 €) |
+| API IA (selon l'usage) | 200 – 400 € |
+| Hébergement du cœur métier (VPS) | ~100 € |
+| Canva (conservé) | ~120 € |
+| Domaine | ~15 € |
+| **Total** | **≈ 1 000 – 1 500 €/an** |
+
+</details>
+
+## 📊 Comparatif synthétique
+
+```mermaid
+xychart-beta
+    title "Temps humain de guidage valorisé (milliers d'€, médian)"
+    x-axis ["A Interconnexion", "B Outil unique", "C Mixte"]
+    y-axis "k€" 0 --> 16
+    bar [2.75, 12.5, 6.25]
+```
+
+| Critère | 🧩 A | 🏗️ B | 🌿 C |
+|---|---|---|---|
+| ⏱️ Durée de réalisation | 2 à 3 mois | 9 à 14 mois | 5 à 8 mois |
+| 💰 Coût de réalisation (dépense réelle) | 150 – 400 € | 500 – 1 700 € | 250 – 950 € |
+| 🧑‍💼 Temps humain de guidage (valorisé) | 2 – 3,5 k€ | 10 – 15 k€ | 5 – 7,5 k€ |
+| 🔁 Coût annuel | 1 100 – 1 400 € | 600 – 1 000 € | 1 000 – 1 500 € |
+| 🤖 Automatisation du workflow | Partielle (limites API) | Maximale | Forte sur les flux critiques |
+| 🎯 Source de vérité unique | Non | Oui | Partielle (cœur + Fotostudio) |
+| ⚠️ Risque de réalisation | Faible | Élevé (périmètre) | Moyen |
+| ↩️ Réversibilité / progressivité | Très bonne | Faible (tout ou rien) | Bonne (par étapes) |
+| 🔗 Dépendance aux SaaS tiers | Forte | Faible | Moyenne |
+
+## 🎁 Conclusion et recommandation
+
+- 🏗️ **La piste B** est la cible rêvée à long terme… mais son coût et son délai la rendent imprudente comme premier chantier pour une entreprise unipersonnelle.
+- 🧩 **La piste A** améliore vite le quotidien… mais laisse la fragmentation intacte et se heurte au mur de l'API Fotostudio.
+- 🌿 **La piste C est recommandée** ✅ : l'effort se concentre là où la valeur est la plus haute (compta, KPI, demandes — sur la base de l'outil KPI existant), l'essentiel de la double saisie disparaît, l'agent IA et le hub automatisent le workflow, et une porte reste ouverte vers la piste B si Fotostudio ou Metricool cessent de convenir.
+
+> 📋 **Prochaine étape** : le cahier des charges (versionné `AAAAMMJJTHHMM`) précisera le périmètre retenu sur la base de cette recommandation.

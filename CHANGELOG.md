@@ -1,0 +1,34 @@
+# CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
+
+## Le 12/12/2026 à 10:10
+
+- Étude technique : ajout de l'exigence transverse « agent IA interchangeable » — aucune dépendance à un agent plutôt qu'un autre, interface standard, prompts et outils versionnés indépendamment du fournisseur, changement d'agent par simple configuration (md + HTML, avec repli technique sur les moyens concrets : orchestration découplée, API compatibles OpenAI / MCP, couche d'abstraction fournisseur).
+- AGENTS.md : consignation de cette exigence.
+- AGENTS.md : à chaque étape importante du projet, un commit git associé est réalisé (format conventional commits) ; commit initial du dépôt.
+
+## Le 12/12/2026 à 10:04
+
+- Correction de l'équipe de réalisation : développement majoritairement confié à un agent IA Claude Pro (ou abonnement supérieur si nécessaire), guidé par Cécile et aidé par Jérémy. Mise à jour d'AGENTS.md, des hypothèses et des estimations de `documentation/etude-technique.md` et `.html` (dépense réelle = abonnements + infrastructure ; temps humain de guidage valorisé à titre indicatif ; durées inchangées).
+- AGENTS.md : le cahier des charges devra détailler un planning de réalisation pour donner à l'utilisateur·ice une vision globale du projet et de son avancement.
+
+## Le 12/12/2026 à 08:51
+
+- Application du nouveau style rédactionnel à tous les documents : ton léger avec émoticônes, schémas et graphiques (Mermaid en markdown, SVG/CSS en HTML), orientation utilisateur·ice (paragraphe « concrètement pour Cécile » par piste), parties techniques masquées dans des replis `<details>`.
+- Réécriture de `documentation/etat-des-lieux.md` et `.html` : cartes outils, schéma SVG de l'outillage actuel, workflow visuel, replis techniques.
+- Réécriture de `documentation/etude-technique.md` et `.html` : schémas d'architecture par piste, graphique comparatif des coûts, replis techniques (hypothèses, détail des coûts annuels).
+- AGENTS.md : ajout de la section « Style de rédaction des documents » (ton léger et émoticônes, lisibilité par schémas, orientation utilisateur·ice, replis pour les parties techniques).
+
+## Le 12/12/2026 à 08:46
+
+- Création de l'étude technique comparative des solutions (`documentation/etude-technique.md` + version HTML) : 3 solutions étudiées (A — interconnexion des outils existants, B — outil unique sur mesure avec agent IA, C — mixte), chacune avec points forts, points faibles, estimation de durée de réalisation (1 personne + 1 agent IA), coût de réalisation et coût annuel ; comparatif synthétique et recommandation de la solution C.
+- AGENTS.md : ajout des règles applicables à l'étude des solutions (points forts/faibles, estimations de durée, de coût de réalisation et de coût annuel, avec hypothèses explicites).
+
+## Le 12/12/2026 à 08:36
+
+- État des lieux : ajout du besoin d'automatisation maximale du workflow de Cécile ; l'intégration d'un agent IA, l'interconnexion des outils existants, ou les deux, sont identifiées comme piste sérieuse.
+
+## Le 12/12/2026 à 08:30
+
+- Création de l'état des lieux du système d'information (`documentation/etat-des-lieux.md` + version HTML conforme à la charte graphique) : présentation de l'entreprise, inventaire des 10 outils existants, constats et problématiques, besoins identifiés, prochaines étapes.
+- Création du présent fichier de suivi des changements.
+- Création de la version HTML du CHANGELOG, doublant `CHANGELOG.md`.

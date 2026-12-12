@@ -1,0 +1,60 @@
+# AGENTS.md — Projet Cécile Plessis Photographe
+
+## Objectif du projet
+
+Réaliser l'étude technique du projet de refonte complète du système d'information de l'entreprise **Cécile Plessis Photographe** et aboutir à un **cahier des charges** permettant sa réalisation.
+
+## Suivi des changements
+
+Le suivi des changements est fait dans le fichier `CHANGELOG.md` :
+
+- Les entrées sont intitulées par **date de création décroissante** (la plus récente en premier), au format : `Le 12/12/2026 à 08:17`.
+- Chaque entrée est suivie d'une **liste à puce** résumant brièvement chaque point de changement.
+
+## Gestion du dépôt git
+
+- À **chaque étape importante du projet**, le dépôt git est géré en réalisant **le commit associé** à l'étape.
+- Les messages de commit suivent le format **conventional commits** (`docs:`, `feat:`, `fix:`, etc.).
+
+## Documentation
+
+- Tous les fichiers de documentation, **y compris `CHANGELOG.md`**, sont écrits en **markdown**, **à l'exception du présent fichier AGENTS.md**.
+- Chaque fichier markdown est **doublé d'une version HTML** respectant la charte graphique décrite dans le fichier `Charte Graphique Cécile Plessis.pdf`.
+
+## Gestion des branches
+
+Ce projet ne contient qu'une branche `main`. **Il n'y a pas besoin de créer d'autres branches** pour le moment.
+
+## Style de rédaction des documents
+
+Tous les documents de documentation suivent les règles suivantes :
+
+- **Ton léger** : rédaction détendue, utilisation d'**émoticônes**.
+- **Lisibilité** : privilégier **schémas et graphiques** (diagrammes Mermaid en markdown, équivalents visuels en HTML) aux longs pavés de texte.
+- **Orientation utilisateur·ice** : les documents sont écrits pour la personne qui utilise l'outil au quotidien (Cécile) ; expliquer ce que chaque chose change concrètement pour elle.
+- **Parties techniques masquées** : les détails techniques sont placés dans des **replis** (blocs `<details>` en markdown et en HTML), visibles uniquement par qui les ouvre.
+
+## Équipe de réalisation
+
+La réalisation est **majoritairement confiée à un agent IA Claude Pro** (ou un abonnement supérieur si nécessaire), **guidé par Cécile** (orientations, validation) et **aidé par Jérémy** (revue, appui technique).
+
+## Agent IA interchangeable
+
+L'agent IA chargé de l'automatisation dans la solution retenue doit être **interchangeable** : aucune dépendance à un agent plutôt qu'un autre (Claude, ChatGPT, Gemini, Mistral, modèle local…). Il est branché derrière une interface standard, ses prompts et outils sont documentés et versionnés indépendamment du fournisseur, et changer d'agent ne doit nécessiter qu'un changement de configuration.
+
+## Règles pour l'étude des solutions
+
+Pour chaque solution étudiée, le document d'analyse doit indiquer :
+
+- les **points forts** et les **points faibles** de la solution ;
+- une **estimation de la durée de réalisation** (équipe : agent IA Claude Pro guidé par Cécile et aidé par Jérémy) ;
+- une **estimation du coût de réalisation** ;
+- une **estimation du coût annuel** de la solution en exploitation.
+
+Les estimations présentent explicitement leurs hypothèses (rythme de travail, prix des abonnements) et une marge d'incertitude.
+
+## Versionnage et contenu du cahier des charges
+
+Le document contenant le **cahier des charges** du projet de refonte porte en son sein un **numéro de version de type timestamp** au format `AAAAMMJJTHHMM` (ex. : `20251212T0813`), afin d'être facilement identifiable.
+
+Le cahier des charges doit également **détailler un planning de réalisation**, afin que l'utilisateur·ice ait une **vision globale du projet et de son avancement**.

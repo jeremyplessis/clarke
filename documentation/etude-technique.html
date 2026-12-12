@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude technique — Refonte du SI de Cécile Plessis Photographe</title>
+<meta name="description" content="Étude technique comparative des solutions de refonte du système d'information de Cécile Plessis Photographe.">
+<!-- Typographies officielles : Laviossa (titres) et Roundo (textes).
+     Substitutions web conformes à la charte : Recoleta (titres) et Red Hat Display (textes). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Palette — Charte Graphique Cécile Plessis =====
+     01. Jaune      #ECD981
+     02. Bleu       #C1D3CE
+     03. Vert clair #D1CF95
+     04. Vert       #879675
+     05. Beige      #F4F2ED
+     06. Sapin      #353F38
+  ======================================================== */
+  :root {
+    --jaune: #ECD981;
+    --bleu: #C1D3CE;
+    --vert-clair: #D1CF95;
+    --vert: #879675;
+    --beige: #F4F2ED;
+    --sapin: #353F38;
+    --blanc: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Roundo', 'Red Hat Display', 'Segoe UI', sans-serif;
+    color: var(--sapin);
+    background-color: var(--beige);
+    background-image:
+      linear-gradient(rgba(53, 63, 56, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(53, 63, 56, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    line-height: 1.65;
+  }
+  h1, h2, h3 { font-family: 'Laviossa', 'Recoleta', 'Red Hat Display', Georgia, serif; line-height: 1.25; }
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  header.hero {
+    background: var(--sapin);
+    color: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 3rem 2.5rem;
+    margin-top: 2rem;
+  }
+  header.hero .sur-titre {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.8rem;
+    color: var(--jaune);
+    margin: 0 0 0.75rem;
+  }
+  header.hero h1 { margin: 0 0 0.75rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  header.hero p { margin: 0; max-width: 46rem; color: var(--bleu); }
+  header.hero a { color: var(--jaune); }
+  .date-badget {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    font-size: 0.9rem;
+  }
+
+  section {
+    background: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 2rem 2.5rem;
+    margin-top: 2rem;
+    box-shadow: 0 1px 3px rgba(53,63,56,0.08);
+  }
+  h2 {
+    margin-top: 0;
+    font-size: 1.6rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--vert-clair);
+  }
+  h3 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+  h3.principe::before { content: "💡 "; }
+  h3.estim::before { content: "💶 "; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th {
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    color: var(--blanc);
+    background: var(--vert);
+    padding: 0.65rem 0.9rem;
+  }
+  td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--bleu); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--beige); }
+  td.cle { font-weight: 700; white-space: nowrap; }
+
+  ul, ol { padding-left: 1.3rem; }
+  li { margin: 0.4rem 0; }
+  li::marker { color: var(--vert); }
+
+  /* ===== Replis techniques ===== */
+  details {
+    background: var(--beige);
+    border: 1px solid var(--bleu);
+    border-radius: 0.9rem;
+    padding: 0.9rem 1.4rem;
+    margin: 1.25rem 0;
+  }
+  details[open] { padding-bottom: 1.4rem; }
+  details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--vert);
+  }
+  details summary:hover { color: var(--sapin); }
+  details summary::marker { color: var(--jaune); }
+
+  /* ===== Encadrés forts/faibles ===== */
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; margin: 1.25rem 0; }
+  .encadre-faible, .encadre-fort {
+    border-radius: 0.9rem;
+    padding: 1rem 1.4rem;
+  }
+  .encadre-fort { background: var(--beige); border-left: 4px solid var(--vert-clair); }
+  .encadre-faible { background: var(--beige); border-left: 4px solid var(--jaune); }
+  .encadre-fort h4, .encadre-faible h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-family: 'Roundo', 'Red Hat Display', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .encadre-fort h4 { color: var(--vert); }
+  .encadre-faible h4 { color: var(--sapin); }
+
+  .concret {
+    border-left: 4px solid var(--vert);
+    background: var(--beige);
+    padding: 1rem 1.5rem;
+    border-radius: 0 0.75rem 0.75rem 0;
+    margin: 1.25rem 0;
+  }
+  .concret p { margin: 0; }
+  .reco {
+    border-left: 4px solid var(--vert);
+    background: var(--beige);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 0.75rem 0.75rem 0;
+    margin: 1.25rem 0;
+  }
+  .reco p { margin: 0.25rem 0; }
+  .reco .titre {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.8rem;
+    color: var(--vert);
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+  }
+
+  /* ===== Schémas ===== */
+  .schema {
+    background: var(--beige);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+  .schema .legende { text-align: center; font-size: 0.82rem; color: var(--vert); margin: 0.5rem 0 0; }
+  .barres { display: grid; gap: 0.7rem; margin: 1rem 0; }
+  .barre-ligne { display: grid; grid-template-columns: 11rem 1fr; align-items: center; gap: 0.75rem; }
+  .barre-label { font-size: 0.9rem; font-weight: 500; text-align: right; }
+  .barre-conteneur { background: var(--blanc); border-radius: 999px; border: 1px solid var(--bleu); overflow: hidden; }
+  .barre {
+    height: 1.6rem;
+    border-radius: 999px 0 0 999px;
+    display: flex;
+    align-items: center;
+    padding-left: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--sapin);
+    min-width: 4.5rem;
+    white-space: nowrap;
+  }
+  .barre.a { background: var(--bleu); }
+  .barre.b { background: var(--vert-clair); }
+  .barre.c { background: var(--jaune); }
+
+  strong { font-weight: 700; }
+  a { color: var(--vert); text-underline-offset: 3px; }
+  a:hover { color: var(--sapin); }
+  code {
+    background: var(--beige);
+    border-radius: 0.35rem;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.9em;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--vert);
+  }
+  footer .sep { color: var(--jaune); margin: 0 0.5rem; }
+
+  @media (max-width: 40rem) {
+    header.hero, section { padding: 1.5rem 1.25rem; }
+    td, th { padding: 0.5rem 0.6rem; }
+    .barre-ligne { grid-template-columns: 6.5rem 1fr; }
+    .barre-label { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="sur-titre">Projet de refonte du système d'information</p>
+    <h1>🛠️ Étude technique — trois pistes pour un outil qui bosse pour toi</h1>
+    <p>Analyse comparative des solutions pour l'outil unique visé (voir l'<a href="etat-des-lieux.html">état des lieux</a>).</p>
+    <span class="date-badget">Date : 12/12/2026</span>
+  </header>
+
+  <section>
+    <h2>🧭 Les trois pistes étudiées</h2>
+    <p>Objectif : transformer le petit bazar d'outils décrit dans l'état des lieux en <strong>un système qui travaille pour Cécile</strong>, avec un maximum d'automatisation 🤖.</p>
+    <table>
+      <thead><tr><th>Piste</th><th>L'idée en une phrase</th></tr></thead>
+      <tbody>
+        <tr><td>🧩 <strong>A — Interconnexion</strong></td><td>On garde tous les outils actuels, on les branche entre eux avec un hub d'automatisation et un agent IA</td></tr>
+        <tr><td>🏗️ <strong>B — Outil unique sur mesure</strong></td><td>On développe une application qui remplace Fotostudio, Excel/KPI et Metricool, avec l'agent IA intégré</td></tr>
+        <tr><td>🌿 <strong>C — Mixte</strong></td><td>On développe le cœur métier (compta, charges, KPI, demandes), on garde Fotostudio et le site, et on relie tout avec un hub + agent IA</td></tr>
+      </tbody>
+    </table>
+    <h3>🔄 Une exigence commune aux trois pistes : un agent IA interchangeable</h3>
+    <p>Quelle que soit la piste retenue, <strong>l'agent IA chargé de l'automatisation doit être interchangeable</strong> : aucune dépendance à un agent plutôt qu'un autre (Claude, ChatGPT, Gemini, Mistral, modèle local… 🤝).</p>
+    <p>Concrètement :</p>
+    <ul>
+      <li>🧩 l'agent est un <strong>composant branché derrière une interface standard</strong>, jamais câblé en dur dans le reste du système ;</li>
+      <li>🗺️ ses prompts, outils et mémoires sont <strong>documentés et versionnés</strong> indépendamment du fournisseur ;</li>
+      <li>🔁 <strong>changer d'agent = changer une configuration, pas réécrire l'outil</strong>.</li>
+    </ul>
+    <p>Les bénéfices : choisir au meilleur rapport qualité/prix, continuer à fonctionner même si un fournisseur change ses tarifs ou ses conditions, et ne perdre aucun savoir-faire en route ✨.</p>
+    <details>
+      <summary>🔎 Pour les curieux · comment on rend ça concret techniquement</summary>
+      <ul>
+        <li><strong>Orchestration découplée</strong> : n8n (ou équivalent) gère les flux ; l'agent IA est appelé comme un nœud interchangeable du hub, pas comme le cœur du système.</li>
+        <li><strong>Interfaces standard</strong> : appels via des API compatibles OpenAI et/ou un protocole ouvert comme MCP (Model Context Protocol) pour brancher outils et données, quel que soit le fournisseur.</li>
+        <li><strong>Couche d'abstraction fournisseur</strong> (ex. LiteLLM ou équivalent) : un seul endroit à modifier pour changer d'agent.</li>
+        <li><strong>Prompts et définitions d'outils stockés dans le dépôt</strong> du projet, pas dans la console d'un fournisseur — ils suivent le projet, pas l'abonnement.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🔎 Pour les curieux · les hypothèses derrière les estimations</summary>
+      <ul>
+        <li><strong>Équipe de réalisation</strong> : le développement est <strong>majoritairement réalisé par un agent IA Claude Pro</strong> (ou un abonnement supérieur si nécessaire), <strong>guidé par Cécile</strong> (orientations, validation) et <strong>aidé par Jérémy</strong> (revue, appui technique).</li>
+        <li><strong>Rythme de travail</strong> : temps partiel, 1 à 2 jours par semaine de disponibilité pour guider, tester et valider (l'activité photo continue par ailleurs).</li>
+        <li><strong>Coût de réalisation</strong> : la <strong>dépense réelle</strong> se limite aux abonnements (Claude Pro ~21 €/mois, jusqu'à ~100 €/mois pour un abonnement supérieur si nécessaire) et à l'infrastructure (VPS, domaine). Le <strong>temps humain de guidage</strong> est estimé à environ un tiers de la charge et <strong>valorisé indicativement à 50 €/h</strong> à titre de comparaison — ce n'est pas une dépense.</li>
+        <li><strong>Prix des abonnements</strong> : tarifs constatés en décembre 2026 (TTC) — Fotostudio dès 29 €/mois, Metricool offre gratuite pour 1 marque (payant au-delà, ~20 $/mois), n8n Cloud 24 €/mois (ou auto-hébergé sur VPS ~8 €/mois), Claude Pro ~21 €/mois, Canva ~13 €/mois (~120 €/an).</li>
+        <li><strong>Marge d'incertitude</strong> : les durées et coûts sont donnés à <strong>±30 %</strong> ; les coûts annuels dépendent de l'usage réel (galerie, volume IA).</li>
+      </ul>
+    </details>
+  </section>
+
+  <section>
+    <h2>🧩 Piste A — Interconnexion des outils existants</h2>
+    <h3 class="principe">Le principe</h3>
+    <p>On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un hub d'automatisation (<strong>n8n</strong>) et un agent IA <strong>interchangeable</strong> (voir l'exigence transverse 🔄) qui font circuler les informations : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus.</p>
+    <div class="schema">
+      <svg viewBox="0 0 700 200" width="100%" height="auto" role="img" aria-label="Schéma piste A : un hub n8n central relié à tous les outils existants">
+        <g font-size="13" fill="#353F38">
+          <rect x="20" y="30" width="150" height="36" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="95" y="53" text-anchor="middle">🌐 Site WordPress</text>
+          <rect x="20" y="82" width="150" height="36" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="95" y="105" text-anchor="middle">📋 Fotostudio</text>
+          <rect x="20" y="134" width="150" height="36" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="95" y="157" text-anchor="middle">📊 Excel / 📈 KPI</text>
+          <rect x="530" y="30" width="150" height="36" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="605" y="53" text-anchor="middle">🗓️ Metricool</text>
+          <rect x="530" y="82" width="150" height="36" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="605" y="105" text-anchor="middle">🤖 Claude</text>
+          <rect x="530" y="134" width="150" height="36" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="605" y="157" text-anchor="middle">🎨 Canva</text>
+        </g>
+        <g stroke="#879675" stroke-width="2" fill="none">
+          <path d="M 175 48 Q 280 48 318 88"/>
+          <path d="M 175 100 Q 240 100 318 100"/>
+          <path d="M 175 152 Q 280 152 318 112"/>
+          <path d="M 525 48 Q 420 48 382 88"/>
+          <path d="M 525 100 Q 460 100 382 100"/>
+          <path d="M 525 152 Q 420 152 382 112"/>
+        </g>
+        <circle cx="350" cy="100" r="42" fill="#353F38"/>
+        <text x="350" y="94" text-anchor="middle" font-size="24" fill="#ECD981">⚙️</text>
+        <text x="350" y="118" text-anchor="middle" font-size="12" fill="#FFFFFF">n8n + IA</text>
+      </svg>
+      <p class="legende">Un hub d'automatisation (n8n) + un agent IA branchés sur tous les outils existants</p>
+    </div>
+    <div class="duo">
+      <div class="encadre-fort">
+        <h4>👍 Points forts</h4>
+        <ul>
+          <li>⚡ <strong>Rapide</strong> : pas de développement lourd, pas de migration, premier bénéfice en quelques semaines.</li>
+          <li>↩️ <strong>Réversible</strong> : chaque automatisation peut être arrêtée sans rien casser.</li>
+          <li>🛟 <strong>Peu risqué</strong> : les outils qui fonctionnent restent en l'état.</li>
+          <li>📈 <strong>Le KPI existant continue de servir</strong> de référentiel de suivi.</li>
+          <li>🧱 <strong>Progressif</strong> : on commence par les flux les plus pénibles (demandes, compta).</li>
+        </ul>
+      </div>
+      <div class="encadre-faible">
+        <h4>👎 Points faibles</h4>
+        <ul>
+          <li>🔀 <strong>La fragmentation reste</strong> : les données restent réparties entre plusieurs SaaS, pas de source de vérité unique.</li>
+          <li>🚧 <strong>Frein majeur</strong> : Fotostudio n'a pas d'API publique documentée — les connexions seront fragiles (exports, e-mails parsés) ; les API réseaux sociaux sont restrictives.</li>
+          <li>💸 <strong>Les abonnements restent</strong>, et s'ajoutent n8n + hébergement.</li>
+          <li>🔧 <strong>Maintenance continue</strong> : les scénarios cassent quand un outil tiers évolue.</li>
+          <li>⌨️ <strong>La ressaisie est réduite, pas éliminée</strong>.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="estim">Estimations</h3>
+    <table>
+      <tbody>
+        <tr><td class="cle">⏱️ Durée</td><td><strong>2 à 3 mois</strong> à temps partiel (≈ 120 à 200 h de chantier, rythme limité par le guidage et la validation)</td></tr>
+        <tr><td class="cle">💰 Coût de réalisation (dépense réelle)</td><td><strong>≈ 150 à 400 €</strong> : Claude Pro ~65 € sur la période (jusqu'à ~300 € avec un abonnement supérieur si nécessaire) + VPS et domaine ≈ 100 €</td></tr>
+        <tr><td class="cle">🧑‍💼 Temps humain de guidage</td><td>≈ 40 à 70 h (Cécile + Jérémy), valorisés ≈ 2 000 à 3 500 € — pas une dépense</td></tr>
+        <tr><td class="cle">🔁 Coût annuel</td><td><strong>≈ 1 100 à 1 400 €/an</strong> (abonnements actuels conservés + n8n)</td></tr>
+      </tbody>
+    </table>
+    <div class="concret"><p><strong>Concrètement pour Cécile</strong> : moins d'allers-retours entre les outils sur les tâches répétitives, mais le tableur de bord et la vue d'ensemble n'existent toujours pas à terme.</p></div>
+  </section>
+
+  <section>
+    <h2>🏗️ Piste B — Outil unique sur mesure avec agent IA intégré</h2>
+    <h3 class="principe">Le principe</h3>
+    <p>On développe une application qui prend <strong>tout</strong> en charge : CRM et demandes, agenda et réservations, contrats et facturation, galeries clients, comptabilité micro-fiscale, KPI, publications réseaux sociaux et agent IA intégré. Le socle KPI existant (Python/SQLite) sert de fondation, Fotostudio et Metricool disparaissent, le site WordPress est conservé (et interconnecté, ou refondu au choix).</p>
+    <div class="schema">
+      <svg viewBox="0 0 700 170" width="100%" height="auto" role="img" aria-label="Schéma piste B : un outil unique relié au site et aux réseaux sociaux">
+        <rect x="180" y="30" width="340" height="110" rx="18" fill="#353F38"/>
+        <text x="350" y="68" text-anchor="middle" font-size="15" fill="#FFFFFF" font-weight="700">🏢 Outil unique</text>
+        <text x="350" y="92" text-anchor="middle" font-size="12" fill="#C1D3CE">CRM · agenda · galeries · compta · KPI</text>
+        <text x="350" y="112" text-anchor="middle" font-size="12" fill="#ECD981">+ 🤖 agent IA intégré</text>
+        <g font-size="13" fill="#353F38">
+          <rect x="20" y="60" width="120" height="50" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="80" y="80" text-anchor="middle">🌐 Site</text>
+          <text x="80" y="98" text-anchor="middle" font-size="11" fill="#879675">WordPress</text>
+          <rect x="560" y="60" width="120" height="50" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="620" y="80" text-anchor="middle">🤳👍📌</text>
+          <text x="620" y="98" text-anchor="middle" font-size="11" fill="#879675">Réseaux sociaux</text>
+        </g>
+        <g stroke="#879675" stroke-width="2">
+          <line x1="140" y1="85" x2="180" y2="85"/>
+          <line x1="520" y1="85" x2="560" y2="85"/>
+        </g>
+      </svg>
+      <p class="legende">Une seule application pour tout, avec l'agent IA intégré</p>
+    </div>
+    <div class="duo">
+      <div class="encadre-fort">
+        <h4>👍 Points forts</h4>
+        <ul>
+          <li>🎯 <strong>Une seule source de vérité</strong> : toutes les données au même endroit, cohérence garantie.</li>
+          <li>🚀 <strong>Automatisation maximale</strong> : chaque étape du workflow s'enchaîne dans un seul outil, piloté par l'IA.</li>
+          <li>💸 <strong>Coût récurrent minimal</strong> : plus de Fotostudio ni de Metricool — il reste l'hébergement, le stockage et l'IA.</li>
+          <li>🤝 <strong>Parfaitement adapté</strong> au régime micro-entreprise et aux besoins exacts de Cécile (zéro fonctionnalité inutile).</li>
+          <li>🔐 <strong>Données maîtrisées</strong> : export, sauvegardes, réversibilité totale, socle KPI déjà éprouvé.</li>
+        </ul>
+      </div>
+      <div class="encadre-faible">
+        <h4>👎 Points faibles</h4>
+        <ul>
+          <li>🏋️ <strong>Périmètre énorme</strong> : reconstruire CRM, agenda, galeries, facturation, compta et publication = viser la parité avec un SaaS métier.</li>
+          <li>🐌 <strong>Long avant le premier bénéfice</strong> : l'outillage actuel doit tourner en parallèle pendant tout le développement.</li>
+          <li>🔧 <strong>Toute la maintenance</strong> (correctifs, sauvegardes, sécurité, RGPD, stockage des galeries) repose sur l'entreprise.</li>
+          <li>🚧 <strong>Limites des API réseaux sociaux</strong> : Metricool pourrait devoir être conservé malgré tout.</li>
+          <li>⚠️ <strong>Risque de sous-estimation</strong> : c'est le scénario le plus coûteux du projet.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="estim">Estimations</h3>
+    <table>
+      <tbody>
+        <tr><td class="cle">⏱️ Durée</td><td><strong>9 à 14 mois</strong> à temps partiel (≈ 600 à 900 h de chantier), livré par modules : compta/KPI, demandes/CRM, agenda/galeries/facturation</td></tr>
+        <tr><td class="cle">💰 Coût de réalisation (dépense réelle)</td><td><strong>≈ 500 à 1 700 €</strong> : Claude Pro ~190 à 300 € sur la période (jusqu'à ~1 400 € avec un abonnement supérieur si nécessaire) + VPS, stockage, domaine ≈ 300 €</td></tr>
+        <tr><td class="cle">🧑‍💼 Temps humain de guidage</td><td>≈ 200 à 300 h (Cécile + Jérémy), valorisés ≈ 10 000 à 15 000 € — pas une dépense</td></tr>
+        <tr><td class="cle">🔁 Coût annuel</td><td><strong>≈ 600 à 1 000 €/an</strong> (hébergement + stockage + IA ; + Metricool 0-250 € si nécessaire)</td></tr>
+      </tbody>
+    </table>
+    <div class="concret"><p><strong>Concrètement pour Cécile</strong> : l'outil rêvé à terme… mais il faudra patienter près d'un an avant de tout avoir, et en attendant le quotidien ne change pas.</p></div>
+  </section>
+
+  <section>
+    <h2>🌿 Piste C — Mixte : cœur sur mesure + interconnexion ciblée + agent IA</h2>
+    <h3 class="principe">Le principe</h3>
+    <p>On développe <strong>uniquement ce que les SaaS couvrent mal</strong> : comptabilité micro-fiscale, gestion des charges, KPI et suivi des demandes — en étendant l'outil KPI existant. Fotostudio reste pour ce qu'il fait très bien (réservations, contrats, facturation, galeries), le site WordPress reste comme vitrine. Un hub (n8n) et un agent IA <strong>interchangeable</strong> (voir l'exigence transverse 🔄) relient le tout : les demandes du site nourrissent automatiquement Fotostudio et le cœur métier, la facturation alimente la compta, les publications passent par Metricool, l'IA génère récapitulatifs, relances et contenus.</p>
+    <div class="schema">
+      <svg viewBox="0 0 700 240" width="100%" height="auto" role="img" aria-label="Schéma piste C : cœur métier sur mesure relié par un hub et un agent IA aux outils conservés">
+        <g font-size="13" fill="#353F38">
+          <rect x="20" y="20" width="150" height="36" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="95" y="43" text-anchor="middle">🌐 Site WordPress</text>
+          <rect x="20" y="184" width="150" height="36" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="95" y="207" text-anchor="middle">🤖 Claude</text>
+        </g>
+        <circle cx="280" cy="120" r="40" fill="#353F38"/>
+        <text x="280" y="114" text-anchor="middle" font-size="24" fill="#ECD981">⚙️</text>
+        <text x="280" y="138" text-anchor="middle" font-size="11" fill="#FFFFFF">Hub + IA</text>
+        <g stroke="#879675" stroke-width="2" fill="none">
+          <path d="M 170 38 Q 230 55 250 90"/>
+          <path d="M 170 202 Q 230 185 250 150"/>
+        </g>
+        <rect x="360" y="35" width="150" height="66" rx="14" fill="#FFFFFF" stroke="#879675" stroke-width="2.5"/>
+        <text x="435" y="60" text-anchor="middle" font-size="13" fill="#353F38" font-weight="700">🏢 Cœur métier</text>
+        <text x="435" y="78" text-anchor="middle" font-size="11" fill="#879675">compta · charges · KPI · demandes</text>
+        <text x="435" y="93" text-anchor="middle" font-size="10" fill="#879675">(socle KPI existant)</text>
+        <rect x="360" y="140" width="150" height="66" rx="14" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+        <text x="435" y="165" text-anchor="middle" font-size="13" fill="#353F38" font-weight="700">📋 Fotostudio</text>
+        <text x="435" y="183" text-anchor="middle" font-size="11" fill="#879675">RDV · contrats · factures</text>
+        <text x="435" y="198" text-anchor="middle" font-size="11" fill="#879675">galeries</text>
+        <g stroke="#879675" stroke-width="2" fill="none">
+          <line x1="320" y1="120" x2="360" y2="68"/>
+          <line x1="320" y1="120" x2="360" y2="173"/>
+        </g>
+        <g font-size="13" fill="#353F38">
+          <rect x="550" y="60" width="130" height="36" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="615" y="83" text-anchor="middle">🗓️ Metricool</text>
+          <rect x="550" y="140" width="130" height="36" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="615" y="163" text-anchor="middle">🤳👍📌 Réseaux</text>
+        </g>
+        <g stroke="#879675" stroke-width="2" fill="none">
+          <line x1="510" y1="68" x2="550" y2="78"/>
+          <line x1="510" y1="173" x2="550" y2="158"/>
+          <line x1="680" y1="96" x2="615" y2="140" stroke-dasharray="6 5"/>
+        </g>
+      </svg>
+      <p class="legende">Le cœur métier sur mesure échange avec Fotostudio et le site via un hub + agent IA ; les publications passent par Metricool</p>
+    </div>
+    <div class="duo">
+      <div class="encadre-fort">
+        <h4>👍 Points forts</h4>
+        <ul>
+          <li>✂️ <strong>Supprime la double saisie là où elle coûte le plus</strong> (compta, charges, suivi) sans réinventer Fotostudio.</li>
+          <li>♻️ <strong>Tire parti de l'existant</strong> : socle KPI déjà développé, Fotostudio, site WordPress — les investissements sont préservés.</li>
+          <li>🧱 <strong>Livrable par étapes</strong> : chaque étape apporte un bénéfice immédiat, pas besoin d'attendre la fin pour gagner du temps.</li>
+          <li>🤖 <strong>Automatisation forte sans dépendre d'API fragiles</strong> : les flux critiques (compta, KPI) sont internes à l'outil.</li>
+          <li>🚪 <strong>Porte ouverte vers la piste B</strong> : si Fotostudio ou Metricool ne conviennent plus, leurs modules peuvent être ajoutés au cœur métier plus tard.</li>
+        </ul>
+      </div>
+      <div class="encadre-faible">
+        <h4>👎 Points faibles</h4>
+        <ul>
+          <li>🔗 <strong>Dépendance maintenue</strong> envers Fotostudio et Metricool (abonnements conservés, tarifs subis).</li>
+          <li>🏗️ <strong>Architecture en trois briques</strong> (cœur, hub, IA) plus complexe à maintenir qu'un outil unique.</li>
+          <li>🔌 <strong>Interconnexions à fiabiliser</strong> : les échanges Fotostudio ↔ cœur métier dépendent des moyens d'intégration réellement disponibles (exports CSV, webhooks, e-mails parsés).</li>
+          <li>🔄 <strong>Cohérence des données</strong> à surveiller entre le cœur et Fotostudio.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="estim">Estimations</h3>
+    <table>
+      <tbody>
+        <tr><td class="cle">⏱️ Durée</td><td><strong>5 à 8 mois</strong> à temps partiel (≈ 300 à 450 h de chantier), par étapes : compta/charges (mois 1-2), KPI et demandes (mois 3-4), hub + IA (mois 5-6), rodage (mois 7-8)</td></tr>
+        <tr><td class="cle">💰 Coût de réalisation (dépense réelle)</td><td><strong>≈ 250 à 950 €</strong> : Claude Pro ~105 à 170 € sur la période (jusqu'à ~800 € avec un abonnement supérieur si nécessaire) + VPS et domaine ≈ 150 €</td></tr>
+        <tr><td class="cle">🧑‍💼 Temps humain de guidage</td><td>≈ 100 à 150 h (Cécile + Jérémy), valorisés ≈ 5 000 à 7 500 € — pas une dépense</td></tr>
+        <tr><td class="cle">🔁 Coût annuel</td><td><strong>≈ 1 000 à 1 500 €/an</strong> (Fotostudio + Metricool + n8n + IA + hébergement + Canva + domaine)</td></tr>
+      </tbody>
+    </table>
+    <div class="concret"><p><strong>Concrètement pour Cécile</strong> : la compta et le suivi se font dans un outil fait pour elle dès le mois 2, les demandes arrivent toutes seules, les récapitulatifs tombent chaque semaine — et le reste continue de fonctionner comme aujourd'hui.</p></div>
+    <details>
+      <summary>🔎 Pour les curieux · le détail des coûts annuels de la piste C</summary>
+      <table>
+        <thead><tr><th>Poste</th><th>€/an</th></tr></thead>
+        <tbody>
+          <tr><td>Fotostudio (29 €/mois)</td><td>348 €</td></tr>
+          <tr><td>Metricool (gratuit pour 1 marque, ~20 $/mois au-delà)</td><td>0 – 250 €</td></tr>
+          <tr><td>n8n auto-hébergé (VPS ~8 €/mois) ou cloud (24 €/mois)</td><td>~100 € (ou 288 €)</td></tr>
+          <tr><td>API IA (selon l'usage)</td><td>200 – 400 €</td></tr>
+          <tr><td>Hébergement du cœur métier (VPS)</td><td>~100 €</td></tr>
+          <tr><td>Canva (conservé)</td><td>~120 €</td></tr>
+          <tr><td>Domaine</td><td>~15 €</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>≈ 1 000 – 1 500 €/an</strong></td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <section>
+    <h2>📊 Comparatif synthétique</h2>
+    <div class="schema">
+      <div class="barres">
+        <div class="barre-ligne"><span class="barre-label">🧩 A — Interconnexion</span><div class="barre-conteneur"><div class="barre a" style="width: 22%;">2,75 k€</div></div></div>
+        <div class="barre-ligne"><span class="barre-label">🌿 C — Mixte</span><div class="barre-conteneur"><div class="barre c" style="width: 50%;">6,25 k€</div></div></div>
+        <div class="barre-ligne"><span class="barre-label">🏗️ B — Outil unique</span><div class="barre-conteneur"><div class="barre b" style="width: 100%;">12,5 k€</div></div></div>
+      </div>
+      <p class="legende">Temps humain de guidage valorisé (valeurs médianes, hypothèse 50 €/h, marge ±30 %) — la dépense réelle se limite aux abonnements (150 à 1 700 € selon la piste)</p>
+    </div>
+    <table>
+      <thead><tr><th>Critère</th><th>🧩 A</th><th>🏗️ B</th><th>🌿 C</th></tr></thead>
+      <tbody>
+        <tr><td>⏱️ Durée de réalisation</td><td>2 à 3 mois</td><td>9 à 14 mois</td><td>5 à 8 mois</td></tr>
+        <tr><td>💰 Coût de réalisation (dépense réelle)</td><td>150 – 400 €</td><td>500 – 1 700 €</td><td>250 – 950 €</td></tr>
+        <tr><td>🧑‍💼 Temps humain de guidage (valorisé)</td><td>2 – 3,5 k€</td><td>10 – 15 k€</td><td>5 – 7,5 k€</td></tr>
+        <tr><td>🔁 Coût annuel</td><td>1 100 – 1 400 €</td><td>600 – 1 000 €</td><td>1 000 – 1 500 €</td></tr>
+        <tr><td>🤖 Automatisation du workflow</td><td>Partielle (limites API)</td><td>Maximale</td><td>Forte sur les flux critiques</td></tr>
+        <tr><td>🎯 Source de vérité unique</td><td>Non</td><td>Oui</td><td>Partielle (cœur + Fotostudio)</td></tr>
+        <tr><td>⚠️ Risque de réalisation</td><td>Faible</td><td>Élevé (périmètre)</td><td>Moyen</td></tr>
+        <tr><td>↩️ Réversibilité / progressivité</td><td>Très bonne</td><td>Faible (tout ou rien)</td><td>Bonne (par étapes)</td></tr>
+        <tr><td>🔗 Dépendance aux SaaS tiers</td><td>Forte</td><td>Faible</td><td>Moyenne</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🎁 Conclusion et recommandation</h2>
+    <ul>
+      <li>🏗️ <strong>La piste B</strong> est la cible rêvée à long terme… mais son coût et son délai la rendent imprudente comme premier chantier pour une entreprise unipersonnelle.</li>
+      <li>🧩 <strong>La piste A</strong> améliore vite le quotidien… mais laisse la fragmentation intacte et se heurte au mur de l'API Fotostudio.</li>
+      <li>🌿 <strong>La piste C est recommandée</strong> ✅ : l'effort se concentre là où la valeur est la plus haute (compta, KPI, demandes — sur la base de l'outil KPI existant), l'essentiel de la double saisie disparaît, l'agent IA et le hub automatisent le workflow, et une porte reste ouverte vers la piste B si Fotostudio ou Metricool cessent de convenir.</li>
+    </ul>
+    <div class="reco">
+      <p class="titre">📋 Prochaine étape</p>
+      <p>Le cahier des charges (versionné <code>AAAAMMJJTHHMM</code>) précisera le périmètre retenu sur la base de cette recommandation.</p>
+    </div>
+  </section>
+
+  <footer>
+    Cécile Plessis Photographe <span class="sep">•</span> Étude technique <span class="sep">•</span> 12/12/2026
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+# 📸 État des lieux — le système d'information de Cécile Plessis
+
+> Document de cadrage du projet de refonte du système d'information.
+> Date : 12/12/2026 — Mis à jour le 12/12/2026
+
+## 🌱 L'entreprise en deux mots
+
+**Cécile Plessis Photographe**, c'est :
+
+- 👩‍🎨 une entreprise **unipersonnelle** au régime **micro-entreprise** (l'ancêtre de l'auto-entreprise, mais en plus court à dire 😉) ;
+- 📷 deux activités : la **photographie sociale** (naissance, nouveau-né, grossesse, famille, mariage, identité) et la **photographie artistique** (collections exposées et vendues) ;
+- 📍 un ancrage à **Cahors (Lot)**, auprès des familles du territoire ;
+- 🌐 une vitrine en ligne : **[cecileplessis.com](https://cecileplessis.com)**.
+
+## 🗺️ La carte des outils (aujourd'hui)
+
+Pour gérer toute son activité, Cécile jongle aujourd'hui avec **une dizaine d'outils** qui ne se parlent pas entre eux :
+
+| Outil | À quoi ça sert | Type |
+|---|---|---|
+| 🌐 [cecileplessis.com](https://cecileplessis.com) | Vitrine : prestations, blog, collections, témoignages, prise de rendez-vous | Site WordPress |
+| 📋 [Fotostudio](https://www.fotostudio.io/fr) | CRM, réservations, contrats, facturation, galeries clients, bons cadeaux | SaaS photo |
+| 📊 Excel | Comptabilité, suivi d'activité, gestion des charges | Classeurs locaux |
+| 📈 [KPI](https://github.com/jeremyplessis/kpi) | Suivi des demandes et calcul des indicateurs | Appli maison Python/SQLite |
+| 🤳 Instagram | Présence et prospection sociale | Réseau social |
+| 👍 Facebook | Présence et prospection sociale | Réseau social |
+| 📌 Pinterest | Présence et prospection (visuels, collections) | Réseau social |
+| 🗓️ Metricool | Programmation et stats des publications | SaaS |
+| 🤖 Claude Pro | Assistant IA au quotidien : rédaction, analyse, appui | SaaS IA |
+| 🎨 [Canva](https://www.canva.com/fr_fr/) (abonnement en cours) | Création des visuels et supports de communication | SaaS création |
+
+Et voici comment tout ce petit monde s'articule (ou plutôt… cohabite 😅) :
+
+```mermaid
+flowchart LR
+    subgraph exterieur["🌍 Le monde"]
+        clients("Client·es<br/>& prospects")
+    end
+    subgraph vitrine["✨ Vitrine"]
+        site["🌐 Site WordPress"]
+        insta["🤳 Instagram"]
+        fb["👍 Facebook"]
+        pin["📌 Pinterest"]
+    end
+    subgraph gestion["🗂️ Gestion (sans lien entre eux)"]
+        foto["📋 Fotostudio<br/>CRM · RDV · galeries"]
+        excel["📊 Excel<br/>compta · charges"]
+        kpi["📈 KPI<br/>suivi · indicateurs"]
+        metr["🗓️ Metricool<br/>program. réseaux"]
+    end
+    clients --> site
+    clients --> insta & fb & pin
+    metr -.-> insta & fb & pin
+    clients -. "demandes" .-> foto
+    foto -. "ressaisie 😩" .-> excel
+    excel -. "import" .-> kpi
+```
+
+<details>
+<summary>🔎 Pour les curieux · le détail de chaque outil</summary>
+
+**🌐 Site web (cecileplessis.com)** — vitrine métier sous **WordPress** : pages prestations (mariage, famille, grossesse, nouveau-né), blog, collections artistiques, témoignages et formulaires de prise de rendez-vous. C'est le point d'entrée principal des prospects, mais son contenu n'est pas relié aux outils de gestion.
+
+**📋 Fotostudio** — plateforme SaaS dédiée aux photographes : CRM clients, calendrier et réservations en ligne, contrats, facturation, galeries photo livrées aux clients, bons cadeaux, newsletters. C'est l'outil métier le plus complet, mais il n'est pas connecté aux tableaux de suivi ni au site.
+
+**📊 Excel** — plusieurs classeurs servent de registre historique : comptabilité (recettes/dépenses au régime micro-fiscal), suivi d'activité et gestion des charges. Ces données alimentent les KPI mais demandent une saisie manuelle répétée.
+
+**📈 Outil KPI (github.com/jeremyplessis/kpi)** — application personnalisée développée en interne (**Python 3.13 / SQLite**) : saisie du suivi des demandes, calcul des indicateurs, tableau de bord, import du classeur Excel d'origine. En cours de développement : export PDF et connecteur Google Analytics 4. Il remplace progressivement le classeur Excel de suivi.
+
+**🤳👍📌 Réseaux sociaux (Instagram, Facebook, Pinterest)** — canaux de visibilité et de prospection ; Pinterest valorise notamment les visuels et les collections artistiques.
+
+**🗓️ Metricool** — planification multi-réseaux des publications, suivi des statistiques d'audience.
+
+**🤖 Claude (Pro)** — assistant IA utilisé au quotidien pour la rédaction (posts, newsletters, réponses clients), l'analyse et l'appui administratif.
+
+**🎨 Canva** — création des visuels de communication (posts réseaux sociaux, supports imprimés, éléments graphiques), abonnement en cours.
+
+</details>
+
+## 😅 Ce qui coince aujourd'hui
+
+L'ensemble fonctionne… mais la **dispersion des outils rend la gestion quotidienne compliquée** :
+
+1. 🔀 **Les données sont éparpillées** : infos clients et finances réparties entre Fotostudio, Excel, KPI et le site, sans source unique de vérité.
+2. ⌨️ **Trop de ressaisies** : une même info (une demande, une séance, un paiement) est tapée plusieurs fois — temps perdu et risque d'erreur.
+3. 🕶️ **Pas de vue d'ensemble** : aucun endroit où voir ensemble l'activité commerciale, la compta, les KPI et la communication.
+4. 💸 **Des abonnements qui s'additionnent** : Fotostudio, Metricool, Canva, Claude Pro… parfois pour des besoins qui se recouvrent.
+5. 💾 **Des données fragiles** : la compta et l'historique reposent en partie sur des classeurs locaux, peu sauvegardés, peu automatisés.
+6. 🧱 **Vitrine et gestion déconnectées** : le site et les réseaux sociaux d'un côté, les outils de gestion de l'autre — rien ne circule (prospects, rendez-vous, galeries).
+
+<details>
+<summary>🔎 Pour les curieux · le détail des risques techniques</summary>
+
+- Fotostudio ne propose pas d'API publique documentée : les échanges automatiques avec cet outil sont fragiles (exports CSV, e-mails, saisie manuelle).
+- Les API d'Instagram/Facebook/Pinterest restreignent la publication automatique depuis un outil tiers ; Metricool reste utile pour cela.
+- Les classeurs Excel locaux ne disposent ni de sauvegarde automatisée ni de contrôle de cohérence ; l'outil KPI (SQLite) sauvegarde déjà la base, mais la donnée de référence reste double.
+- Le site WordPress et les formulaires de contact ne sont pas interconnectés avec Fotostudio : les demandes arrivent par e-mail et doivent être recopiées.
+
+</details>
+
+## 🎯 Ce qu'on veut : un outil unique qui bosse pour Cécile
+
+Le but du projet : **créer un outil unique** qui couvre tous ces besoins et **automatise au maximum le workflow** — moins de saisie manuelle, plus de choses qui se font toutes seules ✨.
+
+- ✅ **Gestion clients et demandes** : suivi des demandes entrantes (site, réseaux), CRM et historique client.
+- ✅ **Planification** : agenda des séances, réservations, rappels.
+- ✅ **Comptabilité micro-entreprise** : recettes, charges, régime micro-fiscal, exports pour la déclaration.
+- ✅ **Suivi d'activité et KPI** : reprise des indicateurs existants de l'outil KPI, tableau de bord consolidé.
+- ✅ **Communication** : planification des publications réseaux sociaux, statistiques d'audience, visuels.
+- ✅ **Appui IA** : un assistant IA intégré dans le quotidien.
+- ✅ **Vitrine cohérente** : en lien avec le site web existant (ou refonte intégrée, selon l'étude).
+
+🤖 **L'intégration d'un agent IA**, 🔗 **l'interconnexion des outils existants**, ou les deux à la fois, constituent une **piste sérieuse** : faire en sorte que les étapes récurrentes (demande → rendez-vous → séance → galerie → facturation → suivi) s'enchaînent automatiquement, sans ressaisie.
+
+<details>
+<summary>🔎 Pour les curieux · workflow actuel cible</summary>
+
+```mermaid
+flowchart LR
+    D("📥 Demande") --> R("🗓️ Rendez-vous")
+    R --> S("📸 Séance")
+    S --> G("🖼️ Galerie")
+    G --> F("🧾 Facturation")
+    F --> S2("📈 Suivi & KPI")
+```
+
+Chaque flèche est aujourd'hui une **saisie manuelle** dans un outil différent. L'objectif de l'outil unique est que chaque étape alimente automatiquement la suivante.
+
+</details>
+
+## 🗺️ Et maintenant ?
+
+1. 🛠️ **Étude technique** : analyser les solutions possibles (voir l'[étude technique](etude-technique.md)).
+2. 📋 **Cahier des charges** : rédiger le cahier des charges de l'outil unique, versionné au format `AAAAMMJJTHHMM`.
+3. 🚀 **Réalisation** : implémentation sur la base du cahier des charges validé.

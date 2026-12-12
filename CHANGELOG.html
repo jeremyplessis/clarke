@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe</title>
+<meta name="description" content="Suivi des changements du projet de refonte du système d'information de Cécile Plessis Photographe.">
+<!-- Typographies officielles : Laviossa (titres) et Roundo (textes).
+     Substitutions web conformes à la charte : Recoleta (titres) et Red Hat Display (textes). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Palette — Charte Graphique Cécile Plessis =====
+     01. Jaune      #ECD981
+     02. Bleu       #C1D3CE
+     03. Vert clair #D1CF95
+     04. Vert       #879675
+     05. Beige      #F4F2ED
+     06. Sapin      #353F38
+  ======================================================== */
+  :root {
+    --jaune: #ECD981;
+    --bleu: #C1D3CE;
+    --vert-clair: #D1CF95;
+    --vert: #879675;
+    --beige: #F4F2ED;
+    --sapin: #353F38;
+    --blanc: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Roundo', 'Red Hat Display', 'Segoe UI', sans-serif;
+    color: var(--sapin);
+    background-color: var(--beige);
+    background-image:
+      linear-gradient(rgba(53, 63, 56, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(53, 63, 56, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    line-height: 1.65;
+  }
+  h1, h2 { font-family: 'Laviossa', 'Recoleta', 'Red Hat Display', Georgia, serif; line-height: 1.25; }
+  .wrap { max-width: 50rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  header.hero {
+    background: var(--sapin);
+    color: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+  header.hero .sur-titre {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.8rem;
+    color: var(--jaune);
+    margin: 0 0 0.75rem;
+  }
+  header.hero h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+
+  /* ===== Entrées (date décroissante) ===== */
+  .entree {
+    background: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 1.5rem 2rem;
+    margin-top: 2rem;
+    box-shadow: 0 1px 3px rgba(53,63,56,0.08);
+  }
+  .entree h2 {
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--vert-clair);
+  }
+  .entree h2 .pastille {
+    display: inline-block;
+    width: 0.7rem; height: 0.7rem;
+    margin-right: 0.6rem;
+    border-radius: 50%;
+    background: var(--jaune);
+    vertical-align: baseline;
+  }
+  ul { padding-left: 1.3rem; margin: 0; }
+  li { margin: 0.4rem 0; }
+  li::marker { color: var(--vert); }
+  a { color: var(--vert); text-underline-offset: 3px; }
+  a:hover { color: var(--sapin); }
+  code {
+    background: var(--beige);
+    border-radius: 0.35rem;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.9em;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--vert);
+  }
+  footer .sep { color: var(--jaune); margin: 0 0.5rem; }
+
+  @media (max-width: 40rem) {
+    header.hero, .entree { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="sur-titre">Suivi des changements</p>
+    <h1>CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe</h1>
+  </header>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 10:10</h2>
+    <ul>
+      <li>Étude technique : ajout de l'exigence transverse « agent IA interchangeable » — aucune dépendance à un agent plutôt qu'un autre, interface standard, prompts et outils versionnés indépendamment du fournisseur, changement d'agent par simple configuration (md + HTML, avec repli technique sur les moyens concrets : orchestration découplée, API compatibles OpenAI / MCP, couche d'abstraction fournisseur).</li>
+      <li>AGENTS.md : consignation de cette exigence.</li>
+      <li>AGENTS.md : à chaque étape importante du projet, un commit git associé est réalisé (format conventional commits) ; commit initial du dépôt.</li>
+    </ul>
+  </article>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 10:04</h2>
+    <ul>
+      <li>Correction de l'équipe de réalisation : développement majoritairement confié à un agent IA Claude Pro (ou abonnement supérieur si nécessaire), guidé par Cécile et aidé par Jérémy. Mise à jour d'AGENTS.md, des hypothèses et des estimations de <code>documentation/etude-technique.md</code> et <code>.html</code> (dépense réelle = abonnements + infrastructure ; temps humain de guidage valorisé à titre indicatif ; durées inchangées).</li>
+      <li>AGENTS.md : le cahier des charges devra détailler un planning de réalisation pour donner à l'utilisateur·ice une vision globale du projet et de son avancement.</li>
+    </ul>
+  </article>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 08:51</h2>
+    <ul>
+      <li>Application du nouveau style rédactionnel à tous les documents : ton léger avec émoticônes, schémas et graphiques (Mermaid en markdown, SVG/CSS en HTML), orientation utilisateur·ice (paragraphe « concrètement pour Cécile » par piste), parties techniques masquées dans des replis <code>&lt;details&gt;</code>.</li>
+      <li>Réécriture de <code>documentation/etat-des-lieux.md</code> et <code>.html</code> : cartes outils, schéma SVG de l'outillage actuel, workflow visuel, replis techniques.</li>
+      <li>Réécriture de <code>documentation/etude-technique.md</code> et <code>.html</code> : schémas d'architecture par piste, graphique comparatif des coûts, replis techniques (hypothèses, détail des coûts annuels).</li>
+      <li>AGENTS.md : ajout de la section « Style de rédaction des documents » (ton léger et émoticônes, lisibilité par schémas, orientation utilisateur·ice, replis pour les parties techniques).</li>
+    </ul>
+  </article>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 08:46</h2>
+    <ul>
+      <li>Création de l'étude technique comparative des solutions (<code>documentation/etude-technique.md</code> + version HTML) : 3 solutions étudiées (A — interconnexion des outils existants, B — outil unique sur mesure avec agent IA, C — mixte), chacune avec points forts, points faibles, estimation de durée de réalisation (1 personne + 1 agent IA), coût de réalisation et coût annuel ; comparatif synthétique et recommandation de la solution C.</li>
+      <li>AGENTS.md : ajout des règles applicables à l'étude des solutions (points forts/faibles, estimations de durée, de coût de réalisation et de coût annuel, avec hypothèses explicites).</li>
+    </ul>
+  </article>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 08:36</h2>
+    <ul>
+      <li>État des lieux : ajout du besoin d'automatisation maximale du workflow de Cécile ; l'intégration d'un agent IA, l'interconnexion des outils existants, ou les deux, sont identifiées comme piste sérieuse.</li>
+    </ul>
+  </article>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 08:30</h2>
+    <ul>
+      <li>Création de l'état des lieux du système d'information (<code>documentation/etat-des-lieux.md</code> + version HTML conforme à la charte graphique) : présentation de l'entreprise, inventaire des 10 outils existants, constats et problématiques, besoins identifiés, prochaines étapes.</li>
+      <li>Création du présent fichier de suivi des changements.</li>
+      <li>Création de la version HTML du CHANGELOG, doublant <code>CHANGELOG.md</code>.</li>
+    </ul>
+  </article>
+
+  <footer>
+    Cécile Plessis Photographe <span class="sep">•</span> CHANGELOG <span class="sep">•</span> Projet de refonte du système d'information
+  </footer>
+
+</div>
+</body>
+</html>
