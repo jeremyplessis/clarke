@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 10:22
+
+- Nouvelle exigence consignée : des **tâches planifiées doivent pouvoir être confiées au système** (envois de mails, relances, établissement d'un planning de travail à destination de Cécile, etc.) — ajoutée aux besoins de l'état des lieux (md + HTML), aux principes des pistes A et C de l'étude technique (md + HTML, prises en charge par le hub) et à AGENTS.md.
+
 ## Le 12/12/2026 à 10:21
 
 - État des lieux : ajout de **Gmail** à la liste des outils (échanges avec les client·es et prospects ; utilisé par Fotostudio pour ses messages mis en forme, avec reprise automatique des messages clients et rattachement au dossier). Schéma SVG mis à jour (md + HTML).

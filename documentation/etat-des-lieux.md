@@ -112,6 +112,7 @@ Le but du projet : **créer un outil unique** qui couvre tous ces besoins et **a
 - ✅ **Suivi d'activité et [KPI](glossaire.md#kpi)** : reprise des indicateurs existants de l'outil KPI, tableau de bord consolidé.
 - ✅ **Communication** : planification des publications réseaux sociaux, statistiques d'audience, visuels.
 - ✅ **Appui IA** : un assistant IA intégré dans le quotidien.
+- ✅ **Tâches planifiées** : confier au système les envois de mails, les relances, l'établissement du planning de travail de Cécile… bref, tout ce qui peut s'anticiper 🗓️.
 - ✅ **Vitrine cohérente** : en lien avec le site web existant (ou refonte intégrée, selon l'étude).
 
 🤖 **L'intégration d'un [agent IA](glossaire.md#agent-ia)**, 🔗 **l'interconnexion des outils existants**, ou les deux à la fois, constituent une **piste sérieuse** : faire en sorte que les étapes récurrentes (demande → rendez-vous → séance → galerie → facturation → suivi) s'enchaînent automatiquement, sans ressaisie.

@@ -54,7 +54,7 @@ Les estimations reposent sur des hypothèses explicites, à affiner dans le cahi
 
 ### 💡 Le principe
 
-On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un [hub d'automatisation](glossaire.md#hub-automatisation) ([n8n](glossaire.md#n8n)) et un [agent IA](glossaire.md#agent-ia) **interchangeable** (voir l'exigence transverse 🔄) qui font circuler les informations, en s'appuyant notamment sur les connecteurs MCP de Fotostudio et du site WordPress : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus.
+On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un [hub d'automatisation](glossaire.md#hub-automatisation) ([n8n](glossaire.md#n8n)) et un [agent IA](glossaire.md#agent-ia) **interchangeable** (voir l'exigence transverse 🔄) qui font circuler les informations, en s'appuyant notamment sur les connecteurs MCP de Fotostudio et du site WordPress : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus. Le hub prend aussi en charge les **tâches planifiées** : envois de mails, relances, établissement du planning de travail de Cécile ⏰.
 
 ```mermaid
 flowchart LR
@@ -136,7 +136,7 @@ flowchart LR
 
 ### 💡 Le principe
 
-On développe **uniquement ce que les [SaaS](glossaire.md#saas) couvrent mal** : comptabilité micro-fiscale, gestion des charges, KPI et suivi des demandes — en étendant l'outil KPI existant. Fotostudio reste pour ce qu'il fait très bien (réservations, contrats, facturation, galeries), le site WordPress reste comme vitrine. Un hub (n8n) et un agent IA **interchangeable** (voir l'exigence transverse 🔄) relient le tout — en s'appuyant sur les connecteurs MCP de Fotostudio et du site WordPress, et sur le flux déjà automatique Gmail → Fotostudio (chaque message client est rattaché au dossier) : les demandes du site nourrissent Fotostudio et le cœur métier, la facturation alimente la compta, les publications passent par Metricool, l'IA génère récapitulatifs, relances et contenus.
+On développe **uniquement ce que les [SaaS](glossaire.md#saas) couvrent mal** : comptabilité micro-fiscale, gestion des charges, KPI et suivi des demandes — en étendant l'outil KPI existant. Fotostudio reste pour ce qu'il fait très bien (réservations, contrats, facturation, galeries), le site WordPress reste comme vitrine. Un hub (n8n) et un agent IA **interchangeable** (voir l'exigence transverse 🔄) relient le tout — en s'appuyant sur les connecteurs MCP de Fotostudio et du site WordPress, et sur le flux déjà automatique Gmail → Fotostudio (chaque message client est rattaché au dossier) : les demandes du site nourrissent Fotostudio et le cœur métier, la facturation alimente la compta, les publications passent par Metricool, l'IA génère récapitulatifs, relances et contenus. Les **tâches planifiées** (envois de mails, relances, planning de travail) sont confiées au hub ⏰.
 
 ```mermaid
 flowchart LR

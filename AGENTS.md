@@ -25,6 +25,10 @@ Un **serveur dédié à domicile** peut être hébergé si besoin. C'est une opt
 - **Fotostudio** et le **site WordPress** disposent de **connecteurs MCP**, utilisables pour automatiser des tâches.
 - **Gmail** est utilisé par Fotostudio pour envoyer les messages mis en forme par ses soins ; lorsqu'un message client arrive sur Gmail, il est **automatiquement repris dans Fotostudio** et **rattaché au dossier** du prospect / client.
 
+## Tâches planifiées
+
+La solution doit permettre de **confier des tâches planifiées au système** : envois de mails, relances, établissement d'un planning de travail à destination de Cécile, etc.
+
 ## Documentation
 
 - Tous les fichiers de documentation, **y compris `CHANGELOG.md`**, sont écrits en **markdown**, **à l'exception du présent fichier AGENTS.md**.
