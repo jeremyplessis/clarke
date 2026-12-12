@@ -94,6 +94,24 @@
     font-size: 0.9em;
   }
 
+  /* ===== Replis ===== */
+  details {
+    background: var(--beige);
+    border: 1px solid var(--bleu);
+    border-radius: 0.9rem;
+    padding: 0.9rem 1.4rem;
+    margin: 1.25rem 0;
+  }
+  details[open] { padding-bottom: 1.4rem; }
+  details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--vert);
+  }
+  details summary:hover { color: var(--sapin); }
+  details summary::marker { color: var(--jaune); }
+  .entree p.resume { margin: 0 0 0.75rem; }
+
   footer {
     text-align: center;
     margin-top: 3rem;
@@ -116,215 +134,340 @@
   </header>
 
   <article class="entree">
-    <h2><span class="pastille"></span>Le 12/12/2026 à 18:25</h2>
-    <ul>
-      <li>État des lieux (md + HTML) : nouveau besoin ajouté à la cible — l'outil devra <strong>maintenir le référencement naturel (SEO) du site Internet à jour</strong>. Nouveau terme « SEO / référencement naturel » ajouté au glossaire (md + HTML, 25 termes au total), lié depuis l'état des lieux.</li>
-    </ul>
-  </article>
-
-  <article class="entree">
-    <h2><span class="pastille"></span>Le 12/12/2026 à 18:20</h2>
-    <ul>
-      <li>État des lieux (md + HTML) : ajout des <strong>clients lourds de retouche photo</strong> dans la carte des outils — DesignCraft, Lightroom, Photoshop, Evoto, Photomecanic, XnConvert (installés sur le Mac Studio, « labo photo » local non remis en cause par la refonte).</li>
-    </ul>
-  </article>
-
-  <article class="entree">
-    <h2><span class="pastille"></span>Le 12/12/2026 à 18:15</h2>
-    <ul>
-      <li>État des lieux (md + HTML) : ajout de <strong>Word</strong> dans la carte des outils — Cécile y mémorise les réponses rédigées par Claude, les imprime et les conserve sur papier sur son bureau (mémoire physique des meilleures réponses IA).</li>
-    </ul>
-  </article>
-
-  <article class="entree">
-    <h2><span class="pastille"></span>Le 12/12/2026 à 18:10</h2>
-    <ul>
-      <li>État des lieux (md + HTML) : précision sur l'usage de <strong>Metricool</strong> — utilisé uniquement pour <strong>Google My Business et Pinterest</strong>, pas pour Instagram ni Facebook (tableau, schéma Mermaid/SVG et repli de détail corrigés).</li>
-    </ul>
-  </article>
-
-  <article class="entree">
-    <h2><span class="pastille"></span>Le 12/12/2026 à 18:04</h2>
-    <ul>
-      <li>État des lieux (md + HTML) : ajout de <strong>Google My Business</strong> dans la carte des outils — fiche d'établissement Google (visibilité Google Maps, recherche locale, avis clients) ajoutée au tableau des outils, au schéma Mermaid/SVG et au repli de détail.</li>
-    </ul>
+    <h2><span class="pastille"></span>Le 12/12/2026 à 22:25</h2>
+    <p class="resume">Mise en forme du CHANGELOG : chaque entrée commence par une phrase de résumé (50 mots maximum), sa liste de détails est masquée dans un repli, et l'ordre chronologique décroissant est corrigé. Même structure dans la version HTML.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>CHANGELOG (md + HTML) : chaque entrée comporte désormais <strong>une phrase de résumé</strong> (50 mots maximum) suivie de sa <strong>liste de détails masquée dans un repli</strong> (<code>&lt;details&gt;</code> en markdown et en HTML).</li>
+        <li>Ordre chronologique décroissant vérifié et corrigé : l'entrée « 18:41 » (étude technique OVH / Thrive Architect) était apparue <strong>sous</strong> les entrées « 18:25 » à « 18:04 » ; elle est remise en tête.</li>
+        <li>Style des replis de la version HTML aligné sur celui des autres documents (charte du projet).</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 18:41</h2>
-    <ul>
-      <li>Étude technique (md + HTML) : prise en compte de l'hébergement <strong>OVH mutualisé</strong> et de <strong>Thrive Architect</strong> — nouvelle hypothèse « Site web existant » dans le repli des hypothèses (le serveur mutualisé ne peut pas héberger le hub ni l'outil sur mesure, qui auront leur propre serveur) ; piste A : le site reste à l'identique, rien à migrer ; piste B : l'outil unique aura son propre serveur et un nouveau point faible (refonte éventuelle du site = reconstituer les pages Thrive Architect).</li>
-    </ul>
+    <p class="resume">Étude technique : l'hébergement OVH mutualisé et la mise en page Thrive Architect sont pris en compte — hypothèse commune, site inchangé en piste A, serveur dédié et nouveau point faible pour la piste B.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Étude technique (md + HTML) : prise en compte de l'hébergement <strong>OVH mutualisé</strong> et de <strong>Thrive Architect</strong> — nouvelle hypothèse « Site web existant » dans le repli des hypothèses (le serveur mutualisé ne peut pas héberger le hub ni l'outil sur mesure, qui auront leur propre serveur) ; piste A : le site reste à l'identique, rien à migrer ; piste B : l'outil unique aura son propre serveur et un nouveau point faible (refonte éventuelle du site = reconstituer les pages Thrive Architect).</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 18:25</h2>
+    <p class="resume">État des lieux : l'outil cible devra maintenir le référencement naturel (SEO) du site Internet à jour ; nouveau terme « SEO / référencement naturel » au glossaire (25 termes).</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>État des lieux (md + HTML) : nouveau besoin ajouté à la cible — l'outil devra <strong>maintenir le référencement naturel (SEO) du site Internet à jour</strong>. Nouveau terme « SEO / référencement naturel » ajouté au glossaire (md + HTML, 25 termes au total), lié depuis l'état des lieux.</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 18:20</h2>
+    <p class="resume">État des lieux : ajout des clients lourds de retouche photo (DesignCraft, Lightroom, Photoshop, Evoto, PhotoMechanic, XnConvert) — le « labo photo » du Mac Studio, non remis en cause par la refonte.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>État des lieux (md + HTML) : ajout des <strong>clients lourds de retouche photo</strong> dans la carte des outils — DesignCraft, Lightroom, Photoshop, Evoto, Photomecanic, XnConvert (installés sur le Mac Studio, « labo photo » local non remis en cause par la refonte).</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 18:15</h2>
+    <p class="resume">État des lieux : ajout de Word — Cécile y conserve sur papier les meilleures réponses rédigées par Claude, une mémoire physique posée sur son bureau.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>État des lieux (md + HTML) : ajout de <strong>Word</strong> dans la carte des outils — Cécile y mémorise les réponses rédigées par Claude, les imprime et les conserve sur papier sur son bureau (mémoire physique des meilleures réponses IA).</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 18:10</h2>
+    <p class="resume">État des lieux : Metricool sert uniquement pour Google My Business et Pinterest, pas pour Instagram ni Facebook — tableau, schéma et repli de détail corrigés.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>État des lieux (md + HTML) : précision sur l'usage de <strong>Metricool</strong> — utilisé uniquement pour <strong>Google My Business et Pinterest</strong>, pas pour Instagram ni Facebook (tableau, schéma Mermaid/SVG et repli de détail corrigés).</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 18:04</h2>
+    <p class="resume">État des lieux : Google My Business rejoint la carte des outils — visibilité Google Maps, recherche locale et avis clients au tableau, au schéma et au repli de détail.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>État des lieux (md + HTML) : ajout de <strong>Google My Business</strong> dans la carte des outils — fiche d'établissement Google (visibilité Google Maps, recherche locale, avis clients) ajoutée au tableau des outils, au schéma Mermaid/SVG et au repli de détail.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 17:45</h2>
-    <ul>
-      <li>Consignation de l'hébergement du site : <strong>OVH, serveur mutualisé</strong>, et de la mise en page réalisée avec <strong>Thrive Architect</strong> (extension WordPress de construction de pages) — AGENTS.md (section « Intégrations existantes ») et état des lieux (md + HTML). Deux nouveaux termes au glossaire (md + HTML) : <strong>hébergement mutualisé</strong> et <strong>Thrive Architect</strong> (24 termes au total), liés depuis l'état des lieux.</li>
-    </ul>
+    <p class="resume">Consignation de l'hébergement du site — OVH, serveur mutualisé — et de sa mise en page avec Thrive Architect : AGENTS.md, état des lieux, et deux nouveaux termes au glossaire (24 au total).</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Consignation de l'hébergement du site : <strong>OVH, serveur mutualisé</strong>, et de la mise en page réalisée avec <strong>Thrive Architect</strong> (extension WordPress de construction de pages) — AGENTS.md (section « Intégrations existantes ») et état des lieux (md + HTML). Deux nouveaux termes au glossaire (md + HTML) : <strong>hébergement mutualisé</strong> et <strong>Thrive Architect</strong> (24 termes au total), liés depuis l'état des lieux.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 13:44</h2>
-    <ul>
-      <li>Étude technique (md + HTML) : ajout des replis « détail des coûts annuels » pour les pistes <strong>A</strong> (≈ 900–1 300 €/an : Fotostudio, Metricool, Canva, Claude Pro, API IA, hub Activepieces gratuit, VPS, domaine) et <strong>B</strong> (≈ 600–1 000 €/an : hébergement, stockage galeries, API IA, Claude Pro, Metricool si conservé, Canva, domaine) — la piste C en avait déjà un. Estimation annuelle de la piste A ajustée en conséquence (900 à 1 300 €/an, comparatif mis à jour).</li>
-    </ul>
+    <p class="resume">Étude technique : replis « détail des coûts annuels » ajoutés pour les pistes A et B ; estimation annuelle de la piste A ajustée en conséquence (900 à 1 300 €/an, comparatif mis à jour).</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Étude technique (md + HTML) : ajout des replis « détail des coûts annuels » pour les pistes <strong>A</strong> (≈ 900–1 300 €/an : Fotostudio, Metricool, Canva, Claude Pro, API IA, hub Activepieces gratuit, VPS, domaine) et <strong>B</strong> (≈ 600–1 000 €/an : hébergement, stockage galeries, API IA, Claude Pro, Metricool si conservé, Canva, domaine) — la piste C en avait déjà un. Estimation annuelle de la piste A ajustée en conséquence (900 à 1 300 €/an, comparatif mis à jour).</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 13:42</h2>
-    <ul>
-      <li>Recueil des cas d'utilisation : les parties à compléter sont sorties du guide d'entretien dans un sous-dossier dédié <code>documentation/fiches-cas-utilisation/</code> (30 fichiers, md + HTML chacun) — <code>index.md</code> (schéma des moments A–L + table des liens), <code>echauffement.md</code>, <code>questions-transverses.md</code> et les 12 fiches <code>fiche-a.md</code> à <code>fiche-l.md</code>, chacune avec sa trame à remplir (déclencheur, étapes, douleurs, version minimale, automatisation, fréquence, appareil, exceptions, priorité S/C/W/Won't) et ses amorces. Le guide <code>cas-utilisation-entretien.md</code> (+ HTML) conserve l'intro, les règles d'or, la fiche type et pointe désormais vers les fiches individuelles.</li>
-    </ul>
+    <p class="resume">Recueil des cas d'utilisation : les parties à compléter du guide d'entretien deviennent un sous-dossier dédié — index, échauffement, questions transverses et 12 fiches (A à L) avec leur trame à remplir.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Recueil des cas d'utilisation : les parties à compléter sont sorties du guide d'entretien dans un sous-dossier dédié <code>documentation/fiches-cas-utilisation/</code> (30 fichiers, md + HTML chacun) — <code>index.md</code> (schéma des moments A–L + table des liens), <code>echauffement.md</code>, <code>questions-transverses.md</code> et les 12 fiches <code>fiche-a.md</code> à <code>fiche-l.md</code>, chacune avec sa trame à remplir (déclencheur, étapes, douleurs, version minimale, automatisation, fréquence, appareil, exceptions, priorité S/C/W/Won't) et ses amorces. Le guide <code>cas-utilisation-entretien.md</code> (+ HTML) conserve l'intro, les règles d'or, la fiche type et pointe désormais vers les fiches individuelles.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 13:38</h2>
-    <ul>
-      <li>Étude technique (md + HTML) : nouveau repli « abonnement chat vs API agent — tarifs décembre 2026 » détaillant la différence entre l'abonnement conversationnel (Mistral Le Chat Pro 14,99 €/mois, Claude Pro ~20 $, ChatGPT Plus ~20 $, Gemini Advanced 21,99 €) et l'API agent facturée au token (Claude Haiku 5.5 / Mistral Small 4 / GPT-4o-mini ≈ 1 €/an à l'usage prévu, Sonnet ≈ 35 €/an, Opus ≈ 70 €/an). Poste « API IA » de la piste C revu à ≈ 20–400 €/an (marge haute), total annuel piste C ajusté à ≈ 750–1 400 €/an (md + HTML de l'étude technique et de la migration C→B). Nouveau terme « token » ajouté au glossaire (md + HTML).</li>
-    </ul>
+    <p class="resume">Étude technique : nouveau repli « abonnement chat vs API agent » (tarifs décembre 2026) ; coût annuel de la piste C ajusté à ≈ 750–1 400 € ; terme « token » ajouté au glossaire.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Étude technique (md + HTML) : nouveau repli « abonnement chat vs API agent — tarifs décembre 2026 » détaillant la différence entre l'abonnement conversationnel (Mistral Le Chat Pro 14,99 €/mois, Claude Pro ~20 $, ChatGPT Plus ~20 $, Gemini Advanced 21,99 €) et l'API agent facturée au token (Claude Haiku 5.5 / Mistral Small 4 / GPT-4o-mini ≈ 1 €/an à l'usage prévu, Sonnet ≈ 35 €/an, Opus ≈ 70 €/an). Poste « API IA » de la piste C revu à ≈ 20–400 €/an (marge haute), total annuel piste C ajusté à ≈ 750–1 400 €/an (md + HTML de l'étude technique et de la migration C→B). Nouveau terme « token » ajouté au glossaire (md + HTML).</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 13:26</h2>
-    <ul>
-      <li>Remplacement de <strong>n8n</strong> par <strong>Activepieces</strong> comme hub d'automatisation dans toute la documentation : étude technique (md + HTML), glossaire (md + HTML, entrée <code>n8n</code> remplacée par <code>activepieces</code>, licence MIT 100 % gratuit en auto-hébergé, support MCP natif), migration C→B (md + HTML). Coûts annuels ajustés : piste A 1 000–1 300 €/an (au lieu de 1 100–1 400), piste C 900–1 400 €/an (au lieu de 1 000–1 500), détail du coût annuel C : Activepieces 0 € (au lieu de ~100–288 € pour n8n).</li>
-    </ul>
+    <p class="resume">Remplacement de n8n par Activepieces (gratuit, licence MIT, support MCP natif) dans toute la documentation ; coûts annuels ajustés : piste A 1 000–1 300 €/an, piste C 900–1 400 €/an.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Remplacement de <strong>n8n</strong> par <strong>Activepieces</strong> comme hub d'automatisation dans toute la documentation : étude technique (md + HTML), glossaire (md + HTML, entrée <code>n8n</code> remplacée par <code>activepieces</code>, licence MIT 100 % gratuit en auto-hébergé, support MCP natif), migration C→B (md + HTML). Coûts annuels ajustés : piste A 1 000–1 300 €/an (au lieu de 1 100–1 400), piste C 900–1 400 €/an (au lieu de 1 000–1 500), détail du coût annuel C : Activepieces 0 € (au lieu de ~100–288 € pour n8n).</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 12:21</h2>
-    <ul>
-      <li>Création du document de planification <code>documentation/migration-c-vers-b.md</code> + version HTML : effort estimé pour passer de la <strong>piste C (mixte)</strong> à la <strong>piste B (outil unique)</strong> — périmètre du chantier (CRM, agenda, contrats/facturation, galeries, réseaux sociaux), <strong>5 jalons</strong> livrés par ordre de valeur (CRM → agenda → contrats/facturation → galeries → réseaux sociaux → clôture), <strong>délai global 5 à 10 mois</strong> à temps partiel selon le scénario (rapide / nominal / prudent), <strong>coût de réalisation 300 à 1 050 €</strong> (dépense réelle), temps de guidage valorisé 4 000 à 7 000 €, et <strong>coût annuel réduit de 300 à 600 €/an</strong> après migration (point d'équilibre 2 à 3 ans). Risques documentés (stockage galeries, migration données Fotostudio, RGPD, API réseaux sociaux).</li>
-    </ul>
+    <p class="resume">Création du document de planification « migration C→B » : 5 jalons, 5 à 10 mois de chantier, 300 à 1 050 € de réalisation et 300 à 600 €/an ensuite ; risques documentés.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Création du document de planification <code>documentation/migration-c-vers-b.md</code> + version HTML : effort estimé pour passer de la <strong>piste C (mixte)</strong> à la <strong>piste B (outil unique)</strong> — périmètre du chantier (CRM, agenda, contrats/facturation, galeries, réseaux sociaux), <strong>5 jalons</strong> livrés par ordre de valeur (CRM → agenda → contrats/facturation → galeries → réseaux sociaux → clôture), <strong>délai global 5 à 10 mois</strong> à temps partiel selon le scénario (rapide / nominal / prudent), <strong>coût de réalisation 300 à 1 050 €</strong> (dépense réelle), temps de guidage valorisé 4 000 à 7 000 €, et <strong>coût annuel réduit de 300 à 600 €/an</strong> après migration (point d'équilibre 2 à 3 ans). Risques documentés (stockage galeries, migration données Fotostudio, RGPD, API réseaux sociaux).</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 11:45</h2>
-    <ul>
-      <li>Création du guide d'entretien <code>documentation/cas-utilisation-entretien.md</code> + version HTML : support à remplir avec Cécile pour recenser les <strong>cas d'utilisation minimaux</strong> avant la proposition technique détaillée — règles d'or de l'intervieweur, questions d'échauffement, fiche type (déclencheur, étapes, douleurs, version minimale, fréquence, appareil, exceptions, priorité S/C/W/Won't), 12 moments du métier (A à L, flux principal + transversaux) avec amorces et squelettes de fiche, questions transverses et mode de synthèse attendu.</li>
-    </ul>
+    <p class="resume">Création du guide d'entretien des cas d'utilisation : un support à remplir avec Cécile — règles d'or, fiche type, 12 moments du métier (A à L), questions transverses et mode de synthèse attendu.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Création du guide d'entretien <code>documentation/cas-utilisation-entretien.md</code> + version HTML : support à remplir avec Cécile pour recenser les <strong>cas d'utilisation minimaux</strong> avant la proposition technique détaillée — règles d'or de l'intervieweur, questions d'échauffement, fiche type (déclencheur, étapes, douleurs, version minimale, fréquence, appareil, exceptions, priorité S/C/W/Won't), 12 moments du métier (A à L, flux principal + transversaux) avec amorces et squelettes de fiche, questions transverses et mode de synthèse attendu.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 11:40</h2>
-    <ul>
-      <li>Correction de l'écosystème matériel : le <strong>Mac Studio M2 est un poste client et de travail</strong>, pas un serveur — le service sera rendu via un <strong>serveur distinct</strong>, peut-être <strong>auto-hébergé à domicile sous Linux</strong>. Clarifié dans AGENTS.md (sections « Écosystème matériel » et « Hébergement »), l'état des lieux et l'étude technique (md + HTML).</li>
-    </ul>
+    <p class="resume">Correction de l'écosystème matériel : le Mac Studio M2 est un poste client et de travail, pas un serveur — le service passera par un serveur distinct, possiblement auto-hébergé à domicile sous Linux.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Correction de l'écosystème matériel : le <strong>Mac Studio M2 est un poste client et de travail</strong>, pas un serveur — le service sera rendu via un <strong>serveur distinct</strong>, peut-être <strong>auto-hébergé à domicile sous Linux</strong>. Clarifié dans AGENTS.md (sections « Écosystème matériel » et « Hébergement »), l'état des lieux et l'étude technique (md + HTML).</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:54</h2>
-    <ul>
-      <li>Consignation de l'écosystème matériel de Cécile, <strong>100 % Apple</strong> : <strong>iPhone 16 Pro</strong> (nomade) et <strong>Mac Studio M2</strong> (poste principal) — nouvelle section « L'atelier : tout Apple » dans l'état des lieux (md + HTML), hypothèse et option d'hébergement actualisées dans l'étude technique (le Mac Studio M2 comme serveur à domicile ; exigence de compatibilité macOS / iOS), et nouvelle section dans AGENTS.md.</li>
-    </ul>
+    <p class="resume">Consignation de l'écosystème matériel 100 % Apple (iPhone 16 Pro nomade, Mac Studio M2 poste principal) : nouvelle section dans l'état des lieux, hypothèses et hébergement actualisés dans l'étude technique.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Consignation de l'écosystème matériel de Cécile, <strong>100 % Apple</strong> : <strong>iPhone 16 Pro</strong> (nomade) et <strong>Mac Studio M2</strong> (poste principal) — nouvelle section « L'atelier : tout Apple » dans l'état des lieux (md + HTML), hypothèse et option d'hébergement actualisées dans l'étude technique (le Mac Studio M2 comme serveur à domicile ; exigence de compatibilité macOS / iOS), et nouvelle section dans AGENTS.md.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:25</h2>
-    <ul>
-      <li>Présentation des documents HTML : zone d'affichage élargie à <strong>85 % minimum de la largeur</strong> et corps de texte en <strong>17 px</strong> (au lieu de 16) — appliqué aux 4 documents HTML ; règle consignée dans AGENTS.md.</li>
-    </ul>
+    <p class="resume">Présentation des documents HTML : zone d'affichage élargie à 85 % minimum de la largeur et corps de texte en 17 px ; règle consignée dans AGENTS.md.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Présentation des documents HTML : zone d'affichage élargie à <strong>85 % minimum de la largeur</strong> et corps de texte en <strong>17 px</strong> (au lieu de 16) — appliqué aux 4 documents HTML ; règle consignée dans AGENTS.md.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:23</h2>
-    <ul>
-      <li>Audit qualité de l'ensemble du travail : vérification des doubles md/HTML, de la validité HTML (équilibre des balises), des ancres et liens vers le glossaire, de la parité et de l'ordre décroissant du CHANGELOG — conformes.</li>
-      <li>Corrections issues de l'audit : exemple de timestamp d'AGENTS.md remis sur l'année 2026 (<code>20261212T0830</code> au lieu de <code>20251212T0813</code>) ; décompte du glossaire corrigé dans le CHANGELOG (20 termes à la création, 21 avec WordPress) ; en-tête de l'état des lieux allégé.</li>
-    </ul>
+    <p class="resume">Audit qualité de l'ensemble du travail (doubles md/HTML, balises, ancres glossaire, ordre du CHANGELOG) : conforme ; quelques corrections qui en découlent (timestamp AGENTS.md, décompte du glossaire, en-tête de l'état des lieux).</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Audit qualité de l'ensemble du travail : vérification des doubles md/HTML, de la validité HTML (équilibre des balises), des ancres et liens vers le glossaire, de la parité et de l'ordre décroissant du CHANGELOG — conformes.</li>
+        <li>Corrections issues de l'audit : exemple de timestamp d'AGENTS.md remis sur l'année 2026 (<code>20261212T0830</code> au lieu de <code>20251212T0813</code>) ; décompte du glossaire corrigé dans le CHANGELOG (20 termes à la création, 21 avec WordPress) ; en-tête de l'état des lieux allégé.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:22</h2>
-    <ul>
-      <li>Nouvelle exigence consignée : des <strong>tâches planifiées doivent pouvoir être confiées au système</strong> (envois de mails, relances, établissement d'un planning de travail à destination de Cécile, etc.) — ajoutée aux besoins de l'état des lieux (md + HTML), aux principes des pistes A et C de l'étude technique (md + HTML, prises en charge par le hub) et à AGENTS.md.</li>
-    </ul>
+    <p class="resume">Nouvelle exigence : des tâches planifiées (envois de mails, relances, planning de travail) devront pouvoir être confiées au système — état des lieux, pistes A et C, AGENTS.md.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Nouvelle exigence consignée : des <strong>tâches planifiées doivent pouvoir être confiées au système</strong> (envois de mails, relances, établissement d'un planning de travail à destination de Cécile, etc.) — ajoutée aux besoins de l'état des lieux (md + HTML), aux principes des pistes A et C de l'étude technique (md + HTML, prises en charge par le hub) et à AGENTS.md.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:21</h2>
-    <ul>
-      <li>État des lieux : ajout de <strong>Gmail</strong> à la liste des outils (échanges avec les client·es et prospects ; utilisé par Fotostudio pour ses messages mis en forme, avec reprise automatique des messages clients et rattachement au dossier). Schéma SVG mis à jour (md + HTML).</li>
-      <li>Consignation des <strong>connecteurs MCP de Fotostudio et du site WordPress</strong> (AGENTS.md, état des lieux, glossaire) : le point faible « pas d'API Fotostudio » de l'étude technique est remplacé par ce levier d'automatisation.</li>
-      <li>Étude technique (md + HTML) : pistes A et C mises à jour — point fort « connecteurs MCP déjà disponibles », le frein restant porte sur les API réseaux sociaux ; le flux Gmail → Fotostudio alimente le principe de la piste C ; comparatif et conclusion actualisés.</li>
-    </ul>
+    <p class="resume">Ajout de Gmail à la liste des outils et consignation des connecteurs MCP de Fotostudio et du site WordPress — un levier d'automatisation qui met à jour les pistes A et C.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>État des lieux : ajout de <strong>Gmail</strong> à la liste des outils (échanges avec les client·es et prospects ; utilisé par Fotostudio pour ses messages mis en forme, avec reprise automatique des messages clients et rattachement au dossier). Schéma SVG mis à jour (md + HTML).</li>
+        <li>Consignation des <strong>connecteurs MCP de Fotostudio et du site WordPress</strong> (AGENTS.md, état des lieux, glossaire) : le point faible « pas d'API Fotostudio » de l'étude technique est remplacé par ce levier d'automatisation.</li>
+        <li>Étude technique (md + HTML) : pistes A et C mises à jour — point fort « connecteurs MCP déjà disponibles », le frein restant porte sur les API réseaux sociaux ; le flux Gmail → Fotostudio alimente le principe de la piste C ; comparatif et conclusion actualisés.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:17</h2>
-    <ul>
-      <li>Ancres ajoutées dans le glossaire (md : balises <code>&lt;a id&gt;</code> ; HTML : <code>id</code> sur chaque ligne du tableau) + nouveau terme <strong>WordPress</strong> (21 termes au total).</li>
-      <li>Liens hypertexte ajoutés depuis les documents vers les entrées du glossaire : première occurrence de chaque terme technique liée dans l'état des lieux et l'étude technique (md + HTML) — SaaS, API, CRM, KPI, VPS, RGPD, webhook, MCP, n8n, workflow, agent IA, prompt, mémoire, SQLite, GA4, CSV, source de vérité unique, WordPress, auto-hébergement, hub d'automatisation.</li>
-      <li>AGENTS.md : la règle glossaire précise la liaison hypertexte de la première occurrence.</li>
-    </ul>
+    <p class="resume">Ancres et nouveau terme WordPress au glossaire (21 termes) ; liens hypertexte depuis l'état des lieux et l'étude technique vers les entrées du glossaire ; règle précisée dans AGENTS.md.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Ancres ajoutées dans le glossaire (md : balises <code>&lt;a id&gt;</code> ; HTML : <code>id</code> sur chaque ligne du tableau) + nouveau terme <strong>WordPress</strong> (21 termes au total).</li>
+        <li>Liens hypertexte ajoutés depuis les documents vers les entrées du glossaire : première occurrence de chaque terme technique liée dans l'état des lieux et l'étude technique (md + HTML) — SaaS, API, CRM, KPI, VPS, RGPD, webhook, MCP, n8n, workflow, agent IA, prompt, mémoire, SQLite, GA4, CSV, source de vérité unique, WordPress, auto-hébergement, hub d'automatisation.</li>
+        <li>AGENTS.md : la règle glossaire précise la liaison hypertexte de la première occurrence.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:14</h2>
-    <ul>
-      <li>Création du glossaire partagé <code>documentation/glossaire.md</code> + version HTML : 20 termes techniques définis en langage courant (SaaS, API, CRM, KPI, VPS, RGPD, webhook, MCP, n8n, etc.), dans le style du projet (ton léger, émoticônes).</li>
-      <li>Renvoi vers le glossaire ajouté en tête de l'état des lieux et de l'étude technique (md + HTML).</li>
-      <li>AGENTS.md : les documents doivent définir chaque terme trop technique via le glossaire partagé.</li>
-    </ul>
+    <p class="resume">Création du glossaire partagé — 20 termes techniques définis en langage courant, dans le style du projet — avec renvoi depuis l'état des lieux et l'étude technique.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Création du glossaire partagé <code>documentation/glossaire.md</code> + version HTML : 20 termes techniques définis en langage courant (SaaS, API, CRM, KPI, VPS, RGPD, webhook, MCP, n8n, etc.), dans le style du projet (ton léger, émoticônes).</li>
+        <li>Renvoi vers le glossaire ajouté en tête de l'état des lieux et de l'étude technique (md + HTML).</li>
+        <li>AGENTS.md : les documents doivent définir chaque terme trop technique via le glossaire partagé.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:11</h2>
-    <ul>
-      <li>Information complémentaire intégrée : un serveur dédié à domicile peut être hébergé si besoin. Consignée dans AGENTS.md et dans l'étude technique (hypothèses + note du comparatif) : remplacement possible des VPS, économie de ~100 à 300 €/an de location, seule l'électricité reste, contre maintenance, sauvegardes et accès distant à sécuriser.</li>
-    </ul>
+    <p class="resume">Serveur dédié à domicile : option intégrée à AGENTS.md et à l'étude technique — remplacement possible des VPS, économie de ~100 à 300 €/an de location, contre maintenance et sauvegardes à assumer.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Information complémentaire intégrée : un serveur dédié à domicile peut être hébergé si besoin. Consignée dans AGENTS.md et dans l'étude technique (hypothèses + note du comparatif) : remplacement possible des VPS, économie de ~100 à 300 €/an de location, seule l'électricité reste, contre maintenance, sauvegardes et accès distant à sécuriser.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:10</h2>
-    <ul>
-      <li>Étude technique : ajout de l'exigence transverse « agent IA interchangeable » — aucune dépendance à un agent plutôt qu'un autre, interface standard, prompts et outils versionnés indépendamment du fournisseur, changement d'agent par simple configuration (md + HTML, avec repli technique sur les moyens concrets : orchestration découplée, API compatibles OpenAI / MCP, couche d'abstraction fournisseur).</li>
-      <li>AGENTS.md : consignation de cette exigence.</li>
-      <li>AGENTS.md : à chaque étape importante du projet, un commit git associé est réalisé (format conventional commits) ; commit initial du dépôt.</li>
-    </ul>
+    <p class="resume">Exigence transverse « agent IA interchangeable » ajoutée à l'étude technique (aucune dépendance fournisseur, changement d'agent par simple configuration) ; règle de commit à chaque étape importante consignée.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Étude technique : ajout de l'exigence transverse « agent IA interchangeable » — aucune dépendance à un agent plutôt qu'un autre, interface standard, prompts et outils versionnés indépendamment du fournisseur, changement d'agent par simple configuration (md + HTML, avec repli technique sur les moyens concrets : orchestration découplée, API compatibles OpenAI / MCP, couche d'abstraction fournisseur).</li>
+        <li>AGENTS.md : consignation de cette exigence.</li>
+        <li>AGENTS.md : à chaque étape importante du projet, un commit git associé est réalisé (format conventional commits) ; commit initial du dépôt.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:04</h2>
-    <ul>
-      <li>Correction de l'équipe de réalisation : développement majoritairement confié à un agent IA Claude Pro (ou abonnement supérieur si nécessaire), guidé par Cécile et aidé par Jérémy. Mise à jour d'AGENTS.md, des hypothèses et des estimations de <code>documentation/etude-technique.md</code> et <code>.html</code> (dépense réelle = abonnements + infrastructure ; temps humain de guidage valorisé à titre indicatif ; durées inchangées).</li>
-      <li>AGENTS.md : le cahier des charges devra détailler un planning de réalisation pour donner à l'utilisateur·ice une vision globale du projet et de son avancement.</li>
-    </ul>
+    <p class="resume">Correction de l'équipe de réalisation : développement majoritairement confié à un agent IA Claude Pro, guidé par Cécile et aidé par Jérémy ; le cahier des charges devra détailler un planning de réalisation.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Correction de l'équipe de réalisation : développement majoritairement confié à un agent IA Claude Pro (ou abonnement supérieur si nécessaire), guidé par Cécile et aidé par Jérémy. Mise à jour d'AGENTS.md, des hypothèses et des estimations de <code>documentation/etude-technique.md</code> et <code>.html</code> (dépense réelle = abonnements + infrastructure ; temps humain de guidage valorisé à titre indicatif ; durées inchangées).</li>
+        <li>AGENTS.md : le cahier des charges devra détailler un planning de réalisation pour donner à l'utilisateur·ice une vision globale du projet et de son avancement.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 08:51</h2>
-    <ul>
-      <li>Application du nouveau style rédactionnel à tous les documents : ton léger avec émoticônes, schémas et graphiques (Mermaid en markdown, SVG/CSS en HTML), orientation utilisateur·ice (paragraphe « concrètement pour Cécile » par piste), parties techniques masquées dans des replis <code>&lt;details&gt;</code>.</li>
-      <li>Réécriture de <code>documentation/etat-des-lieux.md</code> et <code>.html</code> : cartes outils, schéma SVG de l'outillage actuel, workflow visuel, replis techniques.</li>
-      <li>Réécriture de <code>documentation/etude-technique.md</code> et <code>.html</code> : schémas d'architecture par piste, graphique comparatif des coûts, replis techniques (hypothèses, détail des coûts annuels).</li>
-      <li>AGENTS.md : ajout de la section « Style de rédaction des documents » (ton léger et émoticônes, lisibilité par schémas, orientation utilisateur·ice, replis pour les parties techniques).</li>
-    </ul>
+    <p class="resume">Application du nouveau style rédactionnel à tous les documents : ton léger avec émoticônes, schémas et graphiques, orientation utilisateur·ice, parties techniques masquées dans des replis ; état des lieux et étude technique réécrits.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Application du nouveau style rédactionnel à tous les documents : ton léger avec émoticônes, schémas et graphiques (Mermaid en markdown, SVG/CSS en HTML), orientation utilisateur·ice (paragraphe « concrètement pour Cécile » par piste), parties techniques masquées dans des replis <code>&lt;details&gt;</code>.</li>
+        <li>Réécriture de <code>documentation/etat-des-lieux.md</code> et <code>.html</code> : cartes outils, schéma SVG de l'outillage actuel, workflow visuel, replis techniques.</li>
+        <li>Réécriture de <code>documentation/etude-technique.md</code> et <code>.html</code> : schémas d'architecture par piste, graphique comparatif des coûts, replis techniques (hypothèses, détail des coûts annuels).</li>
+        <li>AGENTS.md : ajout de la section « Style de rédaction des documents » (ton léger et émoticônes, lisibilité par schémas, orientation utilisateur·ice, replis pour les parties techniques).</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 08:46</h2>
-    <ul>
-      <li>Création de l'étude technique comparative des solutions (<code>documentation/etude-technique.md</code> + version HTML) : 3 solutions étudiées (A — interconnexion des outils existants, B — outil unique sur mesure avec agent IA, C — mixte), chacune avec points forts, points faibles, estimation de durée de réalisation (1 personne + 1 agent IA), coût de réalisation et coût annuel ; comparatif synthétique et recommandation de la solution C.</li>
-      <li>AGENTS.md : ajout des règles applicables à l'étude des solutions (points forts/faibles, estimations de durée, de coût de réalisation et de coût annuel, avec hypothèses explicites).</li>
-    </ul>
+    <p class="resume">Création de l'étude technique comparative : trois solutions étudiées (A interconnexion, B outil unique sur mesure, C mixte) avec points forts et faibles, durées et coûts ; recommandation de la piste C.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Création de l'étude technique comparative des solutions (<code>documentation/etude-technique.md</code> + version HTML) : 3 solutions étudiées (A — interconnexion des outils existants, B — outil unique sur mesure avec agent IA, C — mixte), chacune avec points forts, points faibles, estimation de durée de réalisation (1 personne + 1 agent IA), coût de réalisation et coût annuel ; comparatif synthétique et recommandation de la solution C.</li>
+        <li>AGENTS.md : ajout des règles applicables à l'étude des solutions (points forts/faibles, estimations de durée, de coût de réalisation et de coût annuel, avec hypothèses explicites).</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 08:36</h2>
-    <ul>
-      <li>État des lieux : ajout du besoin d'automatisation maximale du workflow de Cécile ; l'intégration d'un agent IA, l'interconnexion des outils existants, ou les deux, sont identifiées comme piste sérieuse.</li>
-    </ul>
+    <p class="resume">État des lieux : ajout du besoin d'automatisation maximale du workflow de Cécile ; l'intégration d'un agent IA et l'interconnexion des outils existants identifiées comme pistes sérieuses.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>État des lieux : ajout du besoin d'automatisation maximale du workflow de Cécile ; l'intégration d'un agent IA, l'interconnexion des outils existants, ou les deux, sont identifiées comme piste sérieuse.</li>
+      </ul>
+    </details>
   </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 08:30</h2>
-    <ul>
-      <li>Création de l'état des lieux du système d'information (<code>documentation/etat-des-lieux.md</code> + version HTML conforme à la charte graphique) : présentation de l'entreprise, inventaire des 10 outils existants, constats et problématiques, besoins identifiés, prochaines étapes.</li>
-      <li>Création du présent fichier de suivi des changements.</li>
-      <li>Création de la version HTML du CHANGELOG, doublant <code>CHANGELOG.md</code>.</li>
-    </ul>
+    <p class="resume">Création de l'état des lieux du système d'information (entreprise, inventaire des 10 outils, constats, besoins, prochaines étapes) et du présent fichier de suivi des changements, doublé d'une version HTML.</p>
+    <details>
+      <summary>🔎 Le détail des changements</summary>
+      <ul>
+        <li>Création de l'état des lieux du système d'information (<code>documentation/etat-des-lieux.md</code> + version HTML conforme à la charte graphique) : présentation de l'entreprise, inventaire des 10 outils existants, constats et problématiques, besoins identifiés, prochaines étapes.</li>
+        <li>Création du présent fichier de suivi des changements.</li>
+        <li>Création de la version HTML du CHANGELOG, doublant <code>CHANGELOG.md</code>.</li>
+      </ul>
+    </details>
   </article>
 
   <footer>
