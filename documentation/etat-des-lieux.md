@@ -1,7 +1,7 @@
 # 📸 État des lieux — le système d'information de Cécile Plessis
 
 > Document de cadrage du projet de refonte du système d'information.
-> Date : 12/12/2026 — Mis à jour le 12/12/2026
+> Date : 12/12/2026
 > 📖 Un mot un peu technique qui coince ? Tous les termes sont décryptés dans le [glossaire](glossaire.md).
 
 ## 🌱 L'entreprise en deux mots

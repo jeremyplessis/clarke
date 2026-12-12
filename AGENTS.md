@@ -69,6 +69,6 @@ Les estimations présentent explicitement leurs hypothèses (rythme de travail, 
 
 ## Versionnage et contenu du cahier des charges
 
-Le document contenant le **cahier des charges** du projet de refonte porte en son sein un **numéro de version de type timestamp** au format `AAAAMMJJTHHMM` (ex. : `20251212T0813`), afin d'être facilement identifiable.
+Le document contenant le **cahier des charges** du projet de refonte porte en son sein un **numéro de version de type timestamp** au format `AAAAMMJJTHHMM` (ex. : `20261212T0830`), afin d'être facilement identifiable.
 
 Le cahier des charges doit également **détailler un planning de réalisation**, afin que l'utilisateur·ice ait une **vision globale du projet et de son avancement**.

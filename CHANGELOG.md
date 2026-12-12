@@ -1,5 +1,10 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 10:23
+
+- Audit qualité de l'ensemble du travail : vérification des doubles md/HTML, de la validité HTML (équilibre des balises), des ancres et liens vers le glossaire, de la parité et de l'ordre décroissant du CHANGELOG — conformes.
+- Corrections issues de l'audit : exemple de timestamp d'AGENTS.md remis sur l'année 2026 (`20261212T0830` au lieu de `20251212T0813`) ; décompte du glossaire corrigé dans le CHANGELOG (20 termes à la création, 21 avec WordPress) ; en-tête de l'état des lieux allégé.
+
 ## Le 12/12/2026 à 10:22
 
 - Nouvelle exigence consignée : des **tâches planifiées doivent pouvoir être confiées au système** (envois de mails, relances, établissement d'un planning de travail à destination de Cécile, etc.) — ajoutée aux besoins de l'état des lieux (md + HTML), aux principes des pistes A et C de l'étude technique (md + HTML, prises en charge par le hub) et à AGENTS.md.
@@ -12,13 +17,13 @@
 
 ## Le 12/12/2026 à 10:17
 
-- Ancres ajoutées dans le glossaire (md : balises `<a id>` ; HTML : `id` sur chaque ligne du tableau) + nouveau terme **WordPress** (22 termes au total).
+- Ancres ajoutées dans le glossaire (md : balises `<a id>` ; HTML : `id` sur chaque ligne du tableau) + nouveau terme **WordPress** (21 termes au total).
 - Liens hypertexte ajoutés depuis les documents vers les entrées du glossaire : première occurrence de chaque terme technique liée dans l'état des lieux et l'étude technique (md + HTML) — SaaS, API, CRM, KPI, VPS, RGPD, webhook, MCP, n8n, workflow, agent IA, prompt, mémoire, SQLite, GA4, CSV, source de vérité unique, WordPress, auto-hébergement, hub d'automatisation.
 - AGENTS.md : la règle glossaire précise la liaison hypertexte de la première occurrence.
 
 ## Le 12/12/2026 à 10:14
 
-- Création du glossaire partagé `documentation/glossaire.md` + version HTML : 21 termes techniques définis en langage courant (SaaS, API, CRM, KPI, VPS, RGPD, webhook, MCP, n8n, etc.), dans le style du projet (ton léger, émoticônes).
+- Création du glossaire partagé `documentation/glossaire.md` + version HTML : 20 termes techniques définis en langage courant (SaaS, API, CRM, KPI, VPS, RGPD, webhook, MCP, n8n, etc.), dans le style du projet (ton léger, émoticônes).
 - Renvoi vers le glossaire ajouté en tête de l'état des lieux et de l'étude technique (md + HTML).
 - AGENTS.md : les documents doivent définir chaque terme trop technique via le glossaire partagé.
 
