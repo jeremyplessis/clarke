@@ -45,6 +45,7 @@ Les estimations reposent sur des hypothèses explicites, à affiner dans le cahi
 - **Coût de réalisation** : la **dépense réelle** se limite aux abonnements (Claude Pro ~21 €/mois, jusqu'à ~100 €/mois pour un abonnement supérieur si nécessaire) et à l'infrastructure (VPS, domaine). Le **temps humain de guidage** est estimé à environ un tiers de la charge et **valorisé indicativement à 50 €/h** à titre de comparaison — ce n'est pas une dépense.
 - **Prix des abonnements** : tarifs constatés en décembre 2026 (TTC) — Fotostudio dès 29 €/mois, Metricool offre gratuite pour 1 marque (payant au-delà, ~20 $/mois), n8n Cloud 24 €/mois (ou auto-hébergé sur VPS ~8 €/mois), Claude Pro ~21 €/mois, Canva ~13 €/mois (~120 €/an).
 - **Marge d'incertitude** : les durées et coûts sont donnés à **±30 %** ; les coûts annuels dépendent de l'usage réel (galerie, volume IA).
+- **Hébergement** : un **serveur dédié à domicile** est disponible si besoin 🏠 — il peut remplacer les VPS (n8n, cœur métier, stockage des galeries) et faire économiser ~100 à 300 €/an de location ; il ne reste que l'électricité (~30 à 60 €/an), contre une maintenance, des sauvegardes et un accès distant à sécuriser soi-même.
 
 </details>
 
@@ -205,6 +206,8 @@ xychart-beta
 | 💰 Coût de réalisation (dépense réelle) | 150 – 400 € | 500 – 1 700 € | 250 – 950 € |
 | 🧑‍💼 Temps humain de guidage (valorisé) | 2 – 3,5 k€ | 10 – 15 k€ | 5 – 7,5 k€ |
 | 🔁 Coût annuel | 1 100 – 1 400 € | 600 – 1 000 € | 1 000 – 1 500 € |
+
+💡 **Option serveur à domicile** 🏠 : si l'hébergement se fait sur le serveur dédié à domicile, retrancher ~100 à 300 €/an de location VPS sur les trois pistes (seule l'électricité ~30-60 €/an reste), en échange d'une maintenance et de sauvegardes à assumer soi-même.
 | 🤖 Automatisation du workflow | Partielle (limites API) | Maximale | Forte sur les flux critiques |
 | 🎯 Source de vérité unique | Non | Oui | Partielle (cœur + Fotostudio) |
 | ⚠️ Risque de réalisation | Faible | Élevé (périmètre) | Moyen |

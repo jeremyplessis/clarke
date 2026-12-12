@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 10:11
+
+- Information complémentaire intégrée : un serveur dédié à domicile peut être hébergé si besoin. Consignée dans AGENTS.md et dans l'étude technique (hypothèses + note du comparatif) : remplacement possible des VPS, économie de ~100 à 300 €/an de location, seule l'électricité reste, contre maintenance, sauvegardes et accès distant à sécuriser.
+
 ## Le 12/12/2026 à 10:10
 
 - Étude technique : ajout de l'exigence transverse « agent IA interchangeable » — aucune dépendance à un agent plutôt qu'un autre, interface standard, prompts et outils versionnés indépendamment du fournisseur, changement d'agent par simple configuration (md + HTML, avec repli technique sur les moyens concrets : orchestration découplée, API compatibles OpenAI / MCP, couche d'abstraction fournisseur).

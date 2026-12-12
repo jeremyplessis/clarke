@@ -16,6 +16,10 @@ Le suivi des changements est fait dans le fichier `CHANGELOG.md` :
 - À **chaque étape importante du projet**, le dépôt git est géré en réalisant **le commit associé** à l'étape.
 - Les messages de commit suivent le format **conventional commits** (`docs:`, `feat:`, `fix:`, etc.).
 
+## Hébergement
+
+Un **serveur dédié à domicile** peut être hébergé si besoin. C'est une option d'hébergement à considérer pour la solution : elle évite les coûts de location (VPS), au prix d'une maintenance et de sauvegardes à assumer localement (disponibilité, sécurité, accès distant).
+
 ## Documentation
 
 - Tous les fichiers de documentation, **y compris `CHANGELOG.md`**, sont écrits en **markdown**, **à l'exception du présent fichier AGENTS.md**.
