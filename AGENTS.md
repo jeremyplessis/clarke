@@ -8,10 +8,10 @@ Réaliser l'étude technique du projet de refonte complète du système d'inform
 
 Le suivi des changements est fait dans le fichier `CHANGELOG.md` :
 
-- Les entrées sont intitulées par **date de création décroissante** (la plus récente en premier), au format : `Le 12/12/2026 à 08:17`.
+- **Une entrée maximum par jour** : les entrées sont intitulées par **date de création décroissante** (la plus récente en premier), au format : `Le 12/12/2026`.
 - **Toujours relire `CHANGELOG.md` juste avant d'écrire dedans** : le fichier peut être modifié par d'autres outils entre deux de nos modifications (ne jamais repartir d'une version en cache ou en mémoire).
-- Chaque entrée commence par une **phrase de résumé du contenu** (50 mots maximum).
-- Chaque entrée est ensuite suivie d'une **liste à puce détaillant les changements, masquée dans un repli** (`<details>` en markdown et en HTML).
+- Chaque entrée commence par un **résumé de la journée (20 lignes maximum)**.
+- **Tous les détails** des changements du jour (avec leur horodatage précis) sont ensuite **masqués dans un repli** (`<details>` en markdown et en HTML).
 
 ## Présentation des documents HTML
 
