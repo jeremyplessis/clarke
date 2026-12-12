@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recueil des cas d'utilisation — Cécile Plessis Photographe</title>
+<meta name="description" content="Guide d'entretien à remplir avec Cécile pour recenser les cas d'utilisation minimaux à satisfaire par la future solution.">
+<!-- Typographies officielles : Laviossa (titres) et Roundo (textes).
+     Substitutions web conformes à la charte : Recoleta (titres) et Red Hat Display (textes). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Palette — Charte Graphique Cécile Plessis =====
+     01. Jaune      #ECD981
+     02. Bleu       #C1D3CE
+     03. Vert clair #D1CF95
+     04. Vert       #879675
+     05. Beige      #F4F2ED
+     06. Sapin      #353F38
+  ======================================================== */
+  :root {
+    --jaune: #ECD981;
+    --bleu: #C1D3CE;
+    --vert-clair: #D1CF95;
+    --vert: #879675;
+    --beige: #F4F2ED;
+    --sapin: #353F38;
+    --blanc: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+  body {
+    margin: 0;
+    font-family: 'Roundo', 'Red Hat Display', 'Segoe UI', sans-serif;
+    color: var(--sapin);
+    background-color: var(--beige);
+    background-image:
+      linear-gradient(rgba(53, 63, 56, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(53, 63, 56, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    line-height: 1.65;
+  }
+  h1, h2, h3 { font-family: 'Laviossa', 'Recoleta', 'Red Hat Display', Georgia, serif; line-height: 1.25; }
+  .wrap { width: 85%; min-width: 0; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  header.hero {
+    background: var(--sapin);
+    color: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 3rem 2.5rem;
+    margin-top: 2rem;
+  }
+  header.hero .sur-titre {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.8rem;
+    color: var(--jaune);
+    margin: 0 0 0.75rem;
+  }
+  header.hero h1 { margin: 0 0 0.75rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  header.hero p { margin: 0; max-width: 46rem; color: var(--bleu); }
+  .date-badget {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    font-size: 0.9rem;
+  }
+  .date-badget + .date-badget { margin-left: 0.5rem; }
+  .date-badget a { color: var(--jaune); text-underline-offset: 3px; }
+  .date-badget a:hover { color: var(--blanc); }
+
+  section {
+    background: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 2rem 2.5rem;
+    margin-top: 2rem;
+    box-shadow: 0 1px 3px rgba(53,63,56,0.08);
+  }
+  h2 {
+    margin-top: 0;
+    font-size: 1.6rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--vert-clair);
+  }
+  h3 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+  h3.moment { margin-top: 2.25rem; }
+
+  /* ===== Schéma ===== */
+  .schema {
+    background: var(--beige);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+  .schema .legende { text-align: center; font-size: 0.82rem; color: var(--vert); margin: 0.5rem 0 0; }
+
+  /* ===== Replis techniques ===== */
+  details {
+    background: var(--beige);
+    border: 1px solid var(--bleu);
+    border-radius: 0.9rem;
+    padding: 0.9rem 1.4rem;
+    margin: 1.25rem 0;
+  }
+  details[open] { padding-bottom: 1.4rem; }
+  details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--vert);
+  }
+  details summary:hover { color: var(--sapin); }
+  details summary::marker { color: var(--jaune); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th {
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    color: var(--blanc);
+    background: var(--vert);
+    padding: 0.65rem 0.9rem;
+  }
+  td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--bleu); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--beige); }
+
+  ul, ol { padding-left: 1.3rem; }
+  li { margin: 0.4rem 0; }
+  li::marker { color: var(--vert); }
+  em.reponse { color: var(--vert); }
+
+  .encadre {
+    border-left: 4px solid var(--jaune);
+    background: var(--beige);
+    padding: 1rem 1.5rem;
+    border-radius: 0 0.75rem 0.75rem 0;
+    margin: 1.25rem 0;
+  }
+  .encadre p { margin: 0; }
+
+  /* ===== Fiches à remplir ===== */
+  .fiche {
+    background: var(--beige);
+    border: 1px solid var(--bleu);
+    border-radius: 0.9rem;
+    padding: 0.9rem 1.4rem 1.2rem;
+    margin: 0.75rem 0 0.5rem;
+  }
+  .fiche ul { list-style: none; padding-left: 0; margin: 0.5rem 0 0; }
+  .fiche li {
+    padding: 0.45rem 0;
+    border-bottom: 1px dashed var(--bleu);
+  }
+  .fiche li:last-child { border-bottom: none; }
+  .fiche .label { font-weight: 700; }
+  .fiche em { color: var(--vert); }
+  .amorces {
+    font-style: italic;
+    color: var(--vert);
+    font-size: 0.92rem;
+    margin: 0.4rem 0 0;
+  }
+
+  strong { font-weight: 700; }
+  a { color: var(--vert); text-underline-offset: 3px; }
+  a:hover { color: var(--sapin); }
+  code {
+    background: var(--beige);
+    border-radius: 0.35rem;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.9em;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--vert);
+  }
+  footer .sep { color: var(--jaune); margin: 0 0.5rem; }
+
+  @media (max-width: 40rem) {
+    header.hero, section { padding: 1.5rem 1.25rem; }
+    td, th { padding: 0.5rem 0.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="sur-titre">Projet de refonte du système d'information</p>
+    <h1>🎤 Recueil des cas d'utilisation — guide d'entretien avec Cécile</h1>
+    <p>Document à remplir avec Cécile, pour recenser les <strong>cas d'utilisation minimaux</strong> à satisfaire par la future solution.</p>
+    <span class="date-badget">Date : 12/12/2026</span>
+    <span class="date-badget">📖 Un mot un peu technique qui coince ? <a href="glossaire.html">Tous les termes sont décryptés dans le glossaire</a> ✨</span>
+  </header>
+
+  <section>
+    <h2>🎯 Pourquoi ce document</h2>
+    <p>Avant de rédiger la proposition technique détaillée, on veut partir de la <strong>réalité du quotidien de Cécile</strong>, pas d'une liste de fonctionnalités imaginées. Ce document sert de support d'entretien : on le remplit <strong>avec elle</strong>, moment de métier par moment de métier.</p>
+    <div class="encadre">
+      <p>Chaque fiche remplie donnera directement un <strong>cas d'utilisation minimal</strong> : nom, déclencheur, étapes, résultat attendu, exceptions, priorité. Les priorités formeront ensuite le socle « minimal satisfaisable » de la proposition technique ✨.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗣️ Mode d'emploi — les règles d'or de l'intervieweur</h2>
+    <ol>
+      <li>📅 <strong>Une fiche = une dernière fois réelle</strong>, datée. Pas de « en général je fais… » : les habitudes déclarées sont idéalisées, les souvenirs précis sont fiables.</li>
+      <li>✍️ Noter les <strong>verbatim</strong> : les mots de Cécile serviront de critères d'acceptation (« je ne veux plus jamais retaper un prix »).</li>
+      <li>🙅 <strong>Ne pas parler solution</strong> : si elle propose des fonctionnalités, traduire en « quel problème ça résoudrait ? » et remplir la fiche.</li>
+      <li>⏱️ Viser <strong>45 à 90 minutes par session</strong>, 2-3 sessions plutôt qu'un marathon.</li>
+      <li>🌪️ Creuser les <strong>exceptions</strong> : c'est là que se cachent les vrais besoins (annulation, impayé, météo, client injoignable…).</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>🌤️ Échauffement (10 min) — poser le terrain</h2>
+    <p>À poser en début de première session, réponses notées ci-dessous :</p>
+    <ul>
+      <li>« Décris-moi une <strong>semaine type</strong> en ce moment. » → <em class="reponse">…</em></li>
+      <li>« Et une semaine en <strong>pleine saison mariages</strong> 🤍 ? » → <em class="reponse">…</em></li>
+      <li>« Sur les <strong>10 dernières demandes</strong>, elles venaient d'où ? » → <em class="reponse">…</em></li>
+      <li>« C'est quoi une <strong>bonne semaine</strong> pour toi ? Une mauvaise ? » → <em class="reponse">…</em></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🃏 La fiche type</h2>
+    <p>Pour chaque moment du métier, on remplit la même fiche :</p>
+    <table>
+      <thead><tr><th>Champ</th><th>Question à poser</th><th>Réponse de Cécile</th></tr></thead>
+      <tbody>
+        <tr><td>🎬 Déclencheur</td><td>« Qu'est-ce qui fait que ce moment commence ? »</td><td><em class="reponse">…</em></td></tr>
+        <tr><td>🛤️ Aujourd'hui, concrètement</td><td>« Raconte-moi la dernière fois, étape par étape, en nommant les outils »</td><td><em class="reponse">…</em></td></tr>
+        <tr><td>😩 Ce qui coince</td><td>« Dans ces étapes, c'est quoi le plus pénible ? Le plus risqué ? »</td><td><em class="reponse">…</em></td></tr>
+        <tr><td>✅ Version minimale satisfaisante</td><td>« C'est réglé si… » (une phrase, pas une fonctionnalité)</td><td><em class="reponse">…</em></td></tr>
+        <tr><td>🤖 Ce qui devrait se faire tout seul</td><td>« Là, tu voudrais que ça se fasse sans toi, c'est quoi ? »</td><td><em class="reponse">…</em></td></tr>
+        <tr><td>📊 Fréquence &amp; volume</td><td>« Combien de fois par jour / semaine / mois ? Y a-t-il une saisonnalité ? »</td><td><em class="reponse">…</em></td></tr>
+        <tr><td>🖥️📱 Où ça se passe</td><td>Sur le Mac, l'iPhone, ou les deux ?</td><td><em class="reponse">…</em></td></tr>
+        <tr><td>🌪️ Exceptions</td><td>« Et quand ça se passe mal ? »</td><td><em class="reponse">…</em></td></tr>
+        <tr><td>🏷️ Priorité</td><td><strong>S</strong> indispensable (bloquant) / <strong>C</strong> important / <strong>W</strong> souhaitable / <strong>Won't</strong> hors périmètre v1</td><td><em class="reponse">…</em></td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>🔎 Pour les curieux · pourquoi ces champs précisément</summary>
+      <ul>
+        <li><strong>Déclencheur + étapes</strong> : c'est la trame du cas d'usage (qui démarre quoi, dans quel ordre).</li>
+        <li><strong>Ce qui coince + version minimale</strong> : c'est le critère d'acceptation du cas d'usage, formulé dans ses mots.</li>
+        <li><strong>Fréquence</strong> : un cas fréquent et pénible vaut plus qu'un cas rare et grave — c'est ce qui ordonnera le planning.</li>
+        <li><strong>Où ça se passe</strong> : les machines de Cécile sont Apple (Mac Studio M2, iPhone 16 Pro) ; savoir si un cas est nomade ou au bureau oriente l'interface.</li>
+        <li><strong>Exceptions</strong> : elles révèlent les règles de gestion (acompte, délai, relance) qui doivent être écrites dans le cahier des charges.</li>
+        <li><strong>Priorité</strong> : le classement S/C/W/Won't (méthode MoSCoW) découpera directement le projet en « socle minimal » puis « feuille de route ».</li>
+      </ul>
+    </details>
+  </section>
+
+  <section>
+    <h2>🧭 Les moments du métier à couvrir</h2>
+    <p>Les moments A à G s'enchaînent dans le <a href="glossaire.html#workflow">workflow</a> ; les moments H à L sont transversaux mais se traitent avec la même fiche :</p>
+    <div class="schema">
+      <svg viewBox="0 0 900 360" width="100%" height="auto" role="img" aria-label="Schéma : les moments du métier, du flux principal A à G et les moments transversaux H à L">
+        <!-- Flux principal -->
+        <g font-size="12" fill="#353F38">
+          <rect x="20" y="20" width="118" height="58" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="79" y="45" text-anchor="middle">A · Attirer</text>
+          <text x="79" y="62" text-anchor="middle" font-size="10" fill="#879675">réseaux · vitrine</text>
+          <rect x="158" y="20" width="118" height="58" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="217" y="39" text-anchor="middle">B · Demande</text>
+          <text x="217" y="53" text-anchor="middle" font-size="10" fill="#879675">site · réseau ·</text>
+          <text x="217" y="66" text-anchor="middle" font-size="10" fill="#879675">bon cadeau</text>
+          <rect x="296" y="20" width="118" height="58" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="355" y="45" text-anchor="middle">C · Qualifier</text>
+          <text x="355" y="62" text-anchor="middle" font-size="10" fill="#879675">devis · RDV</text>
+          <rect x="434" y="20" width="118" height="58" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="493" y="45" text-anchor="middle">D · Contrat</text>
+          <text x="493" y="62" text-anchor="middle" font-size="10" fill="#879675">acompte</text>
+          <rect x="572" y="20" width="118" height="58" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="631" y="39" text-anchor="middle">E · Séance</text>
+          <text x="631" y="53" text-anchor="middle" font-size="10" fill="#879675">préparation ·</text>
+          <text x="631" y="66" text-anchor="middle" font-size="10" fill="#879675">déplacement</text>
+          <rect x="710" y="20" width="118" height="58" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="769" y="39" text-anchor="middle">F · Galerie</text>
+          <text x="769" y="53" text-anchor="middle" font-size="10" fill="#879675">livraison ·</text>
+          <text x="769" y="66" text-anchor="middle" font-size="10" fill="#879675">choix photos</text>
+        </g>
+        <g stroke="#879675" stroke-width="2" fill="none">
+          <path d="M 138 49 L 156 49"/>
+          <path d="M 276 49 L 294 49"/>
+          <path d="M 414 49 L 432 49"/>
+          <path d="M 552 49 L 570 49"/>
+          <path d="M 690 49 L 708 49"/>
+        </g>
+        <!-- G après F, en retour de ligne -->
+        <g font-size="12" fill="#353F38">
+          <rect x="20" y="110" width="170" height="58" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="105" y="129" text-anchor="middle">G · Facturation</text>
+          <text x="105" y="143" text-anchor="middle" font-size="10" fill="#879675">paiement · relances ·</text>
+          <text x="105" y="156" text-anchor="middle" font-size="10" fill="#879675">impayés</text>
+        </g>
+        <g stroke="#879675" stroke-width="2" fill="none">
+          <path d="M 769 82 C 769 105 105 85 105 108"/>
+          <path d="M 769 84 L 769 90" marker-end="none"/>
+        </g>
+        <text x="769" y="105" font-size="10" fill="#879675" text-anchor="middle"></text>
+        <!-- Moments transversaux -->
+        <text x="450" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="#879675">↔️ Moments transversaux (même fiche)</text>
+        <g font-size="12" fill="#353F38">
+          <rect x="20" y="235" width="205" height="52" rx="12" fill="#FFFFFF" stroke="#C1D3CE" stroke-width="2"/>
+          <text x="122" y="257" text-anchor="middle">H · Compta · charges</text>
+          <text x="122" y="273" text-anchor="middle" font-size="10" fill="#879675">déclarations</text>
+          <rect x="243" y="235" width="205" height="52" rx="12" fill="#FFFFFF" stroke="#C1D3CE" stroke-width="2"/>
+          <text x="345" y="257" text-anchor="middle">I · Fidélisation</text>
+          <text x="345" y="273" text-anchor="middle" font-size="10" fill="#879675">relances · anniversaires · newsletter</text>
+          <rect x="466" y="235" width="205" height="52" rx="12" fill="#FFFFFF" stroke="#C1D3CE" stroke-width="2"/>
+          <text x="568" y="257" text-anchor="middle">J · Photo artistique</text>
+          <text x="568" y="273" text-anchor="middle" font-size="10" fill="#879675">collections · expositions · ventes</text>
+          <rect x="20" y="300" width="205" height="52" rx="12" fill="#FFFFFF" stroke="#C1D3CE" stroke-width="2"/>
+          <text x="122" y="322" text-anchor="middle">K · Pilotage · <tspan fill="#879675">KPI</tspan></text>
+          <text x="122" y="338" text-anchor="middle" font-size="10" fill="#879675">indicateurs · tableau de bord</text>
+          <rect x="243" y="300" width="205" height="52" rx="12" fill="#FFFFFF" stroke="#C1D3CE" stroke-width="2"/>
+          <text x="345" y="322" text-anchor="middle">L · Tâches planifiées</text>
+          <text x="345" y="338" text-anchor="middle" font-size="10" fill="#879675">récurrentes · automatiques</text>
+        </g>
+      </svg>
+      <p class="legende">Le flux principal (A à G) suit le workflow client ; les moments transversaux (H à L) traversent toute l'activité.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🃏 Les fiches à remplir, moment par moment</h2>
+
+    <h3 class="moment">A · Attirer — réseaux sociaux, vitrine</h3>
+    <p class="amorces">Amorces : « Comment décides-tu de ce que tu publies ? Raconte-moi la dernière publication, de l'idée au post. »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">B · Demande entrante — site, réseaux, recommandation, bon cadeau</h3>
+    <p class="amorces">Amorces : « Raconte-moi la dernière demande reçue. Comment est-elle arrivée ? Qu'as-tu fait dans l'heure qui a suivi ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">C · Qualifier, devis, rendez-vous</h3>
+    <p class="amorces">Amorces : « Comment passes-tu d'une demande à un RDV confirmé ? Qui relance qui ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">D · Contrat et acompte</h3>
+    <p class="amorces">Amorces : « Raconte-moi le dernier contrat signé. Et le dernier acompte encaissé ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">E · Séance — préparation, déplacement</h3>
+    <p class="amorces">Amorces : « La veille d'une séance, tu prépares quoi ? Le jour J, tu vérifies quoi, dans quel ordre ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">F · Post-traitement et galerie — livraison, choix photos</h3>
+    <p class="amorces">Amorces : « Après une séance, raconte-moi tout ce qui se passe jusqu'à la livraison. Combien de temps prend chaque étape ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">G · Facturation et paiement — relances, impayés</h3>
+    <p class="amorces">Amorces : « Raconte-moi la dernière facture envoyée. Et la dernière fois qu'un client a traîné pour payer ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">H · Comptabilité, charges, déclarations</h3>
+    <p class="amorces">Amorces : « À quoi ressemble ta fin de mois comptable ? Et le trimestre, pour la déclaration ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">I · Fidélisation — relances, anniversaires, newsletter, bons cadeaux</h3>
+    <p class="amorces">Amorces : « Quand recontacterais-tu une cliente photographiée à la naissance de son bébé ? Comment t'y prends-tu aujourd'hui ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">J · Photographie artistique — collections, expositions, ventes d'œuvres</h3>
+    <p class="amorces">Amorces : « Comment prépares-tu une exposition ? Comment se passe une vente d'œuvre ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">K · Pilotage et <a href="glossaire.html#kpi">KPI</a></h3>
+    <p class="amorces">Amorces : « Qu'est-ce que tu regardes pour savoir si ça va ? Combien de temps avant d'avoir la réponse ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+
+    <h3 class="moment">L · Tâches récurrentes et planifiées</h3>
+    <p class="amorces">Amorces : « Qu'est-ce que tu refais chaque semaine / chaque mois sans réfléchir ? Qu'est-ce que tu oublies régulièrement ? »</p>
+    <div class="fiche"><ul>
+      <li><span class="label">🎬 Déclencheur :</span> <em>…</em></li>
+      <li><span class="label">🛤️ Aujourd'hui :</span> <em>…</em></li>
+      <li><span class="label">😩 Ce qui coince :</span> <em>…</em></li>
+      <li><span class="label">✅ Réglé si :</span> <em>…</em></li>
+      <li><span class="label">🤖 Tout seul :</span> <em>…</em></li>
+      <li><span class="label">📊 Fréquence :</span> <em>…</em></li>
+      <li><span class="label">🖥️📱 Où :</span> <em>…</em></li>
+      <li><span class="label">🌪️ Exceptions :</span> <em>…</em></li>
+      <li><span class="label">🏷️ Priorité :</span> <em>…</em></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>🧰 Questions transverses (en fin d'entretien)</h2>
+    <ul>
+      <li>🚫 <strong>Anti-buts</strong> : « Qu'est-ce qui te ferait dire que l'outil est raté, même s'il fonctionne ? » → <em class="reponse">…</em></li>
+      <li>🔔 <strong>Notifications</strong> : où et comment veux-tu être alertée (mail, iPhone, récap quotidien…) ? → <em class="reponse">…</em></li>
+      <li>💾 <strong>Données</strong> : quoi conserver, combien de temps (compta), quoi exporter ? → <em class="reponse">…</em></li>
+      <li>🗓️ <strong>Saisonnalité</strong> : quel est ton calendrier fort / creux ? → <em class="reponse">…</em></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>📦 Ce qu'on fera des fiches remplies</h2>
+    <ol>
+      <li>Chaque fiche devient un <strong>cas d'utilisation minimal</strong> : nom, acteur, déclencheur, étapes, résultat attendu, exceptions, priorité.</li>
+      <li>Les cas prioritaires <strong>S</strong> forment le <strong>socle « minimal satisfaisable »</strong> de la proposition technique.</li>
+      <li>Les cas <strong>C</strong> et <strong>W</strong> deviennent la <strong>feuille de route</strong> ; les <strong>Won't</strong> délimitent le périmètre exclu du cahier des charges.</li>
+      <li>Les verbatim deviennent des <strong>critères d'acceptation</strong>, et la saisonnalité structure le <strong>planning de réalisation</strong> 🚀.</li>
+    </ol>
+  </section>
+
+  <footer>
+    Cécile Plessis Photographe <span class="sep">•</span> Recueil des cas d'utilisation — guide d'entretien <span class="sep">•</span> 12/12/2026
+  </footer>
+
+</div>
+</body>
+</html>

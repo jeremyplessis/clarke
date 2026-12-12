@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 11:45
+
+- Création du guide d'entretien `documentation/cas-utilisation-entretien.md` + version HTML : support à remplir avec Cécile pour recenser les **cas d'utilisation minimaux** avant la proposition technique détaillée — règles d'or de l'intervieweur, questions d'échauffement, fiche type (déclencheur, étapes, douleurs, version minimale, fréquence, appareil, exceptions, priorité S/C/W/Won't), 12 moments du métier (A à L, flux principal + transversaux) avec amorces et squelettes de fiche, questions transverses et mode de synthèse attendu.
+
 ## Le 12/12/2026 à 11:40
 
 - Correction de l'écosystème matériel : le **Mac Studio M2 est un poste client et de travail**, pas un serveur — le service sera rendu via un **serveur distinct**, peut-être **auto-hébergé à domicile sous Linux**. Clarifié dans AGENTS.md (sections « Écosystème matériel » et « Hébergement »), l'état des lieux et l'étude technique (md + HTML).
