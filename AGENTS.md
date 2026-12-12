@@ -11,6 +11,11 @@ Le suivi des changements est fait dans le fichier `CHANGELOG.md` :
 - Les entrées sont intitulées par **date de création décroissante** (la plus récente en premier), au format : `Le 12/12/2026 à 08:17`.
 - Chaque entrée est suivie d'une **liste à puce** résumant brièvement chaque point de changement.
 
+## Présentation des documents HTML
+
+- La **zone d'affichage** occupe **au minimum 85 % de la largeur** de la fenêtre.
+- Le **corps de texte** est en **17 px** (taille de police racine), légèrement plus grande que la valeur par défaut.
+
 ## Gestion du dépôt git
 
 - À **chaque étape importante du projet**, le dépôt git est géré en réalisant **le commit associé** à l'étape.

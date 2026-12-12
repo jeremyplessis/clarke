@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 10:25
+
+- Présentation des documents HTML : zone d'affichage élargie à **85 % minimum de la largeur** et corps de texte en **17 px** (au lieu de 16) — appliqué aux 4 documents HTML ; règle consignée dans AGENTS.md.
+
 ## Le 12/12/2026 à 10:23
 
 - Audit qualité de l'ensemble du travail : vérification des doubles md/HTML, de la validité HTML (équilibre des balises), des ancres et liens vers le glossaire, de la parité et de l'ordre décroissant du CHANGELOG — conformes.

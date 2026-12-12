@@ -28,6 +28,7 @@
     --sapin: #353F38;
     --blanc: #FFFFFF;
   }
+  html { font-size: 17px; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -41,7 +42,7 @@
     line-height: 1.65;
   }
   h1, h2 { font-family: 'Laviossa', 'Recoleta', 'Red Hat Display', Georgia, serif; line-height: 1.25; }
-  .wrap { max-width: 50rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .wrap { width: 85%; min-width: 0; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
 
   header.hero {
     background: var(--sapin);
@@ -113,6 +114,13 @@
     <p class="sur-titre">Suivi des changements</p>
     <h1>CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe</h1>
   </header>
+
+  <article class="entree">
+    <h2><span class="pastille"></span>Le 12/12/2026 à 10:25</h2>
+    <ul>
+      <li>Présentation des documents HTML : zone d'affichage élargie à <strong>85 % minimum de la largeur</strong> et corps de texte en <strong>17 px</strong> (au lieu de 16) — appliqué aux 4 documents HTML ; règle consignée dans AGENTS.md.</li>
+    </ul>
+  </article>
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 12/12/2026 à 10:23</h2>
