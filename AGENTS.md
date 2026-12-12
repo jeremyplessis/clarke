@@ -37,6 +37,7 @@ Tous les documents de documentation suivent les règles suivantes :
 - **Lisibilité** : privilégier **schémas et graphiques** (diagrammes Mermaid en markdown, équivalents visuels en HTML) aux longs pavés de texte.
 - **Orientation utilisateur·ice** : les documents sont écrits pour la personne qui utilise l'outil au quotidien (Cécile) ; expliquer ce que chaque chose change concrètement pour elle.
 - **Parties techniques masquées** : les détails techniques sont placés dans des **replis** (blocs `<details>` en markdown et en HTML), visibles uniquement par qui les ouvre.
+- **Glossaire** : chaque terme un peu trop technique (SaaS, API, CRM, KPI…) est défini dans le glossaire partagé (`documentation/glossaire.md` + version HTML), auquel chaque document renvoie.
 
 ## Équipe de réalisation
 

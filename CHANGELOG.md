@@ -1,5 +1,11 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 10:14
+
+- Création du glossaire partagé `documentation/glossaire.md` + version HTML : 21 termes techniques définis en langage courant (SaaS, API, CRM, KPI, VPS, RGPD, webhook, MCP, n8n, etc.), dans le style du projet (ton léger, émoticônes).
+- Renvoi vers le glossaire ajouté en tête de l'état des lieux et de l'étude technique (md + HTML).
+- AGENTS.md : les documents doivent définir chaque terme trop technique via le glossaire partagé.
+
 ## Le 12/12/2026 à 10:11
 
 - Information complémentaire intégrée : un serveur dédié à domicile peut être hébergé si besoin. Consignée dans AGENTS.md et dans l'étude technique (hypothèses + note du comparatif) : remplacement possible des VPS, économie de ~100 à 300 €/an de location, seule l'électricité reste, contre maintenance, sauvegardes et accès distant à sécuriser.

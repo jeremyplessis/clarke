@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossaire — Cécile Plessis Photographe</title>
+<meta name="description" content="Glossaire des termes techniques utilisés dans les documents du projet de refonte du SI de Cécile Plessis Photographe.">
+<!-- Typographies officielles : Laviossa (titres) et Roundo (textes).
+     Substitutions web conformes à la charte : Recoleta (titres) et Red Hat Display (textes). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Palette — Charte Graphique Cécile Plessis =====
+     01. Jaune      #ECD981
+     02. Bleu       #C1D3CE
+     03. Vert clair #D1CF95
+     04. Vert       #879675
+     05. Beige      #F4F2ED
+     06. Sapin      #353F38
+  ======================================================== */
+  :root {
+    --jaune: #ECD981;
+    --bleu: #C1D3CE;
+    --vert-clair: #D1CF95;
+    --vert: #879675;
+    --beige: #F4F2ED;
+    --sapin: #353F38;
+    --blanc: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Roundo', 'Red Hat Display', 'Segoe UI', sans-serif;
+    color: var(--sapin);
+    background-color: var(--beige);
+    background-image:
+      linear-gradient(rgba(53, 63, 56, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(53, 63, 56, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    line-height: 1.65;
+  }
+  h1, h2 { font-family: 'Laviossa', 'Recoleta', 'Red Hat Display', Georgia, serif; line-height: 1.25; }
+  .wrap { max-width: 50rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  header.hero {
+    background: var(--sapin);
+    color: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+  header.hero .sur-titre {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.8rem;
+    color: var(--jaune);
+    margin: 0 0 0.75rem;
+  }
+  header.hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  header.hero p { margin: 0; max-width: 42rem; color: var(--bleu); }
+
+  section {
+    background: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 2rem 2.5rem;
+    margin-top: 2rem;
+    box-shadow: 0 1px 3px rgba(53,63,56,0.08);
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+  th {
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    color: var(--blanc);
+    background: var(--vert);
+    padding: 0.7rem 0.9rem;
+  }
+  td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--bleu); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--beige); }
+  td:first-child { white-space: nowrap; font-weight: 700; }
+  em { color: var(--vert); }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--vert);
+  }
+  footer .sep { color: var(--jaune); margin: 0 0.5rem; }
+
+  @media (max-width: 40rem) {
+    section { padding: 1.25rem; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="sur-titre">Projet de refonte du système d'information</p>
+    <h1>📖 Glossaire — les mots qui font peur, expliqués simplement</h1>
+    <p>Tous les termes un peu techniques utilisés dans les documents du projet, définis en langage courant.</p>
+  </header>
+
+  <section>
+    <table>
+      <thead><tr><th>Terme</th><th>Ce que ça veut dire, simplement</th></tr></thead>
+      <tbody>
+        <tr><td>🤖 Agent IA</td><td>Un assistant informatique capable de réaliser des tâches (rédiger, classer, automatiser) en suivant des consignes.</td></tr>
+        <tr><td>🔌 API</td><td>La « prise » par laquelle deux logiciels se parlent et échangent des données, sans intervention humaine.</td></tr>
+        <tr><td>🏠 Auto-hébergé / auto-hébergement</td><td>Un logiciel installé sur son propre serveur (à domicile par exemple) au lieu d'un service loué en ligne.</td></tr>
+        <tr><td>🗂️ CRM</td><td><em>Customer Relationship Management</em> — le carnet d'adresses enrichi de l'entreprise : coordonnées, demandes, séances et achats de chaque client·e.</td></tr>
+        <tr><td>📄 CSV</td><td>Format de fichier tableur universel (une ligne par enregistrement, colonnes séparées par des virgules) que presque tous les outils savent exporter et importer.</td></tr>
+        <tr><td>📊 GA4</td><td><em>Google Analytics 4</em> — l'outil de Google qui mesure la fréquentation d'un site web.</td></tr>
+        <tr><td>⚙️ Hub d'automatisation</td><td>Le chef d'orchestre qui fait se déclencher les actions les unes après les autres, automatiquement. Ici : n8n.</td></tr>
+        <tr><td>📈 KPI</td><td><em>Key Performance Indicator</em> — indicateur chiffré qui mesure la santé de l'activité (nombre de demandes, chiffre d'affaires, marge…).</td></tr>
+        <tr><td>🔗 MCP</td><td><em>Model Context Protocol</em> — protocole ouvert qui permet de brancher n'importe quel agent IA à des outils et des données, sans dépendre d'un fournisseur.</td></tr>
+        <tr><td>🧠 Mémoire (d'un agent IA)</td><td>Ce que l'agent garde en tête entre deux tâches : préférences, contexte, historique.</td></tr>
+        <tr><td>⚙️ n8n</td><td>Un outil libre de hub d'automatisation qui relie des centaines de services entre eux (site, tableurs, réseaux sociaux, IA…).</td></tr>
+        <tr><td>💬 Prompt</td><td>La consigne donnée à un agent IA pour obtenir une réponse ou déclencher une action.</td></tr>
+        <tr><td>🔒 RGPD</td><td><em>Règlement Général sur la Protection des Données</em> — la loi européenne qui encadre l'usage des données personnelles.</td></tr>
+        <tr><td>☁️ SaaS</td><td><em>Software as a Service</em> — logiciel en ligne loué par abonnement, utilisable dans un navigateur sans rien installer (ex. : Fotostudio, Canva, Metricool).</td></tr>
+        <tr><td>🕸️ Scraping</td><td>Lecture automatique d'une page web pour en extraire des données. Fragile, et souvent interdit par les conditions d'utilisation.</td></tr>
+        <tr><td>🎯 Source de vérité unique</td><td>Un seul endroit où la donnée de référence est stockée ; toutes les autres vues en découlent.</td></tr>
+        <tr><td>💽 SQLite</td><td>Une petite base de données rangée dans un fichier unique, sans serveur — simple à sauvegarder et à transporter.</td></tr>
+        <tr><td>🖥️ VPS</td><td><em>Virtual Private Server</em> — un serveur loué en ligne : une tranche de machine qui fait tourner vos logiciels 24 h/24.</td></tr>
+        <tr><td>📬 Webhook</td><td>Une notification automatique envoyée par un logiciel vers un autre quand un événement se produit (« une nouvelle demande vient d'arriver ! »).</td></tr>
+        <tr><td>🔁 Workflow</td><td>L'enchaînement des étapes d'un processus métier (ex. : demande → rendez-vous → séance → galerie → facturation).</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    Cécile Plessis Photographe <span class="sep">•</span> Glossaire <span class="sep">•</span> 12/12/2026
+  </footer>
+
+</div>
+</body>
+</html>

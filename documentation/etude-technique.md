@@ -2,6 +2,7 @@
 
 > Analyse comparative des solutions pour l'outil unique visé (voir l'[état des lieux](etat-des-lieux.md)).
 > Date : 12/12/2026
+> 📖 Un mot un peu technique qui coince ? Tous les termes sont décryptés dans le [glossaire](glossaire.md).
 
 Objectif : transformer le petit bazar d'outils décrit dans l'état des lieux en **un système qui travaille pour Cécile**, avec un maximum d'automatisation 🤖.
 
