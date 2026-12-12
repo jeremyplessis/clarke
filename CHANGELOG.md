@@ -1,5 +1,11 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 10:21
+
+- État des lieux : ajout de **Gmail** à la liste des outils (échanges avec les client·es et prospects ; utilisé par Fotostudio pour ses messages mis en forme, avec reprise automatique des messages clients et rattachement au dossier). Schéma SVG mis à jour (md + HTML).
+- Consignation des **connecteurs MCP de Fotostudio et du site WordPress** (AGENTS.md, état des lieux, glossaire) : le point faible « pas d'API Fotostudio » de l'étude technique est remplacé par ce levier d'automatisation.
+- Étude technique (md + HTML) : pistes A et C mises à jour — point fort « connecteurs MCP déjà disponibles », le frein restant porte sur les API réseaux sociaux ; le flux Gmail → Fotostudio alimente le principe de la piste C ; comparatif et conclusion actualisés.
+
 ## Le 12/12/2026 à 10:17
 
 - Ancres ajoutées dans le glossaire (md : balises `<a id>` ; HTML : `id` sur chaque ligne du tableau) + nouveau terme **WordPress** (22 termes au total).

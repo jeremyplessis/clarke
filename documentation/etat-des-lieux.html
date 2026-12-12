@@ -243,6 +243,7 @@
       <div class="carte"><span class="emoji">🤳</span><h3>Instagram</h3><p>Présence et prospection sociale</p><span class="type">Réseau social</span></div>
       <div class="carte"><span class="emoji">👍</span><h3>Facebook</h3><p>Présence et prospection sociale</p><span class="type">Réseau social</span></div>
       <div class="carte"><span class="emoji">📌</span><h3>Pinterest</h3><p>Présence et prospection (visuels, collections)</p><span class="type">Réseau social</span></div>
+      <div class="carte"><span class="emoji">📧</span><h3>Gmail</h3><p>Échanges avec les client·es et prospects ; utilisé par Fotostudio pour ses messages mis en forme</p><span class="type">Webmail</span></div>
       <div class="carte"><span class="emoji">🗓️</span><h3>Metricool</h3><p>Programmation et stats des publications</p><span class="type">SaaS</span></div>
       <div class="carte"><span class="emoji">🤖</span><h3>Claude Pro</h3><p>Assistant IA : rédaction, analyse, appui</p><span class="type">SaaS IA</span></div>
       <div class="carte"><span class="emoji">🎨</span><h3><a href="https://www.canva.com/fr_fr/">Canva</a></h3><p>Création des visuels et supports de communication</p><span class="type">SaaS création</span></div>
@@ -301,8 +302,15 @@
         </g>
         <!-- Flèches clients -> gestion (demandes) -->
         <g stroke="#879675" stroke-width="2" fill="none" stroke-dasharray="6 5">
-          <path d="M 498 100 Q 580 60 636 90"/>
+          <path d="M 492 96 Q 482 65 500 58"/>
+          <path d="M 625 62 Q 648 66 648 88"/>
           <path d="M 470 170 Q 580 250 636 173"/>
+        </g>
+        <!-- Gmail relié automatiquement à Fotostudio -->
+        <g font-size="13" fill="#353F38">
+          <rect x="500" y="38" width="125" height="34" rx="12" fill="#FFFFFF" stroke="#D1CF95" stroke-width="2"/>
+          <text x="562" y="60" text-anchor="middle">📧 Gmail</text>
+          <text x="562" y="86" text-anchor="middle" font-size="11" fill="#879675">reprise automatique ✨</text>
         </g>
         <!-- Metricool -.-> réseaux -->
         <g stroke="#C1D3CE" stroke-width="2" fill="none" stroke-dasharray="6 5">
@@ -326,15 +334,17 @@
     <details>
       <summary>🔎 Pour les curieux · le détail de chaque outil</summary>
       <h3>🌐 Site web (cecileplessis.com)</h3>
-      <p>Vitrine métier sous <strong>WordPress</strong> : pages prestations (mariage, famille, grossesse, nouveau-né), blog, collections artistiques, témoignages et formulaires de prise de rendez-vous. C'est le point d'entrée principal des prospects, mais son contenu n'est pas relié aux outils de gestion.</p>
+      <p>Vitrine métier sous <strong>WordPress</strong> : pages prestations (mariage, famille, grossesse, nouveau-né), blog, collections artistiques, témoignages et formulaires de prise de rendez-vous. C'est le point d'entrée principal des prospects, mais son contenu n'est pas relié aux outils de gestion. Lui aussi dispose d'un connecteur MCP, utilisable pour automatiser des tâches (publications, mises à jour de contenus).</p>
       <h3>📋 Fotostudio</h3>
-      <p>Plateforme SaaS dédiée aux photographes : CRM clients, calendrier et réservations en ligne, contrats, facturation, galeries photo livrées aux clients, bons cadeaux, newsletters. C'est l'outil métier le plus complet, mais il n'est pas connecté aux tableaux de suivi ni au site.</p>
+      <p>Plateforme SaaS dédiée aux photographes : CRM clients, calendrier et réservations en ligne, contrats, facturation, galeries photo livrées aux clients, bons cadeaux, newsletters. C'est l'outil métier le plus complet, mais il n'est pas connecté aux tableaux de suivi ni au site. Il dispose d'un <strong>connecteur <a href="glossaire.html#mcp">MCP</a></strong>, qui permet de le piloter depuis un agent IA.</p>
       <h3>📊 Excel</h3>
       <p>Plusieurs classeurs servent de registre historique : comptabilité (recettes/dépenses au régime micro-fiscal), suivi d'activité et gestion des charges. Ces données alimentent les KPI mais demandent une saisie manuelle répétée.</p>
       <h3>📈 Outil KPI (github.com/jeremyplessis/kpi)</h3>
       <p>Application personnalisée développée en interne (<strong>Python 3.13 / SQLite</strong>) : saisie du suivi des demandes, calcul des indicateurs, tableau de bord, import du classeur Excel d'origine. En cours de développement : export PDF et connecteur <a href="glossaire.html#ga4">Google Analytics 4</a>. Il remplace progressivement le classeur Excel de suivi.</p>
       <h3>🤳👍📌 Réseaux sociaux (Instagram, Facebook, Pinterest)</h3>
       <p>Canaux de visibilité et de prospection ; Pinterest valorise notamment les visuels et les collections artistiques.</p>
+      <h3><span class="outil">📧 Gmail</span></h3>
+      <p>Boîte mail des échanges avec les client·es et prospects. Gmail est relié à Fotostudio : les messages mis en forme par Fotostudio partent par Gmail, et chaque message client arrivant sur Gmail est automatiquement repris dans Fotostudio et rattaché au dossier du prospect ou du client 🤝.</p>
       <h3>🗓️ Metricool</h3>
       <p>Planification multi-réseaux des publications, suivi des statistiques d'audience.</p>
       <h3>🤖 Claude (Pro)</h3>
@@ -355,15 +365,15 @@
       <li>🕶️ <strong>Pas de vue d'ensemble</strong> : aucun endroit où voir ensemble l'activité commerciale, la compta, les KPI et la communication.</li>
       <li>💸 <strong>Des abonnements qui s'additionnent</strong> : Fotostudio, Metricool, Canva, Claude Pro… parfois pour des besoins qui se recouvrent.</li>
       <li>💾 <strong>Des données fragiles</strong> : la compta et l'historique reposent en partie sur des classeurs locaux, peu sauvegardés, peu automatisés.</li>
-      <li>🧱 <strong>Vitrine et gestion déconnectées</strong> : le site et les réseaux sociaux d'un côté, les outils de gestion de l'autre — rien ne circule (prospects, rendez-vous, galeries).</li>
+      <li>🧱 <strong>Vitrine et gestion déconnectées</strong> : les mails clients sont certes rattachés automatiquement au dossier Fotostudio, mais rien ne circule entre le site, les réseaux et les tableaux de suivi (compta, KPI, galeries).</li>
     </ol>
     <details>
       <summary>🔎 Pour les curieux · le détail des risques techniques</summary>
       <ul>
-        <li>Fotostudio ne propose pas d'<a href="glossaire.html#api">API</a> publique documentée : les échanges automatiques avec cet outil sont fragiles (exports CSV, e-mails, saisie manuelle).</li>
-        <li>Les API d'Instagram/Facebook/Pinterest restreignent la publication automatique depuis un outil tiers ; Metricool reste utile pour cela.</li>
+        <li>Fotostudio et le site WordPress disposent de connecteurs <a href="glossaire.html#mcp">MCP</a> : l'automatisation est possible, mais ces connecteurs doivent être maintenus au fil des évolutions des outils.</li>
+        <li>Les <a href="glossaire.html#api">API</a> d'Instagram/Facebook/Pinterest restreignent la publication automatique depuis un outil tiers ; Metricool reste utile pour cela.</li>
         <li>Les classeurs Excel locaux ne disposent ni de sauvegarde automatisée ni de contrôle de cohérence ; l'outil KPI (SQLite) sauvegarde déjà la base, mais la donnée de référence reste double.</li>
-        <li>Le site WordPress et les formulaires de contact ne sont pas interconnectés avec Fotostudio : les demandes arrivent par e-mail et doivent être recopiées.</li>
+        <li>Les demandes passant par le site arrivent par e-mail et sont automatiquement rattachées au dossier du client dans Fotostudio — mais elles ne remontent ni dans Excel ni dans l'outil KPI (ressaisie).</li>
       </ul>
     </details>
   </section>
@@ -392,7 +402,7 @@
         <span class="etape">🧾 Facturation</span><span class="sep">→</span>
         <span class="etape robot">📈 Suivi &amp; KPI 🤖</span>
       </div>
-      <p class="legende">Chaque flèche est aujourd'hui une saisie manuelle dans un outil différent — l'objectif est que chaque étape alimente automatiquement la suivante.</p>
+      <p class="legende">La plupart des flèches demandent aujourd'hui une intervention manuelle dans un outil différent — l'objectif est que chaque étape alimente automatiquement la suivante.</p>
     </div>
   </section>
 

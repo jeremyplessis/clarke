@@ -15,7 +15,7 @@
 
 ## 🗺️ La carte des outils (aujourd'hui)
 
-Pour gérer toute son activité, Cécile jongle aujourd'hui avec **une dizaine d'outils** qui ne se parlent pas entre eux :
+Pour gérer toute son activité, Cécile jongle aujourd'hui avec **une petite douzaine d'outils** qui ne se parlent pas entre eux :
 
 | Outil | À quoi ça sert | Type |
 |---|---|---|
@@ -26,6 +26,7 @@ Pour gérer toute son activité, Cécile jongle aujourd'hui avec **une dizaine d
 | 🤳 Instagram | Présence et prospection sociale | Réseau social |
 | 👍 Facebook | Présence et prospection sociale | Réseau social |
 | 📌 Pinterest | Présence et prospection (visuels, collections) | Réseau social |
+| 📧 Gmail | Échanges de mails avec les client·es et prospects ; utilisé par Fotostudio pour envoyer ses messages mis en forme | Webmail |
 | 🗓️ Metricool | Programmation et stats des publications | SaaS |
 | 🤖 Claude Pro | Assistant IA au quotidien : rédaction, analyse, appui | SaaS IA |
 | 🎨 [Canva](https://www.canva.com/fr_fr/) (abonnement en cours) | Création des visuels et supports de communication | SaaS création |
@@ -60,15 +61,17 @@ flowchart LR
 <details>
 <summary>🔎 Pour les curieux · le détail de chaque outil</summary>
 
-**🌐 Site web (cecileplessis.com)** — vitrine métier sous **WordPress** : pages prestations (mariage, famille, grossesse, nouveau-né), blog, collections artistiques, témoignages et formulaires de prise de rendez-vous. C'est le point d'entrée principal des prospects, mais son contenu n'est pas relié aux outils de gestion.
+**🌐 Site web (cecileplessis.com)** — vitrine métier sous **WordPress** : pages prestations (mariage, famille, grossesse, nouveau-né), blog, collections artistiques, témoignages et formulaires de prise de rendez-vous. C'est le point d'entrée principal des prospects, mais son contenu n'est pas relié aux outils de gestion. Lui aussi dispose d'un connecteur MCP, utilisable pour automatiser des tâches (publications, mises à jour de contenus).
 
-**📋 Fotostudio** — plateforme SaaS dédiée aux photographes : CRM clients, calendrier et réservations en ligne, contrats, facturation, galeries photo livrées aux clients, bons cadeaux, newsletters. C'est l'outil métier le plus complet, mais il n'est pas connecté aux tableaux de suivi ni au site.
+**📋 Fotostudio** — plateforme SaaS dédiée aux photographes : CRM clients, calendrier et réservations en ligne, contrats, facturation, galeries photo livrées aux clients, bons cadeaux, newsletters. C'est l'outil métier le plus complet, mais il n'est pas connecté aux tableaux de suivi ni au site. Il dispose d'un **connecteur [MCP](glossaire.md#mcp)**, qui permet de le piloter depuis un agent IA.
 
 **📊 Excel** — plusieurs classeurs servent de registre historique : comptabilité (recettes/dépenses au régime micro-fiscal), suivi d'activité et gestion des charges. Ces données alimentent les KPI mais demandent une saisie manuelle répétée.
 
 **📈 Outil KPI (github.com/jeremyplessis/kpi)** — application personnalisée développée en interne (**Python 3.13 / SQLite**) : saisie du suivi des demandes, calcul des indicateurs, tableau de bord, import du classeur Excel d'origine. En cours de développement : export PDF et connecteur [Google Analytics 4](glossaire.md#ga4). Il remplace progressivement le classeur Excel de suivi.
 
 **🤳👍📌 Réseaux sociaux (Instagram, Facebook, Pinterest)** — canaux de visibilité et de prospection ; Pinterest valorise notamment les visuels et les collections artistiques.
+
+**📧 Gmail** — boîte mail des échanges avec les client·es et prospects. Gmail est relié à Fotostudio : les messages mis en forme par Fotostudio partent par Gmail, et chaque message client arrivant sur Gmail est automatiquement repris dans Fotostudio et rattaché au dossier du prospect ou du client 🤝.
 
 **🗓️ Metricool** — planification multi-réseaux des publications, suivi des statistiques d'audience.
 
@@ -87,15 +90,15 @@ L'ensemble fonctionne… mais la **dispersion des outils rend la gestion quotidi
 3. 🕶️ **Pas de vue d'ensemble** : aucun endroit où voir ensemble l'activité commerciale, la compta, les KPI et la communication.
 4. 💸 **Des abonnements qui s'additionnent** : Fotostudio, Metricool, Canva, Claude Pro… parfois pour des besoins qui se recouvrent.
 5. 💾 **Des données fragiles** : la compta et l'historique reposent en partie sur des classeurs locaux, peu sauvegardés, peu automatisés.
-6. 🧱 **Vitrine et gestion déconnectées** : le site et les réseaux sociaux d'un côté, les outils de gestion de l'autre — rien ne circule (prospects, rendez-vous, galeries).
+6. 🧱 **Vitrine et gestion déconnectées** : les mails clients sont certes rattachés automatiquement au dossier Fotostudio, mais rien ne circule entre le site, les réseaux et les tableaux de suivi (compta, KPI, galeries).
 
 <details>
 <summary>🔎 Pour les curieux · le détail des risques techniques</summary>
 
-- Fotostudio ne propose pas d'[API](glossaire.md#api) publique documentée : les échanges automatiques avec cet outil sont fragiles (exports CSV, e-mails, saisie manuelle).
-- Les API d'Instagram/Facebook/Pinterest restreignent la publication automatique depuis un outil tiers ; Metricool reste utile pour cela.
+- Fotostudio et le site WordPress disposent de connecteurs [MCP](glossaire.md#mcp) : l'automatisation est possible, mais ces connecteurs doivent être maintenus au fil des évolutions des outils.
+- Les [API](glossaire.md#api) d'Instagram/Facebook/Pinterest restreignent la publication automatique depuis un outil tiers ; Metricool reste utile pour cela.
 - Les classeurs Excel locaux ne disposent ni de sauvegarde automatisée ni de contrôle de cohérence ; l'outil KPI (SQLite) sauvegarde déjà la base, mais la donnée de référence reste double.
-- Le site WordPress et les formulaires de contact ne sont pas interconnectés avec Fotostudio : les demandes arrivent par e-mail et doivent être recopiées.
+- Les demandes passant par le site arrivent par e-mail et sont automatiquement rattachées au dossier du client dans Fotostudio — mais elles ne remontent ni dans Excel ni dans l'outil KPI (ressaisie).
 
 </details>
 
@@ -125,7 +128,7 @@ flowchart LR
     F --> S2("📈 Suivi & KPI")
 ```
 
-Chaque flèche est aujourd'hui une **saisie manuelle** dans un outil différent. L'objectif de l'outil unique est que chaque étape alimente automatiquement la suivante.
+La plupart des flèches demandent aujourd'hui une intervention manuelle dans un outil différent. L'objectif de l'outil unique est que chaque étape alimente automatiquement la suivante.
 
 </details>
 

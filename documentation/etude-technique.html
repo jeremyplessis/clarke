@@ -258,7 +258,7 @@
       <summary>🔎 Pour les curieux · comment on rend ça concret techniquement</summary>
       <ul>
         <li><strong>Orchestration découplée</strong> : n8n (ou équivalent) gère les flux ; l'agent IA est appelé comme un nœud interchangeable du hub, pas comme le cœur du système.</li>
-        <li><strong>Interfaces standard</strong> : appels via des API compatibles OpenAI et/ou un protocole ouvert comme <a href="glossaire.html#mcp">MCP</a> (Model Context Protocol) pour brancher outils et données, quel que soit le fournisseur.</li>
+        <li><strong>Interfaces standard</strong> : appels via des <a href="glossaire.html#api">API</a> compatibles OpenAI et/ou un protocole ouvert comme <a href="glossaire.html#mcp">MCP</a> (Model Context Protocol) pour brancher outils et données, quel que soit le fournisseur. Fotostudio et le site WordPress disposent déjà de connecteurs MCP : l'automatisation peut s'appuyer dessus dès le départ.</li>
         <li><strong>Couche d'abstraction fournisseur</strong> (ex. LiteLLM ou équivalent) : un seul endroit à modifier pour changer d'agent.</li>
         <li><strong>Prompts et définitions d'outils stockés dans le dépôt</strong> du projet, pas dans la console d'un fournisseur — ils suivent le projet, pas l'abonnement.</li>
       </ul>
@@ -279,7 +279,7 @@
   <section>
     <h2>🧩 Piste A — Interconnexion des outils existants</h2>
     <h3 class="principe">Le principe</h3>
-    <p>On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un <a href="glossaire.html#hub-automatisation">hub d'automatisation</a> (<a href="glossaire.html#n8n">n8n</a>) et un <a href="glossaire.html#agent-ia">agent IA</a> <strong>interchangeable</strong> (voir l'exigence transverse 🔄) qui font circuler les informations : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus.</p>
+    <p>On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un <a href="glossaire.html#hub-automatisation">hub d'automatisation</a> (<a href="glossaire.html#n8n">n8n</a>) et un <a href="glossaire.html#agent-ia">agent IA</a> <strong>interchangeable</strong> (voir l'exigence transverse 🔄) qui font circuler les informations, en s'appuyant notamment sur les connecteurs MCP de Fotostudio et du site WordPress : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus.</p>
     <div class="schema">
       <svg viewBox="0 0 700 200" width="100%" height="auto" role="img" aria-label="Schéma piste A : un hub n8n central relié à tous les outils existants">
         <g font-size="13" fill="#353F38">
@@ -319,13 +319,14 @@
           <li>🛟 <strong>Peu risqué</strong> : les outils qui fonctionnent restent en l'état.</li>
           <li>📈 <strong>Le KPI existant continue de servir</strong> de référentiel de suivi.</li>
           <li>🧱 <strong>Progressif</strong> : on commence par les flux les plus pénibles (demandes, compta).</li>
+          <li>🔌 <strong>Connecteurs MCP déjà disponibles</strong> pour Fotostudio et le site WordPress : l'interconnexion n'attend que le hub.</li>
         </ul>
       </div>
       <div class="encadre-faible">
         <h4>👎 Points faibles</h4>
         <ul>
           <li>🔀 <strong>La fragmentation reste</strong> : les données restent réparties entre plusieurs <a href="glossaire.html#saas">SaaS</a>, pas de source de vérité unique.</li>
-          <li>🚧 <strong>Frein majeur</strong> : Fotostudio n'a pas d'<a href="glossaire.html#api">API</a> publique documentée — les connexions seront fragiles (exports, e-mails parsés) ; les API réseaux sociaux sont restrictives.</li>
+          <li>🚧 <strong>Réseaux sociaux restrictifs</strong> : les API d'Instagram/Facebook/Pinterest limitent la publication automatique — Metricool reste indispensable. Et les connecteurs MCP de Fotostudio et WordPress doivent être maintenus au fil des évolutions des outils.</li>
           <li>💸 <strong>Les abonnements restent</strong>, et s'ajoutent n8n + hébergement.</li>
           <li>🔧 <strong>Maintenance continue</strong> : les scénarios cassent quand un outil tiers évolue.</li>
           <li>⌨️ <strong>La ressaisie est réduite, pas éliminée</strong>.</li>
@@ -406,7 +407,7 @@
   <section>
     <h2>🌿 Piste C — Mixte : cœur sur mesure + interconnexion ciblée + agent IA</h2>
     <h3 class="principe">Le principe</h3>
-    <p>On développe <strong>uniquement ce que les <a href="glossaire.html#saas">SaaS</a> couvrent mal</strong> : comptabilité micro-fiscale, gestion des charges, KPI et suivi des demandes — en étendant l'outil KPI existant. Fotostudio reste pour ce qu'il fait très bien (réservations, contrats, facturation, galeries), le site WordPress reste comme vitrine. Un hub (n8n) et un agent IA <strong>interchangeable</strong> (voir l'exigence transverse 🔄) relient le tout : les demandes du site nourrissent automatiquement Fotostudio et le cœur métier, la facturation alimente la compta, les publications passent par Metricool, l'IA génère récapitulatifs, relances et contenus.</p>
+    <p>On développe <strong>uniquement ce que les <a href="glossaire.html#saas">SaaS</a> couvrent mal</strong> : comptabilité micro-fiscale, gestion des charges, KPI et suivi des demandes — en étendant l'outil KPI existant. Fotostudio reste pour ce qu'il fait très bien (réservations, contrats, facturation, galeries), le site WordPress reste comme vitrine. Un hub (n8n) et un agent IA <strong>interchangeable</strong> (voir l'exigence transverse 🔄) relient le tout — en s'appuyant sur les connecteurs MCP de Fotostudio et du site WordPress, et sur le flux déjà automatique Gmail → Fotostudio (chaque message client est rattaché au dossier) : les demandes du site nourrissent Fotostudio et le cœur métier, la facturation alimente la compta, les publications passent par Metricool, l'IA génère récapitulatifs, relances et contenus.</p>
     <div class="schema">
       <svg viewBox="0 0 700 240" width="100%" height="auto" role="img" aria-label="Schéma piste C : cœur métier sur mesure relié par un hub et un agent IA aux outils conservés">
         <g font-size="13" fill="#353F38">
@@ -464,7 +465,7 @@
         <ul>
           <li>🔗 <strong>Dépendance maintenue</strong> envers Fotostudio et Metricool (abonnements conservés, tarifs subis).</li>
           <li>🏗️ <strong>Architecture en trois briques</strong> (cœur, hub, IA) plus complexe à maintenir qu'un outil unique.</li>
-          <li>🔌 <strong>Interconnexions à fiabiliser</strong> : les échanges Fotostudio ↔ cœur métier dépendent des moyens d'intégration réellement disponibles (exports <a href="glossaire.html#csv">CSV</a>, <a href="glossaire.html#webhook">webhooks</a>, e-mails parsés).</li>
+          <li>🔌 <strong>Connecteurs à maintenir</strong> : les échanges Fotostudio ↔ cœur métier s'appuieront en priorité sur le connecteur MCP de Fotostudio (à défaut : exports <a href="glossaire.html#csv">CSV</a>, <a href="glossaire.html#webhook">webhooks</a>) — ces connecteurs doivent suivre les évolutions des outils.</li>
           <li>🔄 <strong>Cohérence des données</strong> à surveiller entre le cœur et Fotostudio.</li>
         </ul>
       </div>
@@ -514,7 +515,7 @@
         <tr><td>💰 Coût de réalisation (dépense réelle)</td><td>150 – 400 €</td><td>500 – 1 700 €</td><td>250 – 950 €</td></tr>
         <tr><td>🧑‍💼 Temps humain de guidage (valorisé)</td><td>2 – 3,5 k€</td><td>10 – 15 k€</td><td>5 – 7,5 k€</td></tr>
         <tr><td>🔁 Coût annuel</td><td>1 100 – 1 400 €</td><td>600 – 1 000 €</td><td>1 000 – 1 500 €</td></tr>
-        <tr><td>🤖 Automatisation du workflow</td><td>Partielle (limites API)</td><td>Maximale</td><td>Forte sur les flux critiques</td></tr>
+        <tr><td>🤖 Automatisation du workflow</td><td>Bonne sur les flux métier (MCP), limitée réseaux sociaux</td><td>Maximale</td><td>Forte sur les flux critiques</td></tr>
         <tr><td>🎯 <a href="glossaire.html#source-verite">Source de vérité unique</a></td><td>Non</td><td>Oui</td><td>Partielle (cœur + Fotostudio)</td></tr>
         <tr><td>⚠️ Risque de réalisation</td><td>Faible</td><td>Élevé (périmètre)</td><td>Moyen</td></tr>
         <tr><td>↩️ Réversibilité / progressivité</td><td>Très bonne</td><td>Faible (tout ou rien)</td><td>Bonne (par étapes)</td></tr>
@@ -528,7 +529,7 @@
     <h2>🎁 Conclusion et recommandation</h2>
     <ul>
       <li>🏗️ <strong>La piste B</strong> est la cible rêvée à long terme… mais son coût et son délai la rendent imprudente comme premier chantier pour une entreprise unipersonnelle.</li>
-      <li>🧩 <strong>La piste A</strong> améliore vite le quotidien… mais laisse la fragmentation intacte et se heurte au mur de l'API Fotostudio.</li>
+      <li>🧩 <strong>La piste A</strong> améliore vite le quotidien — et les connecteurs MCP de Fotostudio et du site la facilitent — mais elle laisse la fragmentation intacte et reste limitée par les API réseaux sociaux.</li>
       <li>🌿 <strong>La piste C est recommandée</strong> ✅ : l'effort se concentre là où la valeur est la plus haute (compta, KPI, demandes — sur la base de l'outil KPI existant), l'essentiel de la double saisie disparaît, l'agent IA et le hub automatisent le workflow, et une porte reste ouverte vers la piste B si Fotostudio ou Metricool cessent de convenir.</li>
     </ul>
     <div class="reco">

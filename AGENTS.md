@@ -20,6 +20,11 @@ Le suivi des changements est fait dans le fichier `CHANGELOG.md` :
 
 Un **serveur dédié à domicile** peut être hébergé si besoin. C'est une option d'hébergement à considérer pour la solution : elle évite les coûts de location (VPS), au prix d'une maintenance et de sauvegardes à assumer localement (disponibilité, sécurité, accès distant).
 
+## Intégrations existantes
+
+- **Fotostudio** et le **site WordPress** disposent de **connecteurs MCP**, utilisables pour automatiser des tâches.
+- **Gmail** est utilisé par Fotostudio pour envoyer les messages mis en forme par ses soins ; lorsqu'un message client arrive sur Gmail, il est **automatiquement repris dans Fotostudio** et **rattaché au dossier** du prospect / client.
+
 ## Documentation
 
 - Tous les fichiers de documentation, **y compris `CHANGELOG.md`**, sont écrits en **markdown**, **à l'exception du présent fichier AGENTS.md**.
