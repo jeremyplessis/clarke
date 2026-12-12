@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 11:40
+
+- Correction de l'écosystème matériel : le **Mac Studio M2 est un poste client et de travail**, pas un serveur — le service sera rendu via un **serveur distinct**, peut-être **auto-hébergé à domicile sous Linux**. Clarifié dans AGENTS.md (sections « Écosystème matériel » et « Hébergement »), l'état des lieux et l'étude technique (md + HTML).
+
 ## Le 12/12/2026 à 10:54
 
 - Consignation de l'écosystème matériel de Cécile, **100 % Apple** : **iPhone 16 Pro** (nomade) et **Mac Studio M2** (poste principal) — nouvelle section « L'atelier : tout Apple » dans l'état des lieux (md + HTML), hypothèse et option d'hébergement actualisées dans l'étude technique (le Mac Studio M2 comme serveur à domicile ; exigence de compatibilité macOS / iOS), et nouvelle section dans AGENTS.md.

@@ -25,7 +25,7 @@ Cécile travaille dans un écosystème matériel **100 % Apple** 🍎 :
 Concrètement, ça oriente le projet de refonte :
 
 - ✅ la solution retenue doit tourner **sans friction sur Mac et iPhone** (interface agréable sur petit écran, aucune dépendance à Windows) ;
-- 🏠 le **Mac Studio M2** est assez costaud pour jouer le rôle de **serveur à domicile** si l'option d'hébergement local est retenue (voir l'[étude technique](etude-technique.md)).
+- 🖥️ les machines Apple restent des **clients** : le service sera rendu par un **serveur** distinct, peut-être **auto-hébergé à domicile sous Linux** (voir l'[étude technique](etude-technique.md)).
 
 ## 🗺️ La carte des outils (aujourd'hui)
 
