@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 13:38
+
+- Étude technique (md + HTML) : nouveau repli « abonnement chat vs API agent — tarifs décembre 2026 » détaillant la différence entre l'abonnement conversationnel (Mistral Le Chat Pro 14,99 €/mois, Claude Pro ~20 $, ChatGPT Plus ~20 $, Gemini Advanced 21,99 €) et l'API agent facturée au token (Claude Haiku 5.5 / Mistral Small 4 / GPT-4o-mini ≈ 1 €/an à l'usage prévu, Sonnet ≈ 35 €/an, Opus ≈ 70 €/an). Poste « API IA » de la piste C revu à ≈ 20–400 €/an (marge haute), total annuel piste C ajusté à ≈ 750–1 400 €/an (md + HTML de l'étude technique et de la migration C→B). Nouveau terme « token » ajouté au glossaire (md + HTML).
+
 ## Le 12/12/2026 à 13:26
 
 - Remplacement de **n8n** par **Activepieces** comme hub d'automatisation dans toute la documentation : étude technique (md + HTML), glossaire (md + HTML, entrée `n8n` remplacée par `activepieces`, licence MIT 100 % gratuit en auto-hébergé, support MCP natif), migration C→B (md + HTML). Coûts annuels ajustés : piste A 1 000–1 300 €/an (au lieu de 1 100–1 400), piste C 900–1 400 €/an (au lieu de 1 000–1 500), détail du coût annuel C : Activepieces 0 € (au lieu de ~100–288 € pour n8n).

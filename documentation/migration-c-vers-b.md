@@ -123,7 +123,7 @@ gantt
 | Metricool | 0 – 250 €/an | 0 – 250 €/an (si conservé) | 0 à −250 € |
 | Hébergement + stockage + IA | ~550 – 900 €/an | ~600 – 1 000 €/an | +50 à +100 € |
 | Canva + domaine | ~135 €/an | ~135 €/an | = |
-| **Total annuel** | **≈ 900 – 1 400 €/an** | **≈ 600 – 1 000 €/an** | **−300 à −600 €/an** |
+| **Total annuel** | **≈ 750 – 1 400 €/an** | **≈ 600 – 1 000 €/an** | **−300 à −600 €/an** |
 
 > 💡 **Point d'équilibre** : la migration C → B est « rentabilisée » en **2 à 3 ans** rien que sur les abonnements économisés, sans compter le gain de temps au quotidien.
 

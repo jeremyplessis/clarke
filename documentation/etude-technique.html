@@ -477,7 +477,7 @@
         <tr><td class="cle">⏱️ Durée</td><td><strong>5 à 8 mois</strong> à temps partiel (≈ 300 à 450 h de chantier), par étapes : compta/charges (mois 1-2), KPI et demandes (mois 3-4), hub + IA (mois 5-6), rodage (mois 7-8)</td></tr>
         <tr><td class="cle">💰 Coût de réalisation (dépense réelle)</td><td><strong>≈ 250 à 950 €</strong> : Claude Pro ~105 à 170 € sur la période (jusqu'à ~800 € avec un abonnement supérieur si nécessaire) + VPS et domaine ≈ 150 €</td></tr>
         <tr><td class="cle">🧑‍💼 Temps humain de guidage</td><td>≈ 100 à 150 h (Cécile + Jérémy), valorisés ≈ 5 000 à 7 500 € — pas une dépense</td></tr>
-        <tr><td class="cle">🔁 Coût annuel</td><td><strong>≈ 900 à 1 400 €/an</strong> (Fotostudio + Metricool + IA + hébergement + Canva + domaine)</td></tr>
+        <tr><td class="cle">🔁 Coût annuel</td><td><strong>≈ 750 à 1 400 €/an</strong> (Fotostudio + Metricool + IA + hébergement + Canva + domaine)</td></tr>
       </tbody>
     </table>
     <div class="concret"><p><strong>Concrètement pour Cécile</strong> : la compta et le suivi se font dans un outil fait pour elle dès le mois 2, les demandes arrivent toutes seules, les récapitulatifs tombent chaque semaine — et le reste continue de fonctionner comme aujourd'hui.</p></div>
@@ -489,13 +489,42 @@
           <tr><td>Fotostudio (29 €/mois)</td><td>348 €</td></tr>
           <tr><td>Metricool (gratuit pour 1 marque, ~20 $/mois au-delà)</td><td>0 – 250 €</td></tr>
           <tr><td>Activepieces auto-hébergé (gratuit, licence MIT)</td><td>0 €</td></tr>
-          <tr><td>API IA (selon l'usage)</td><td>200 – 400 €</td></tr>
+          <tr><td>API IA (selon modèle et usage — voir repli ci-dessous)</td><td>≈ 20 – 400 €</td></tr>
           <tr><td>Hébergement du cœur métier (VPS)</td><td>~100 €</td></tr>
           <tr><td>Canva (conservé)</td><td>~120 €</td></tr>
           <tr><td>Domaine</td><td>~15 €</td></tr>
-          <tr><td><strong>Total</strong></td><td><strong>≈ 1 000 – 1 500 €/an</strong></td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>≈ 750 – 1 400 €/an</strong></td></tr>
         </tbody>
       </table>
+    </details>
+    <details>
+      <summary>🔎 Pour les curieux · abonnement « chat » vs API agent : les tarifs de décembre 2026</summary>
+      <p>Deux façons de payer un même modèle d'IA :</p>
+      <table>
+        <thead><tr><th></th><th>💬 Abonnement « chat »</th><th>🔌 API agent</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Quoi ?</strong></td><td>L'interface conversationnelle, pour discuter à la main</td><td>L'appel programmatique qui fait tourner l'agent IA en arrière-plan</td></tr>
+          <tr><td><strong>Facturation</strong></td><td>Forfait mensuel fixe</td><td>À la consommation, au <a href="glossaire.html#token">token</a> (~4 caractères)</td></tr>
+          <tr><td><strong>Qui l'utilise ici ?</strong></td><td>Cécile, au quotidien</td><td>Le hub Activepieces (mails, relances, récapitulatifs automatiques)</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Abonnements « chat » (déc. 2026)</strong> : Mistral Le Chat Pro <strong>14,99 €/mois</strong> · Claude Pro ~20 $/mois (≈ 18–21 €) · ChatGPT Plus ~20 $ (≈ 22–23 €) · Gemini Advanced 21,99 €/mois.</p>
+      <p><strong>API agent, par million de tokens (déc. 2026)</strong> :</p>
+      <table>
+        <thead><tr><th>Modèle</th><th>Input</th><th>Output</th><th>Coût estimé pour l'usage prévu (piste C)</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Haiku 5.5</td><td>0,10 $</td><td>0,50 $</td><td>≈ 1 €/an</td></tr>
+          <tr><td>Mistral Small 4</td><td>0,15 $</td><td>0,60 $</td><td>≈ 1 €/an</td></tr>
+          <tr><td>GPT-4o-mini</td><td>0,15 $</td><td>0,60 $</td><td>≈ 1 €/an</td></tr>
+          <tr><td>Gemini 3.1 Flash-Lite</td><td>0,25 $</td><td>1,50 $</td><td>≈ 5 €/an</td></tr>
+          <tr><td>Mistral Large 3</td><td>0,50 $</td><td>1,50 $</td><td>≈ 6 €/an</td></tr>
+          <tr><td>Claude Sonnet 5.5</td><td>2 $</td><td>10 $</td><td>≈ 35 €/an</td></tr>
+          <tr><td>GPT-5 / Gemini 2.5 Pro</td><td>1,25–2 $</td><td>10 $</td><td>≈ 35 €/an</td></tr>
+          <tr><td>Claude Opus 5.5</td><td>4 $</td><td>20 $</td><td>≈ 70 €/an</td></tr>
+        </tbody>
+      </table>
+      <p>Batch API (−50 % chez OpenAI et Anthropic) pour les traitements non urgents. Hypothèse de volume : ~100 tâches automatisées/mois (mails, relances, résumés), soit ~3 M de tokens/an.</p>
+      <p>💡 <strong>Conseil prix</strong> : pour l'agent automatisé de la piste C (tâches simples et récurrentes), un <strong>modèle léger suffit largement</strong> — Claude Haiku 5.5 ou Mistral Small 4 coûtent environ 1 €/an à l'usage prévu. Les modèles premium (Sonnet, Opus, GPT-5, Gemini Pro) sont réservés aux tâches complexes. Grâce à l'<a href="glossaire.html#agent-ia">agent IA interchangeable</a> (exigence transverse 🔄), on branche le modèle le plus économique derrière la même interface, sans rien réécrire : le poste « API IA » ci-dessus est donc une <strong>marge haute</strong> ; avec un modèle léger, il descend à ~20–50 €/an même à usage soutenu.</p>
     </details>
   </section>
 
@@ -515,7 +544,7 @@
         <tr><td>⏱️ Durée de réalisation</td><td>2 à 3 mois</td><td>9 à 14 mois</td><td>5 à 8 mois</td></tr>
         <tr><td>💰 Coût de réalisation (dépense réelle)</td><td>150 – 400 €</td><td>500 – 1 700 €</td><td>250 – 950 €</td></tr>
         <tr><td>🧑‍💼 Temps humain de guidage (valorisé)</td><td>2 – 3,5 k€</td><td>10 – 15 k€</td><td>5 – 7,5 k€</td></tr>
-        <tr><td>🔁 Coût annuel</td><td>1 000 – 1 300 €</td><td>600 – 1 000 €</td><td>900 – 1 400 €</td></tr>
+        <tr><td>🔁 Coût annuel</td><td>1 000 – 1 300 €</td><td>600 – 1 000 €</td><td>750 – 1 400 €</td></tr>
         <tr><td>🤖 Automatisation du workflow</td><td>Bonne sur les flux métier (MCP), limitée réseaux sociaux</td><td>Maximale</td><td>Forte sur les flux critiques</td></tr>
         <tr><td>🎯 <a href="glossaire.html#source-verite">Source de vérité unique</a></td><td>Non</td><td>Oui</td><td>Partielle (cœur + Fotostudio)</td></tr>
         <tr><td>⚠️ Risque de réalisation</td><td>Faible</td><td>Élevé (périmètre)</td><td>Moyen</td></tr>

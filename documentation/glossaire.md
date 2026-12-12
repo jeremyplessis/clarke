@@ -17,6 +17,7 @@
 | 🧠 <a id="memoire"></a>**Mémoire (d'un agent IA)** | Ce que l'agent garde en tête entre deux tâches : préférences, contexte, historique. |
 | ⚙️ <a id="activepieces"></a>**Activepieces** | Un outil libre (licence MIT, 100 % gratuit en auto-hébergé) de hub d'automatisation qui relie des centaines de services entre eux (site, tableurs, réseaux sociaux, IA…), avec un support natif du protocole MCP pour brancher un agent IA. |
 | 💬 <a id="prompt"></a>**Prompt** | La consigne donnée à un agent IA pour obtenir une réponse ou déclencher une action. |
+| 🪙 <a id="token"></a>**Token** | Le « morceau de texte » (~4 caractères) utilisé pour facturer les appels à une API d'IA : chaque mot lu ou écrit compte. |
 | 🔒 <a id="rgpd"></a>**RGPD** | *Règlement Général sur la Protection des Données* — la loi européenne qui encadre l'usage des données personnelles. |
 | ☁️ <a id="saas"></a>**SaaS** | *Software as a Service* — logiciel en ligne loué par abonnement, utilisable dans un navigateur sans rien installer (ex. : Fotostudio, Canva, Metricool). |
 | 🕸️ <a id="scraping"></a>**Scraping** | Lecture automatique d'une page web pour en extraire des données. Fragile, et souvent interdit par les conditions d'utilisation. |

@@ -173,7 +173,7 @@ flowchart LR
 | ⏱️ Durée | **5 à 8 mois** à temps partiel (≈ 300 à 450 h de chantier), par étapes : compta/charges (mois 1-2), KPI et demandes (mois 3-4), hub + IA (mois 5-6), rodage (mois 7-8) |
 | 💰 Coût de réalisation (dépense réelle) | **≈ 250 à 950 €** : Claude Pro ~105 à 170 € sur la période (jusqu'à ~800 € avec un abonnement supérieur si nécessaire) + VPS et domaine ≈ 150 € |
 | 🧑‍💼 Temps humain de guidage | ≈ 100 à 150 h (Cécile + Jérémy), valorisés ≈ 5 000 à 7 500 € — pas une dépense |
-| 🔁 Coût annuel | **≈ 900 à 1 400 €/an** (Fotostudio + Metricool + IA + hébergement + Canva + domaine) |
+| 🔁 Coût annuel | **≈ 750 à 1 400 €/an** (Fotostudio + Metricool + IA + hébergement + Canva + domaine) |
 
 **Concrètement pour Cécile** : la compta et le suivi se font dans un outil fait pour elle dès le mois 2, les demandes arrivent toutes seules, les récapitulatifs tombent chaque semaine — et le reste continue de fonctionner comme aujourd'hui.
 
@@ -185,11 +185,43 @@ flowchart LR
 | Fotostudio (29 €/mois) | 348 € |
 | Metricool (gratuit pour 1 marque, ~20 $/mois au-delà) | 0 – 250 € |
 | Activepieces auto-hébergé (gratuit, licence MIT) | 0 € |
-| API IA (selon l'usage) | 200 – 400 € |
+| API IA (selon modèle et usage — voir repli ci-dessous) | ≈ 20 – 400 € |
 | Hébergement du cœur métier (VPS) | ~100 € |
 | Canva (conservé) | ~120 € |
 | Domaine | ~15 € |
-| **Total** | **≈ 900 – 1 400 €/an** |
+| **Total** | **≈ 750 – 1 400 €/an** |
+
+</details>
+
+<details>
+<summary>🔎 Pour les curieux · abonnement « chat » vs API agent : les tarifs de décembre 2026</summary>
+
+Deux façons de payer un même modèle d'IA :
+
+| | 💬 Abonnement « chat » | 🔌 API agent |
+|---|---|---|
+| **Quoi ?** | L'interface conversationnelle, pour discuter à la main | L'appel programmatique qui fait tourner l'agent IA en arrière-plan |
+| **Facturation** | Forfait mensuel fixe | À la consommation, au [token](glossaire.md#token) (~4 caractères) |
+| **Qui l'utilise ici ?** | Cécile, au quotidien | Le hub Activepieces (mails, relances, récapitulatifs automatiques) |
+
+**Abonnements « chat » (déc. 2026)** : Mistral Le Chat Pro **14,99 €/mois** · Claude Pro ~20 $/mois (≈ 18–21 €) · ChatGPT Plus ~20 $ (≈ 22–23 €) · Gemini Advanced 21,99 €/mois.
+
+**API agent, par million de tokens (déc. 2026)** :
+
+| Modèle | Input | Output | Coût estimé pour l'usage prévu (piste C) |
+|---|---|---|---|
+| Claude Haiku 5.5 | 0,10 $ | 0,50 $ | ≈ 1 €/an |
+| Mistral Small 4 | 0,15 $ | 0,60 $ | ≈ 1 €/an |
+| GPT-4o-mini | 0,15 $ | 0,60 $ | ≈ 1 €/an |
+| Gemini 3.1 Flash-Lite | 0,25 $ | 1,50 $ | ≈ 5 €/an |
+| Mistral Large 3 | 0,50 $ | 1,50 $ | ≈ 6 €/an |
+| Claude Sonnet 5.5 | 2 $ | 10 $ | ≈ 35 €/an |
+| GPT-5 / Gemini 2.5 Pro | 1,25–2 $ | 10 $ | ≈ 35 €/an |
+| Claude Opus 5.5 | 4 $ | 20 $ | ≈ 70 €/an |
+
+> Batch API (−50 % chez OpenAI et Anthropic) pour les traitements non urgents. Hypothèse de volume : ~100 tâches automatisées/mois (mails, relances, résumés), soit ~3 M de tokens/an.
+
+**💡 Conseil prix** : pour l'agent automatisé de la piste C (tâches simples et récurrentes), un **modèle léger suffit largement** — Claude Haiku 5.5 ou Mistral Small 4 coûtent environ 1 €/an à l'usage prévu. Les modèles premium (Sonnet, Opus, GPT-5, Gemini Pro) sont réservés aux tâches complexes. Grâce à l'[agent IA interchangeable](glossaire.md#agent-ia) (exigence transverse 🔄), on branche le modèle le plus économique derrière la même interface, sans rien réécrire : le poste « API IA » ci-dessus est donc une **marge haute** ; avec un modèle léger, il descend à ~20–50 €/an même à usage soutenu.
 
 </details>
 
@@ -208,7 +240,7 @@ xychart-beta
 | ⏱️ Durée de réalisation | 2 à 3 mois | 9 à 14 mois | 5 à 8 mois |
 | 💰 Coût de réalisation (dépense réelle) | 150 – 400 € | 500 – 1 700 € | 250 – 950 € |
 | 🧑‍💼 Temps humain de guidage (valorisé) | 2 – 3,5 k€ | 10 – 15 k€ | 5 – 7,5 k€ |
-| 🔁 Coût annuel | 1 000 – 1 300 € | 600 – 1 000 € | 900 – 1 400 € |
+| 🔁 Coût annuel | 1 000 – 1 300 € | 600 – 1 000 € | 750 – 1 400 € |
 
 💡 **Option serveur à domicile** 🏠 : si l'hébergement se fait sur un **serveur dédié à domicile** (auto-hébergé, probablement sous Linux), retrancher ~100 à 300 €/an de location VPS sur les trois pistes (seule l'électricité ~30-60 €/an reste), en échange d'une maintenance et de sauvegardes à assumer soi-même.
 | 🤖 Automatisation du workflow | Bonne sur les flux métier (MCP), limitée réseaux sociaux | Maximale | Forte sur les flux critiques |
