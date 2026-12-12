@@ -89,7 +89,24 @@ flowchart LR
 | ⏱️ Durée | **2 à 3 mois** à temps partiel (≈ 120 à 200 h de chantier, rythme limité par le guidage et la validation) |
 | 💰 Coût de réalisation (dépense réelle) | **≈ 150 à 400 €** : Claude Pro ~65 € sur la période (jusqu'à ~300 € avec un abonnement supérieur si nécessaire) + VPS et domaine ≈ 100 € |
 | 🧑‍💼 Temps humain de guidage | ≈ 40 à 70 h (Cécile + Jérémy), valorisés ≈ 2 000 à 3 500 € — pas une dépense |
-| 🔁 Coût annuel | **≈ 1 000 à 1 300 €/an** (abonnements actuels conservés, Activepieces étant gratuit) |
+| 🔁 Coût annuel | **≈ 900 à 1 300 €/an** (abonnements actuels conservés, Activepieces étant gratuit) |
+
+<details>
+<summary>🔎 Pour les curieux · le détail des coûts annuels de la piste A</summary>
+
+| Poste | €/an |
+|---|---|
+| Fotostudio (29 €/mois) | 348 € |
+| Metricool (gratuit pour 1 marque, ~20 $/mois au-delà) | 0 – 250 € |
+| Canva (conservé) | ~120 € |
+| Claude Pro (chat quotidien, ~21 €/mois) | ~252 € |
+| API IA de l'agent automatisé (selon modèle — voir le repli tarifaire de la piste C) | ≈ 20 – 200 € |
+| Activepieces auto-hébergé (gratuit, licence MIT) | 0 € |
+| Hébergement du hub (VPS) | ~100 € |
+| Domaine | ~15 € |
+| **Total** | **≈ 900 – 1 300 €/an** |
+
+</details>
 
 **Concrètement pour Cécile** : moins d'allers-retours entre les outils sur les tâches répétitives, mais le tableur de bord et la vue d'ensemble n'existent toujours pas à terme.
 
@@ -130,6 +147,22 @@ flowchart LR
 | 💰 Coût de réalisation (dépense réelle) | **≈ 500 à 1 700 €** : Claude Pro ~190 à 300 € sur la période (jusqu'à ~1 400 € avec un abonnement supérieur si nécessaire) + VPS, stockage, domaine ≈ 300 € |
 | 🧑‍💼 Temps humain de guidage | ≈ 200 à 300 h (Cécile + Jérémy), valorisés ≈ 10 000 à 15 000 € — pas une dépense |
 | 🔁 Coût annuel | **≈ 600 à 1 000 €/an** (hébergement + stockage + IA ; + Metricool 0-250 € si nécessaire) |
+
+<details>
+<summary>🔎 Pour les curieux · le détail des coûts annuels de la piste B</summary>
+
+| Poste | €/an |
+|---|---|
+| Hébergement de l'outil unique (VPS) | ~100 € |
+| Stockage des galeries (~100 Go) | ~60 € |
+| API IA de l'agent intégré (selon modèle — voir le repli tarifaire de la piste C) | ≈ 20 – 150 € |
+| Claude Pro (chat quotidien, ~21 €/mois) | ~252 € |
+| Metricool (si conservé pour les réseaux, API restrictives) | 0 – 250 € |
+| Canva (visuels, conservé) | ~120 € |
+| Domaine | ~15 € |
+| **Total** | **≈ 600 – 1 000 €/an** |
+
+</details>
 
 **Concrètement pour Cécile** : l'outil rêvé à terme… mais il faudra patienter près d'un an avant de tout avoir, et en attendant le quotidien ne change pas.
 
@@ -240,7 +273,7 @@ xychart-beta
 | ⏱️ Durée de réalisation | 2 à 3 mois | 9 à 14 mois | 5 à 8 mois |
 | 💰 Coût de réalisation (dépense réelle) | 150 – 400 € | 500 – 1 700 € | 250 – 950 € |
 | 🧑‍💼 Temps humain de guidage (valorisé) | 2 – 3,5 k€ | 10 – 15 k€ | 5 – 7,5 k€ |
-| 🔁 Coût annuel | 1 000 – 1 300 € | 600 – 1 000 € | 750 – 1 400 € |
+| 🔁 Coût annuel | 900 – 1 300 € | 600 – 1 000 € | 750 – 1 400 € |
 
 💡 **Option serveur à domicile** 🏠 : si l'hébergement se fait sur un **serveur dédié à domicile** (auto-hébergé, probablement sous Linux), retrancher ~100 à 300 €/an de location VPS sur les trois pistes (seule l'électricité ~30-60 €/an reste), en échange d'une maintenance et de sauvegardes à assumer soi-même.
 | 🤖 Automatisation du workflow | Bonne sur les flux métier (MCP), limitée réseaux sociaux | Maximale | Forte sur les flux critiques |

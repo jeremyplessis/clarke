@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 13:44
+
+- Étude technique (md + HTML) : ajout des replis « détail des coûts annuels » pour les pistes **A** (≈ 900–1 300 €/an : Fotostudio, Metricool, Canva, Claude Pro, API IA, hub Activepieces gratuit, VPS, domaine) et **B** (≈ 600–1 000 €/an : hébergement, stockage galeries, API IA, Claude Pro, Metricool si conservé, Canva, domaine) — la piste C en avait déjà un. Estimation annuelle de la piste A ajustée en conséquence (900 à 1 300 €/an, comparatif mis à jour).
+
 ## Le 12/12/2026 à 13:42
 
 - Recueil des cas d'utilisation : les parties à compléter sont sorties du guide d'entretien dans un sous-dossier dédié **`documentation/fiches-cas-utilisation/`** (30 fichiers, md + HTML chacun) — `index.md` (schéma des moments A–L + table des liens), `echauffement.md`, `questions-transverses.md` et les 12 fiches `fiche-a.md` à `fiche-l.md`, chacune avec sa trame à remplir (déclencheur, étapes, douleurs, version minimale, automatisation, fréquence, appareil, exceptions, priorité S/C/W/Won't) et ses amorces. Le guide `cas-utilisation-entretien.md` (+ HTML) conserve l'intro, les règles d'or, la fiche type et pointe désormais vers les fiches individuelles.
