@@ -28,7 +28,7 @@ flowchart LR
     metrC -.->|"remplacé par"| coeurB
 ```
 
-**Ce qui est déjà en place avec C et qu'on conserve** ✅ : compta, charges, KPI, suivi des demandes, hub n8n, agent IA interchangeable, site WordPress.
+**Ce qui est déjà en place avec C et qu'on conserve** ✅ : compta, charges, KPI, suivi des demandes, hub Activepieces, agent IA interchangeable, site WordPress.
 
 **Ce qu'il faut ajouter pour atteindre B** 🆕 : CRM complet, agenda et réservations, contrats et facturation, galeries clients, publication réseaux sociaux.
 
@@ -46,7 +46,7 @@ flowchart LR
 <summary>🔎 Pour les curieux · ce qui est réutilisé tel quel du chantier C</summary>
 
 - Le **socle technique** (Python / [SQLite](glossaire.md#sqlite)) du cœur métier est la fondation — on ajoute des tables et des écrans, on ne repart pas de zéro.
-- Le **hub n8n** et l'**agent IA interchangeable** restent : ils continuent de faire le lien avec le site WordPress, Gmail et les tâches planifiées.
+- Le **hub Activepieces** et l'**agent IA interchangeable** restent : ils continuent de faire le lien avec le site WordPress, Gmail et les tâches planifiées.
 - La **logique compta / KPI / demandes** développée en C est conservée intégralement.
 - L'**hébergement** (VPS ou serveur à domicile) est le même — seul le stockage des galeries peut demander plus d'espace.
 
@@ -122,8 +122,8 @@ gantt
 | Fotostudio | 348 €/an | 0 € | **−348 €** |
 | Metricool | 0 – 250 €/an | 0 – 250 €/an (si conservé) | 0 à −250 € |
 | Hébergement + stockage + IA | ~550 – 900 €/an | ~600 – 1 000 €/an | +50 à +100 € |
-| Canva + domaine + n8n | ~235 €/an | ~235 €/an | = |
-| **Total annuel** | **≈ 1 000 – 1 500 €/an** | **≈ 600 – 1 000 €/an** | **−300 à −600 €/an** |
+| Canva + domaine | ~135 €/an | ~135 €/an | = |
+| **Total annuel** | **≈ 900 – 1 400 €/an** | **≈ 600 – 1 000 €/an** | **−300 à −600 €/an** |
 
 > 💡 **Point d'équilibre** : la migration C → B est « rentabilisée » en **2 à 3 ans** rien que sur les abonnements économisés, sans compter le gain de temps au quotidien.
 

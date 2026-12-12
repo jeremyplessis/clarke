@@ -11,11 +11,11 @@
 | 🗂️ <a id="crm"></a>**CRM** | *Customer Relationship Management* — le carnet d'adresses enrichi de l'entreprise : coordonnées, demandes, séances et achats de chaque client·e. |
 | 📄 <a id="csv"></a>**CSV** | Format de fichier tableur universel (une ligne par enregistrement, colonnes séparées par des virgules) que presque tous les outils savent exporter et importer. |
 | 📊 <a id="ga4"></a>**GA4** | *Google Analytics 4* — l'outil de Google qui mesure la fréquentation d'un site web. |
-| ⚙️ <a id="hub-automatisation"></a>**Hub d'automatisation** | Le chef d'orchestre qui fait se déclencher les actions les unes après les autres, automatiquement. Ici : n8n. |
+| ⚙️ <a id="hub-automatisation"></a>**Hub d'automatisation** | Le chef d'orchestre qui fait se déclencher les actions les unes après les autres, automatiquement. Ici : Activepieces. |
 | 📈 <a id="kpi"></a>**KPI** | *Key Performance Indicator* — indicateur chiffré qui mesure la santé de l'activité (nombre de demandes, chiffre d'affaires, marge…). |
 | 🔗 <a id="mcp"></a>**MCP** | *Model Context Protocol* — protocole ouvert qui permet de brancher n'importe quel agent IA à des outils et des données, sans dépendre d'un fournisseur. Fotostudio et le site WordPress disposent déjà d'un connecteur MCP. |
 | 🧠 <a id="memoire"></a>**Mémoire (d'un agent IA)** | Ce que l'agent garde en tête entre deux tâches : préférences, contexte, historique. |
-| ⚙️ <a id="n8n"></a>**n8n** | Un outil libre de hub d'automatisation qui relie des centaines de services entre eux (site, tableurs, réseaux sociaux, IA…). |
+| ⚙️ <a id="activepieces"></a>**Activepieces** | Un outil libre (licence MIT, 100 % gratuit en auto-hébergé) de hub d'automatisation qui relie des centaines de services entre eux (site, tableurs, réseaux sociaux, IA…), avec un support natif du protocole MCP pour brancher un agent IA. |
 | 💬 <a id="prompt"></a>**Prompt** | La consigne donnée à un agent IA pour obtenir une réponse ou déclencher une action. |
 | 🔒 <a id="rgpd"></a>**RGPD** | *Règlement Général sur la Protection des Données* — la loi européenne qui encadre l'usage des données personnelles. |
 | ☁️ <a id="saas"></a>**SaaS** | *Software as a Service* — logiciel en ligne loué par abonnement, utilisable dans un navigateur sans rien installer (ex. : Fotostudio, Canva, Metricool). |

@@ -29,7 +29,7 @@ Les bénéfices : choisir au meilleur rapport qualité/prix, continuer à foncti
 <details>
 <summary>🔎 Pour les curieux · comment on rend ça concret techniquement</summary>
 
-- **Orchestration découplée** : n8n (ou équivalent) gère les flux ; l'agent IA est appelé comme un nœud interchangeable du hub, pas comme le cœur du système.
+- **Orchestration découplée** : Activepieces gère les flux ; l'agent IA est appelé comme un nœud interchangeable du hub, pas comme le cœur du système.
 - **Interfaces standard** : appels via des [API](glossaire.md#api) compatibles OpenAI et/ou un protocole ouvert comme [MCP](glossaire.md#mcp) (Model Context Protocol) pour brancher outils et données, quel que soit le fournisseur. Fotostudio et le site WordPress disposent déjà de connecteurs MCP : l'automatisation peut s'appuyer dessus dès le départ.
 - **Couche d'abstraction fournisseur** (ex. LiteLLM ou équivalent) : un seul endroit à modifier pour changer d'agent.
 - **Prompts et définitions d'outils stockés dans le dépôt** du projet, pas dans la console d'un fournisseur — ils suivent le projet, pas l'abonnement.
@@ -44,10 +44,10 @@ Les estimations reposent sur des hypothèses explicites, à affiner dans le cahi
 - **Équipe de réalisation** : le développement est **majoritairement réalisé par un agent IA Claude Pro** (ou un abonnement supérieur si nécessaire), **guidé par Cécile** (orientations, validation) et **aidé par Jérémy** (revue, appui technique).
 - **Rythme de travail** : temps partiel, 1 à 2 jours par semaine de disponibilité pour guider, tester et valider (l'activité photo continue par ailleurs).
 - **Coût de réalisation** : la **dépense réelle** se limite aux abonnements (Claude Pro ~21 €/mois, jusqu'à ~100 €/mois pour un abonnement supérieur si nécessaire) et à l'infrastructure (VPS, domaine). Le **temps humain de guidage** est estimé à environ un tiers de la charge et **valorisé indicativement à 50 €/h** à titre de comparaison — ce n'est pas une dépense.
-- **Prix des abonnements** : tarifs constatés en décembre 2026 (TTC) — Fotostudio dès 29 €/mois, Metricool offre gratuite pour 1 marque (payant au-delà, ~20 $/mois), n8n Cloud 24 €/mois (ou [auto-hébergé](glossaire.md#auto-hebergement) sur [VPS](glossaire.md#vps) ~8 €/mois), Claude Pro ~21 €/mois, Canva ~13 €/mois (~120 €/an).
+- **Prix des abonnements** : tarifs constatés en décembre 2026 (TTC) — Fotostudio dès 29 €/mois, Metricool offre gratuite pour 1 marque (payant au-delà, ~20 $/mois), Activepieces **gratuit en auto-hébergé** (licence MIT, sur [VPS](glossaire.md#vps) ~8 €/mois), Claude Pro ~21 €/mois, Canva ~13 €/mois (~120 €/an).
 - **Marge d'incertitude** : les durées et coûts sont donnés à **±30 %** ; les coûts annuels dépendent de l'usage réel (galerie, volume IA).
 - **Écosystème matériel** : Cécile travaille **uniquement sous Apple** (iPhone 16 Pro, Mac Studio M2) — les machines de Cécile sont des **clients** ; la solution doit être **pleinement compatible macOS / iOS**, sans dépendance à Windows.
-- **Hébergement** : le service sera rendu par un **serveur** distinct des machines de Cécile — soit un **serveur dédié à domicile** (auto-hébergé, probablement **sous Linux**) 🏠, soit des VPS. L'auto-hébergement peut remplacer les VPS (n8n, cœur métier, stockage des galeries) et faire économiser ~100 à 300 €/an de location ; il ne reste que l'électricité (~30 à 60 €/an), contre une maintenance, des sauvegardes et un accès distant à sécuriser soi-même.
+- **Hébergement** : le service sera rendu par un **serveur** distinct des machines de Cécile — soit un **serveur dédié à domicile** (auto-hébergé, probablement **sous Linux**) 🏠, soit des VPS. L'auto-hébergement peut remplacer les VPS (Activepieces, cœur métier, stockage des galeries) et faire économiser ~100 à 300 €/an de location ; il ne reste que l'électricité (~30 à 60 €/an), contre une maintenance, des sauvegardes et un accès distant à sécuriser soi-même.
 
 </details>
 
@@ -55,11 +55,11 @@ Les estimations reposent sur des hypothèses explicites, à affiner dans le cahi
 
 ### 💡 Le principe
 
-On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un [hub d'automatisation](glossaire.md#hub-automatisation) ([n8n](glossaire.md#n8n)) et un [agent IA](glossaire.md#agent-ia) **interchangeable** (voir l'exigence transverse 🔄) qui font circuler les informations, en s'appuyant notamment sur les connecteurs MCP de Fotostudio et du site WordPress : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus. Le hub prend aussi en charge les **tâches planifiées** : envois de mails, relances, établissement du planning de travail de Cécile ⏰.
+On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un [hub d'automatisation](glossaire.md#hub-automatisation) ([Activepieces](glossaire.md#activepieces)) et un [agent IA](glossaire.md#agent-ia) **interchangeable** (voir l'exigence transverse 🔄) qui font circuler les informations, en s'appuyant notamment sur les connecteurs MCP de Fotostudio et du site WordPress : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus. Le hub prend aussi en charge les **tâches planifiées** : envois de mails, relances, établissement du planning de travail de Cécile ⏰.
 
 ```mermaid
 flowchart LR
-    subgraph hub["🤖 Hub d'automatisation + agent IA (n8n)"]
+    subgraph hub["🤖 Hub d'automatisation + agent IA (Activepieces)"]
         h(("⚙️"))
     end
     site["🌐 Site"] & foto["📋 Fotostudio"] & excel["📊 Excel"] & kpi["📈 KPI"] & metr["🗓️ Metricool"] & ia["🤖 Claude"] --- hub
@@ -78,7 +78,7 @@ flowchart LR
 
 - 🔀 **La fragmentation reste** : les données restent réparties entre plusieurs [SaaS](glossaire.md#saas), pas de source de vérité unique.
 - 🚧 **Réseaux sociaux restrictifs** : les API d'Instagram/Facebook/Pinterest limitent la publication automatique — Metricool reste indispensable. Et les connecteurs MCP de Fotostudio et WordPress doivent être maintenus au fil des évolutions des outils.
-- 💸 **Les abonnements restent**, et s'ajoutent n8n + hébergement.
+- 💸 **Les abonnements restent**, et s'ajoute l'hébergement (Activepieces est gratuit).
 - 🔧 **Maintenance continue** : les scénarios cassent quand un outil tiers évolue.
 - ⌨️ **La ressaisie est réduite, pas éliminée**.
 
@@ -89,7 +89,7 @@ flowchart LR
 | ⏱️ Durée | **2 à 3 mois** à temps partiel (≈ 120 à 200 h de chantier, rythme limité par le guidage et la validation) |
 | 💰 Coût de réalisation (dépense réelle) | **≈ 150 à 400 €** : Claude Pro ~65 € sur la période (jusqu'à ~300 € avec un abonnement supérieur si nécessaire) + VPS et domaine ≈ 100 € |
 | 🧑‍💼 Temps humain de guidage | ≈ 40 à 70 h (Cécile + Jérémy), valorisés ≈ 2 000 à 3 500 € — pas une dépense |
-| 🔁 Coût annuel | **≈ 1 100 à 1 400 €/an** (abonnements actuels conservés + n8n) |
+| 🔁 Coût annuel | **≈ 1 000 à 1 300 €/an** (abonnements actuels conservés, Activepieces étant gratuit) |
 
 **Concrètement pour Cécile** : moins d'allers-retours entre les outils sur les tâches répétitives, mais le tableur de bord et la vue d'ensemble n'existent toujours pas à terme.
 
@@ -137,7 +137,7 @@ flowchart LR
 
 ### 💡 Le principe
 
-On développe **uniquement ce que les [SaaS](glossaire.md#saas) couvrent mal** : comptabilité micro-fiscale, gestion des charges, KPI et suivi des demandes — en étendant l'outil KPI existant. Fotostudio reste pour ce qu'il fait très bien (réservations, contrats, facturation, galeries), le site WordPress reste comme vitrine. Un hub (n8n) et un agent IA **interchangeable** (voir l'exigence transverse 🔄) relient le tout — en s'appuyant sur les connecteurs MCP de Fotostudio et du site WordPress, et sur le flux déjà automatique Gmail → Fotostudio (chaque message client est rattaché au dossier) : les demandes du site nourrissent Fotostudio et le cœur métier, la facturation alimente la compta, les publications passent par Metricool, l'IA génère récapitulatifs, relances et contenus. Les **tâches planifiées** (envois de mails, relances, planning de travail) sont confiées au hub ⏰.
+On développe **uniquement ce que les [SaaS](glossaire.md#saas) couvrent mal** : comptabilité micro-fiscale, gestion des charges, KPI et suivi des demandes — en étendant l'outil KPI existant. Fotostudio reste pour ce qu'il fait très bien (réservations, contrats, facturation, galeries), le site WordPress reste comme vitrine. Un hub (Activepieces) et un agent IA **interchangeable** (voir l'exigence transverse 🔄) relient le tout — en s'appuyant sur les connecteurs MCP de Fotostudio et du site WordPress, et sur le flux déjà automatique Gmail → Fotostudio (chaque message client est rattaché au dossier) : les demandes du site nourrissent Fotostudio et le cœur métier, la facturation alimente la compta, les publications passent par Metricool, l'IA génère récapitulatifs, relances et contenus. Les **tâches planifiées** (envois de mails, relances, planning de travail) sont confiées au hub ⏰.
 
 ```mermaid
 flowchart LR
@@ -173,7 +173,7 @@ flowchart LR
 | ⏱️ Durée | **5 à 8 mois** à temps partiel (≈ 300 à 450 h de chantier), par étapes : compta/charges (mois 1-2), KPI et demandes (mois 3-4), hub + IA (mois 5-6), rodage (mois 7-8) |
 | 💰 Coût de réalisation (dépense réelle) | **≈ 250 à 950 €** : Claude Pro ~105 à 170 € sur la période (jusqu'à ~800 € avec un abonnement supérieur si nécessaire) + VPS et domaine ≈ 150 € |
 | 🧑‍💼 Temps humain de guidage | ≈ 100 à 150 h (Cécile + Jérémy), valorisés ≈ 5 000 à 7 500 € — pas une dépense |
-| 🔁 Coût annuel | **≈ 1 000 à 1 500 €/an** (Fotostudio + Metricool + n8n + IA + hébergement + Canva + domaine) |
+| 🔁 Coût annuel | **≈ 900 à 1 400 €/an** (Fotostudio + Metricool + IA + hébergement + Canva + domaine) |
 
 **Concrètement pour Cécile** : la compta et le suivi se font dans un outil fait pour elle dès le mois 2, les demandes arrivent toutes seules, les récapitulatifs tombent chaque semaine — et le reste continue de fonctionner comme aujourd'hui.
 
@@ -184,12 +184,12 @@ flowchart LR
 |---|---|
 | Fotostudio (29 €/mois) | 348 € |
 | Metricool (gratuit pour 1 marque, ~20 $/mois au-delà) | 0 – 250 € |
-| n8n auto-hébergé (VPS ~8 €/mois) ou cloud (24 €/mois) | ~100 € (ou 288 €) |
+| Activepieces auto-hébergé (gratuit, licence MIT) | 0 € |
 | API IA (selon l'usage) | 200 – 400 € |
 | Hébergement du cœur métier (VPS) | ~100 € |
 | Canva (conservé) | ~120 € |
 | Domaine | ~15 € |
-| **Total** | **≈ 1 000 – 1 500 €/an** |
+| **Total** | **≈ 900 – 1 400 €/an** |
 
 </details>
 
@@ -208,7 +208,7 @@ xychart-beta
 | ⏱️ Durée de réalisation | 2 à 3 mois | 9 à 14 mois | 5 à 8 mois |
 | 💰 Coût de réalisation (dépense réelle) | 150 – 400 € | 500 – 1 700 € | 250 – 950 € |
 | 🧑‍💼 Temps humain de guidage (valorisé) | 2 – 3,5 k€ | 10 – 15 k€ | 5 – 7,5 k€ |
-| 🔁 Coût annuel | 1 100 – 1 400 € | 600 – 1 000 € | 1 000 – 1 500 € |
+| 🔁 Coût annuel | 1 000 – 1 300 € | 600 – 1 000 € | 900 – 1 400 € |
 
 💡 **Option serveur à domicile** 🏠 : si l'hébergement se fait sur un **serveur dédié à domicile** (auto-hébergé, probablement sous Linux), retrancher ~100 à 300 €/an de location VPS sur les trois pistes (seule l'électricité ~30-60 €/an reste), en échange d'une maintenance et de sauvegardes à assumer soi-même.
 | 🤖 Automatisation du workflow | Bonne sur les flux métier (MCP), limitée réseaux sociaux | Maximale | Forte sur les flux critiques |

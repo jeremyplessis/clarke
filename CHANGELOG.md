@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 13:26
+
+- Remplacement de **n8n** par **Activepieces** comme hub d'automatisation dans toute la documentation : étude technique (md + HTML), glossaire (md + HTML, entrée `n8n` remplacée par `activepieces`, licence MIT 100 % gratuit en auto-hébergé, support MCP natif), migration C→B (md + HTML). Coûts annuels ajustés : piste A 1 000–1 300 €/an (au lieu de 1 100–1 400), piste C 900–1 400 €/an (au lieu de 1 000–1 500), détail du coût annuel C : Activepieces 0 € (au lieu de ~100–288 € pour n8n).
+
 ## Le 12/12/2026 à 12:21
 
 - Création du document de planification `documentation/migration-c-vers-b.md` + version HTML : effort estimé pour passer de la **piste C (mixte)** à la **piste B (outil unique)** — périmètre du chantier (CRM, agenda, contrats/facturation, galeries, réseaux sociaux), **5 jalons** livrés par ordre de valeur (CRM → agenda → contrats/facturation → galeries → réseaux sociaux → clôture), **délai global 5 à 10 mois** à temps partiel selon le scénario (rapide / nominal / prudent), **coût de réalisation 300 à 1 050 €** (dépense réelle), temps de guidage valorisé 4 000 à 7 000 €, et **coût annuel réduit de 300 à 600 €/an** après migration (point d'équilibre 2 à 3 ans). Risques documentés (stockage galeries, migration données Fotostudio, RGPD, API réseaux sociaux).
