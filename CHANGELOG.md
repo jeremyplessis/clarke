@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 18:41
+
+- Étude technique (md + HTML) : prise en compte de l'hébergement **OVH mutualisé** et de **Thrive Architect** — nouvelle hypothèse « Site web existant » dans le repli des hypothèses (le serveur mutualisé ne peut pas héberger le hub ni l'outil sur mesure, qui auront leur propre serveur) ; piste A : le site reste à l'identique, rien à migrer ; piste B : l'outil unique aura son propre serveur et un nouveau point faible (refonte éventuelle du site = reconstituer les pages Thrive Architect).
+
 ## Le 12/12/2026 à 17:45
 
 - Consignation de l'hébergement du site : **OVH, serveur mutualisé**, et de la mise en page réalisée avec **Thrive Architect** (extension WordPress de construction de pages) — AGENTS.md (section « Intégrations existantes ») et état des lieux (md + HTML). Deux nouveaux termes au glossaire (md + HTML) : **hébergement mutualisé** et **Thrive Architect** (24 termes au total), liés depuis l'état des lieux.

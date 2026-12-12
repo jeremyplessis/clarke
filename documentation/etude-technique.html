@@ -273,6 +273,7 @@
         <li><strong>Marge d'incertitude</strong> : les durées et coûts sont donnés à <strong>±30 %</strong> ; les coûts annuels dépendent de l'usage réel (galerie, volume IA).</li>
         <li><strong>Écosystème matériel</strong> : Cécile travaille <strong>uniquement sous Apple</strong> (iPhone 16 Pro, Mac Studio M2) — les machines de Cécile sont des <strong>clients</strong> ; la solution doit être <strong>pleinement compatible macOS / iOS</strong>, sans dépendance à Windows.</li>
         <li><strong>Hébergement</strong> : le service sera rendu par un <strong>serveur</strong> distinct des machines de Cécile — soit un <strong>serveur dédié à domicile</strong> (auto-hébergé, probablement <strong>sous Linux</strong>) 🏠, soit des VPS. L'auto-hébergement peut remplacer les VPS (Activepieces, cœur métier, stockage des galeries) et faire économiser ~100 à 300 €/an de location ; il ne reste que l'électricité (~30 à 60 €/an), contre une maintenance, des sauvegardes et un accès distant à sécuriser soi-même.</li>
+        <li><strong>Site web existant</strong> : le site WordPress est hébergé chez <strong>OVH sur un serveur <a href="glossaire.html#hebergement-mutualise">mutualisé</a></strong> et mis en page avec <a href="glossaire.html#thrive-architect">Thrive Architect</a>. Ce serveur mutualisé <strong>ne peut pas héberger le hub ni l'outil sur mesure</strong> (on ne contrôle ni la machine ni ses réglages) : ceux-ci auront leur propre serveur (VPS ou serveur dédié à domicile, voir ci-dessus) — d'où le poste « hébergement » des estimations. Le site, lui, reste un simple interlocuteur : il participe via son connecteur MCP, on ne touche ni à son hébergement ni à ses réglages.</li>
       </ul>
     </details>
   </section>
@@ -280,7 +281,7 @@
   <section>
     <h2>🧩 Piste A — Interconnexion des outils existants</h2>
     <h3 class="principe">Le principe</h3>
-    <p>On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un <a href="glossaire.html#hub-automatisation">hub d'automatisation</a> (<a href="glossaire.html#activepieces">Activepieces</a>) et un <a href="glossaire.html#agent-ia">agent IA</a> <strong>interchangeable</strong> (voir l'exigence transverse 🔄) qui font circuler les informations, en s'appuyant notamment sur les connecteurs MCP de Fotostudio et du site WordPress : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus. Le hub prend aussi en charge les <strong>tâches planifiées</strong> : envois de mails, relances, établissement du planning de travail de Cécile ⏰.</p>
+    <p>On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un <a href="glossaire.html#hub-automatisation">hub d'automatisation</a> (<a href="glossaire.html#activepieces">Activepieces</a>) et un <a href="glossaire.html#agent-ia">agent IA</a> <strong>interchangeable</strong> (voir l'exigence transverse 🔄) qui font circuler les informations, en s'appuyant notamment sur les connecteurs MCP de Fotostudio et du site WordPress : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus. Le hub prend aussi en charge les <strong>tâches planifiées</strong> : envois de mails, relances, établissement du planning de travail de Cécile ⏰. Le site, hébergé chez OVH et mis en page avec Thrive Architect, reste à l'identique : rien à migrer, la mise en page des pages continue comme aujourd'hui.</p>
     <div class="schema">
       <svg viewBox="0 0 700 200" width="100%" height="auto" role="img" aria-label="Schéma piste A : un hub Activepieces central relié à tous les outils existants">
         <g font-size="13" fill="#353F38">
@@ -366,7 +367,7 @@
   <section>
     <h2>🏗️ Piste B — Outil unique sur mesure avec agent IA intégré</h2>
     <h3 class="principe">Le principe</h3>
-    <p>On développe une application qui prend <strong>tout</strong> en charge : <a href="glossaire.html#crm">CRM</a> et demandes, agenda et réservations, contrats et facturation, galeries clients, comptabilité micro-fiscale, KPI, publications réseaux sociaux et agent IA intégré. Le socle KPI existant (Python/<a href="glossaire.html#sqlite">SQLite</a>) sert de fondation, Fotostudio et Metricool disparaissent, le site WordPress est conservé (et interconnecté, ou refondu au choix).</p>
+    <p>On développe une application qui prend <strong>tout</strong> en charge : <a href="glossaire.html#crm">CRM</a> et demandes, agenda et réservations, contrats et facturation, galeries clients, comptabilité micro-fiscale, KPI, publications réseaux sociaux et agent IA intégré. Le socle KPI existant (Python/<a href="glossaire.html#sqlite">SQLite</a>) sert de fondation, Fotostudio et Metricool disparaissent, le site WordPress est conservé (et interconnecté, ou refondu au choix). Dans tous les cas, l'outil unique a besoin de <strong>son propre serveur</strong> : le serveur mutualisé OVH qui héberge aujourd'hui le site ne permet pas de l'installer à côté.</p>
     <div class="schema">
       <svg viewBox="0 0 700 170" width="100%" height="auto" role="img" aria-label="Schéma piste B : un outil unique relié au site et aux réseaux sociaux">
         <rect x="180" y="30" width="340" height="110" rx="18" fill="#353F38"/>
@@ -407,6 +408,7 @@
           <li>🔧 <strong>Toute la maintenance</strong> (correctifs, sauvegardes, sécurité, <a href="glossaire.html#rgpd">RGPD</a>, stockage des galeries) repose sur l'entreprise.</li>
           <li>🚧 <strong>Limites des API réseaux sociaux</strong> : Metricool pourrait devoir être conservé malgré tout.</li>
           <li>⚠️ <strong>Risque de sous-estimation</strong> : c'est le scénario le plus coûteux du projet.</li>
+          <li>🌐 <strong>Site vitrine sur serveur mutualisé OVH</strong> : l'outil unique devra avoir son propre hébergement (VPS ou serveur dédié) ; et si le site est refondu, il faudra reconstituer les pages composées avec Thrive Architect.</li>
         </ul>
       </div>
     </div>

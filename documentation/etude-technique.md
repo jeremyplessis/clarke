@@ -48,6 +48,7 @@ Les estimations reposent sur des hypothèses explicites, à affiner dans le cahi
 - **Marge d'incertitude** : les durées et coûts sont donnés à **±30 %** ; les coûts annuels dépendent de l'usage réel (galerie, volume IA).
 - **Écosystème matériel** : Cécile travaille **uniquement sous Apple** (iPhone 16 Pro, Mac Studio M2) — les machines de Cécile sont des **clients** ; la solution doit être **pleinement compatible macOS / iOS**, sans dépendance à Windows.
 - **Hébergement** : le service sera rendu par un **serveur** distinct des machines de Cécile — soit un **serveur dédié à domicile** (auto-hébergé, probablement **sous Linux**) 🏠, soit des VPS. L'auto-hébergement peut remplacer les VPS (Activepieces, cœur métier, stockage des galeries) et faire économiser ~100 à 300 €/an de location ; il ne reste que l'électricité (~30 à 60 €/an), contre une maintenance, des sauvegardes et un accès distant à sécuriser soi-même.
+- **Site web existant** : le site WordPress est hébergé chez **OVH sur un serveur [mutualisé](glossaire.md#hebergement-mutualise)** et mis en page avec [Thrive Architect](glossaire.md#thrive-architect). Ce serveur mutualisé **ne peut pas héberger le hub ni l'outil sur mesure** (on ne contrôle ni la machine ni ses réglages) : ceux-ci auront leur propre serveur (VPS ou serveur dédié à domicile, voir ci-dessus) — d'où le poste « hébergement » des estimations. Le site, lui, reste un simple interlocuteur : il participe via son connecteur MCP, on ne touche ni à son hébergement ni à ses réglages.
 
 </details>
 
@@ -55,7 +56,7 @@ Les estimations reposent sur des hypothèses explicites, à affiner dans le cahi
 
 ### 💡 Le principe
 
-On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un [hub d'automatisation](glossaire.md#hub-automatisation) ([Activepieces](glossaire.md#activepieces)) et un [agent IA](glossaire.md#agent-ia) **interchangeable** (voir l'exigence transverse 🔄) qui font circuler les informations, en s'appuyant notamment sur les connecteurs MCP de Fotostudio et du site WordPress : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus. Le hub prend aussi en charge les **tâches planifiées** : envois de mails, relances, établissement du planning de travail de Cécile ⏰.
+On ne change rien : Fotostudio, le site WordPress, Excel/KPI, Metricool, Canva et Claude restent en place. On ajoute par-dessus un [hub d'automatisation](glossaire.md#hub-automatisation) ([Activepieces](glossaire.md#activepieces)) et un [agent IA](glossaire.md#agent-ia) **interchangeable** (voir l'exigence transverse 🔄) qui font circuler les informations, en s'appuyant notamment sur les connecteurs MCP de Fotostudio et du site WordPress : les demandes du site arrivent toutes seules dans Fotostudio et le KPI, la facturation Fotostudio met à jour la compta, l'IA prépare les récapitulatifs et les contenus. Le hub prend aussi en charge les **tâches planifiées** : envois de mails, relances, établissement du planning de travail de Cécile ⏰. Le site, hébergé chez OVH et mis en page avec Thrive Architect, reste à l'identique : rien à migrer, la mise en page des pages continue comme aujourd'hui.
 
 ```mermaid
 flowchart LR
@@ -114,7 +115,7 @@ flowchart LR
 
 ### 💡 Le principe
 
-On développe une application qui prend **tout** en charge : [CRM](glossaire.md#crm) et demandes, agenda et réservations, contrats et facturation, galeries clients, comptabilité micro-fiscale, KPI, publications réseaux sociaux et agent IA intégré. Le socle KPI existant (Python/[SQLite](glossaire.md#sqlite)) sert de fondation, Fotostudio et Metricool disparaissent, le site WordPress est conservé (et interconnecté, ou refondu au choix).
+On développe une application qui prend **tout** en charge : [CRM](glossaire.md#crm) et demandes, agenda et réservations, contrats et facturation, galeries clients, comptabilité micro-fiscale, KPI, publications réseaux sociaux et agent IA intégré. Le socle KPI existant (Python/[SQLite](glossaire.md#sqlite)) sert de fondation, Fotostudio et Metricool disparaissent, le site WordPress est conservé (et interconnecté, ou refondu au choix). Dans tous les cas, l'outil unique a besoin de **son propre serveur** : le serveur mutualisé OVH qui héberge aujourd'hui le site ne permet pas de l'installer à côté.
 
 ```mermaid
 flowchart LR
@@ -138,6 +139,7 @@ flowchart LR
 - 🔧 **Toute la maintenance** (correctifs, sauvegardes, sécurité, [RGPD](glossaire.md#rgpd), stockage des galeries) repose sur l'entreprise.
 - 🚧 **Limites des API réseaux sociaux** : Metricool pourrait devoir être conservé malgré tout.
 - ⚠️ **Risque de sous-estimation** : c'est le scénario le plus coûteux du projet.
+- 🌐 **Site vitrine sur serveur mutualisé OVH** : l'outil unique devra avoir son propre hébergement (VPS ou serveur dédié) ; et si le site est refondu, il faudra reconstituer les pages composées avec Thrive Architect.
 
 ### 💶 Estimations
 
