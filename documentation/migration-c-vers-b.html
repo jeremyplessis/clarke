@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration C → B — Refonte du SI de Cécile Plessis Photographe</title>
+<meta name="description" content="Planification du passage de la solution C (mixte) à la solution B (outil unique) : délais, coûts et jalons.">
+<!-- Typographies officielles : Laviossa (titres) et Roundo (textes).
+     Substitutions web conformes à la charte : Recoleta (titres) et Red Hat Display (textes). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Palette — Charte Graphique Cécile Plessis =====
+     01. Jaune      #ECD981
+     02. Bleu       #C1D3CE
+     03. Vert clair #D1CF95
+     04. Vert       #879675
+     05. Beige      #F4F2ED
+     06. Sapin      #353F38
+  ======================================================== */
+  :root {
+    --jaune: #ECD981;
+    --bleu: #C1D3CE;
+    --vert-clair: #D1CF95;
+    --vert: #879675;
+    --beige: #F4F2ED;
+    --sapin: #353F38;
+    --blanc: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+  body {
+    margin: 0;
+    font-family: 'Roundo', 'Red Hat Display', 'Segoe UI', sans-serif;
+    color: var(--sapin);
+    background-color: var(--beige);
+    background-image:
+      linear-gradient(rgba(53, 63, 56, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(53, 63, 56, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    line-height: 1.65;
+  }
+  h1, h2, h3 { font-family: 'Laviossa', 'Recoleta', 'Red Hat Display', Georgia, serif; line-height: 1.25; }
+  .wrap { width: 85%; min-width: 0; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  header.hero {
+    background: var(--sapin);
+    color: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 3rem 2.5rem;
+    margin-top: 2rem;
+  }
+  header.hero .sur-titre {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.8rem;
+    color: var(--jaune);
+    margin: 0 0 0.75rem;
+  }
+  header.hero h1 { margin: 0 0 0.75rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  header.hero p { margin: 0; max-width: 46rem; color: var(--bleu); }
+  header.hero a { color: var(--jaune); }
+  .date-badget {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    font-size: 0.9rem;
+  }
+  .date-badget a { color: var(--jaune); text-underline-offset: 3px; }
+  .date-badget a:hover { color: var(--blanc); }
+
+  section {
+    background: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 2rem 2.5rem;
+    margin-top: 2rem;
+    box-shadow: 0 1px 3px rgba(53,63,56,0.08);
+  }
+  h2 {
+    margin-top: 0;
+    font-size: 1.6rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--vert-clair);
+  }
+  h3 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th {
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    color: var(--blanc);
+    background: var(--vert);
+    padding: 0.65rem 0.9rem;
+  }
+  td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--bleu); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--beige); }
+
+  ul, ol { padding-left: 1.3rem; }
+  li { margin: 0.4rem 0; }
+  li::marker { color: var(--vert); }
+
+  /* ===== Replis techniques ===== */
+  details {
+    background: var(--beige);
+    border: 1px solid var(--bleu);
+    border-radius: 0.9rem;
+    padding: 0.9rem 1.4rem;
+    margin: 1.25rem 0;
+  }
+  details[open] { padding-bottom: 1.4rem; }
+  details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--vert);
+  }
+  details summary:hover { color: var(--sapin); }
+  details summary::marker { color: var(--jaune); }
+
+  /* ===== Schémas ===== */
+  .schema {
+    background: var(--beige);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+  .schema .legende { text-align: center; font-size: 0.82rem; color: var(--vert); margin: 0.5rem 0 0; }
+
+  /* ===== Timeline jalons ===== */
+  .jalons { display: grid; gap: 0.9rem; margin: 1.5rem 0; }
+  .jalon {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    gap: 1rem;
+    align-items: start;
+    background: var(--beige);
+    border-radius: 0.9rem;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--vert-clair);
+  }
+  .jalon.haute { border-left-color: #d98c8c; }
+  .jalon.moyenne { border-left-color: var(--jaune); }
+  .jalon.basse { border-left-color: var(--bleu); }
+  .jalon .num {
+    width: 2.6rem; height: 2.6rem;
+    border-radius: 50%;
+    background: var(--sapin); color: var(--blanc);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.1rem;
+  }
+  .jalon h4 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+  .jalon p { margin: 0.15rem 0; font-size: 0.92rem; }
+  .jalon .duree { color: var(--vert); font-weight: 700; font-size: 0.85rem; }
+
+  .concret {
+    border-left: 4px solid var(--vert);
+    background: var(--beige);
+    padding: 1rem 1.5rem;
+    border-radius: 0 0.75rem 0.75rem 0;
+    margin: 1.25rem 0;
+  }
+  .concret p { margin: 0.3rem 0; }
+
+  .callout {
+    background: var(--beige);
+    border-left: 4px solid var(--jaune);
+    padding: 1rem 1.5rem;
+    border-radius: 0 0.75rem 0.75rem 0;
+    margin: 1.25rem 0;
+  }
+  .callout p { margin: 0.25rem 0; }
+
+  strong { font-weight: 700; }
+  a { color: var(--vert); text-underline-offset: 3px; }
+  a:hover { color: var(--sapin); }
+  code {
+    background: var(--beige);
+    border-radius: 0.35rem;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.9em;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--vert);
+  }
+  footer .sep { color: var(--jaune); margin: 0 0.5rem; }
+
+  @media (max-width: 40rem) {
+    header.hero, section { padding: 1.5rem 1.25rem; }
+    td, th { padding: 0.5rem 0.6rem; }
+    .jalon { grid-template-columns: 2.6rem 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="sur-titre">Projet de refonte du système d'information</p>
+    <h1>🔄 Migration de la piste C vers la piste B — délais, coûts et jalons</h1>
+    <p>Planification du passage de la solution <strong>C (mixte)</strong> à la solution <strong>B (outil unique sur mesure)</strong>.</p>
+    <span class="date-badget">Date : 12/12/2026</span>
+    <span class="date-badget">📖 Un mot un peu technique qui coince ? <a href="glossaire.html">Tous les termes sont décryptés dans le glossaire</a> ✨</span>
+  </header>
+
+  <section>
+    <h2>🎯 Pourquoi ce document ?</h2>
+    <p>L'<a href="etude-technique.html">étude technique</a> recommande la <strong>piste C</strong> comme premier chantier : cœur métier sur mesure (compta, charges, <a href="glossaire.html#kpi">KPI</a>, demandes) + Fotostudio conservé + hub et <a href="glossaire.html#agent-ia">agent IA</a> pour relier le tout. Mais la <strong>piste B</strong> (outil unique) reste la cible à long terme : une seule <a href="glossaire.html#source-verite">source de vérité unique</a>, zéro dépendance aux <a href="glossaire.html#saas">SaaS</a> tiers.</p>
+    <p>Ce document répond à la question : <strong>« Si on a déjà la piste C, combien ça coûte et combien de temps pour aller jusqu'à la piste B ? »</strong> 🤔</p>
+  </section>
+
+  <section>
+    <h2>🧭 D'où part-on, où va-t-on ?</h2>
+    <div class="schema">
+      <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma de la migration de C vers B">
+        <defs>
+          <marker id="fleche" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+            <path d="M0,0 L10,4 L0,8 z" fill="#879675"/>
+          </marker>
+        </defs>
+        <!-- Piste C -->
+        <rect x="20" y="30" width="300" height="200" rx="14" fill="#F4F2ED" stroke="#C1D3CE" stroke-width="2"/>
+        <text x="170" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#353F38">🌿 Piste C — départ</text>
+        <rect x="40" y="75" width="260" height="30" rx="8" fill="#D1CF95"/>
+        <text x="170" y="95" text-anchor="middle" font-size="11" fill="#353F38">🏢 Cœur : compta · charges · KPI · demandes</text>
+        <rect x="40" y="115" width="125" height="30" rx="8" fill="#C1D3CE"/>
+        <text x="102" y="135" text-anchor="middle" font-size="11" fill="#353F38">📋 Fotostudio</text>
+        <rect x="175" y="115" width="125" height="30" rx="8" fill="#C1D3CE"/>
+        <text x="237" y="135" text-anchor="middle" font-size="11" fill="#353F38">🗓️ Metricool</text>
+        <circle cx="170" cy="180" r="18" fill="#353F38"/>
+        <text x="170" y="185" text-anchor="middle" font-size="14" fill="#F4F2ED">🤖</text>
+        <!-- Flèche migration -->
+        <line x1="330" y1="130" x2="420" y2="130" stroke="#879675" stroke-width="3" marker-end="url(#fleche)"/>
+        <text x="375" y="118" text-anchor="middle" font-size="11" fill="#879675" font-weight="bold">migration</text>
+        <!-- Piste B -->
+        <rect x="430" y="30" width="270" height="200" rx="14" fill="#F4F2ED" stroke="#879675" stroke-width="2"/>
+        <text x="565" y="55" text-anchor="middle" font-size="14" font-weight="bold" fill="#353F38">🏗️ Piste B — arrivée</text>
+        <rect x="450" y="75" width="230" height="130" rx="10" fill="#ECD981"/>
+        <text x="565" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#353F38">🏢 Outil unique</text>
+        <text x="565" y="122" text-anchor="middle" font-size="10" fill="#353F38">CRM · agenda · galeries</text>
+        <text x="565" y="140" text-anchor="middle" font-size="10" fill="#353F38">contrats · facturation</text>
+        <text x="565" y="158" text-anchor="middle" font-size="10" fill="#353F38">compta · charges · KPI · demandes</text>
+        <text x="565" y="180" text-anchor="middle" font-size="11" fill="#353F38">+ 🤖 agent IA intégré</text>
+      </svg>
+      <p class="legende">Ce qui est déjà en place avec C est conservé ✅ — seuls les modules Fotostudio et Metricool sont remplacés 🆕</p>
+    </div>
+    <p><strong>Ce qui est déjà en place avec C et qu'on conserve</strong> ✅ : compta, charges, KPI, suivi des demandes, hub n8n, agent IA interchangeable, site WordPress.</p>
+    <p><strong>Ce qu'il faut ajouter pour atteindre B</strong> 🆕 : CRM complet, agenda et réservations, contrats et facturation, galeries clients, publication réseaux sociaux.</p>
+  </section>
+
+  <section>
+    <h2>📦 Le périmètre du chantier C → B</h2>
+    <table>
+      <thead><tr><th>Module à développer</th><th>Remplace</th><th>Priorité</th><th>Pourquoi</th></tr></thead>
+      <tbody>
+        <tr><td>🗂️ <strong>CRM clients</strong></td><td>Fotostudio (CRM)</td><td>🔴 Haute</td><td>Centraliser l'historique client dans l'outil unique</td></tr>
+        <tr><td>🗓️ <strong>Agenda & réservations</strong></td><td>Fotostudio (calendrier)</td><td>🔴 Haute</td><td>Planifier les séances sans quitter l'outil</td></tr>
+        <tr><td>📝 <strong>Contrats & facturation</strong></td><td>Fotostudio (facturation)</td><td>🔴 Haute</td><td>Générer contrats et factures depuis le cœur métier</td></tr>
+        <tr><td>🖼️ <strong>Galeries clients</strong></td><td>Fotostudio (galeries)</td><td>🟡 Moyenne</td><td>Livrer les photos via l'outil unique (stockage à prévoir)</td></tr>
+        <tr><td>📣 <strong>Publications réseaux sociaux</strong></td><td>Metricool</td><td>🟢 Basse</td><td>Limite des <a href="glossaire.html#api">API</a> — Metricool peut rester en appoint</td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>🔎 Pour les curieux · ce qui est réutilisé tel quel du chantier C</summary>
+      <ul>
+        <li>Le <strong>socle technique</strong> (Python / <a href="glossaire.html#sqlite">SQLite</a>) du cœur métier est la fondation — on ajoute des tables et des écrans, on ne repart pas de zéro.</li>
+        <li>Le <strong>hub n8n</strong> et l'<strong>agent IA interchangeable</strong> restent : ils continuent de faire le lien avec le site WordPress, Gmail et les tâches planifiées.</li>
+        <li>La <strong>logique compta / KPI / demandes</strong> développée en C est conservée intégralement.</li>
+        <li>L'<strong>hébergement</strong> (VPS ou serveur à domicile) est le même — seul le stockage des galeries peut demander plus d'espace.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section>
+    <h2>🏁 Les jalons du chantier</h2>
+    <p>Le passage de C à B se découpe en <strong>5 jalons</strong>, livrés par ordre de valeur pour Cécile :</p>
+    <div class="jalons">
+      <div class="jalon haute">
+        <div class="num">1</div>
+        <div>
+          <h4>🔴 Jalon 1 — CRM clients</h4>
+          <p>Import de l'historique Fotostudio, fiches clients enrichies (demandes, séances, achats) dans l'outil unique.</p>
+          <p class="duree">⏱️ 6 à 7 semaines · cumul ~1,5 mois</p>
+        </div>
+      </div>
+      <div class="jalon haute">
+        <div class="num">2</div>
+        <div>
+          <h4>🔴 Jalon 2 — Agenda & réservations</h4>
+          <p>Calendrier des séances, réservations en ligne, rappels automatiques.</p>
+          <p class="duree">⏱️ 5 à 6 semaines · cumul ~3 mois</p>
+        </div>
+      </div>
+      <div class="jalon haute">
+        <div class="num">3</div>
+        <div>
+          <h4>🔴 Jalon 3 — Contrats & facturation</h4>
+          <p>Modèles de contrats personnalisables, génération et envoi des factures, suivi des paiements.</p>
+          <p class="duree">⏱️ 5 à 6 semaines · cumul ~4,5 mois</p>
+        </div>
+      </div>
+      <div class="jalon moyenne">
+        <div class="num">4</div>
+        <div>
+          <h4>🟡 Jalon 4 — Galeries clients</h4>
+          <p>Stockage sécurisé des photos, galeries privatives, livraison aux clients.</p>
+          <p class="duree">⏱️ 5 à 6 semaines · cumul ~6 mois</p>
+        </div>
+      </div>
+      <div class="jalon basse">
+        <div class="num">5</div>
+        <div>
+          <h4>🟢 Jalon 5 — Réseaux sociaux</h4>
+          <p>Planification des publications, statistiques (Metricool peut rester en appoint si les API limitent).</p>
+          <p class="duree">⏱️ 4 à 5 semaines · cumul ~7 mois</p>
+        </div>
+      </div>
+      <div class="jalon">
+        <div class="num">🏁</div>
+        <div>
+          <h4>Clôture</h4>
+          <p>Migration définitive, arrêt des abonnements Fotostudio et Metricool, recette finale.</p>
+          <p class="duree">⏱️ 1 semaine · <strong>total ~7 à 8 mois</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>⏱️ Délai global estimé</h2>
+    <table>
+      <thead><tr><th>Scénario</th><th>Durée</th><th>Détail</th></tr></thead>
+      <tbody>
+        <tr><td>🐇 <strong>Rapide</strong></td><td><strong>5 à 6 mois</strong> à temps partiel</td><td>Jalon 5 (réseaux sociaux) laissé de côté, Metricool conservé en appoint</td></tr>
+        <tr><td>🚶 <strong>Nominal</strong></td><td><strong>7 à 8 mois</strong> à temps partiel</td><td>Les 5 jalons sont réalisés, arrêt de Fotostudio ; Metricool peut rester si les API l'imposent</td></tr>
+        <tr><td>🐢 <strong>Prudent</strong></td><td><strong>9 à 10 mois</strong> à temps partiel</td><td>Marge pour les imprévus (galeries volumineuses, ajustements CRM)</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <p>💡 <strong>Rythme de travail</strong> : temps partiel, 1 à 2 jours par semaine de guidage par Cécile (validation), comme pour la piste C. L'activité photo continue pendant tout le chantier.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>💶 Coûts estimés</h2>
+    <h3>Coût de réalisation (dépense réelle)</h3>
+    <table>
+      <thead><tr><th>Poste</th><th>Estimation</th></tr></thead>
+      <tbody>
+        <tr><td>🤖 Abonnement agent IA (Claude Pro ~21 €/mois, ou supérieur ~100 €/mois si besoin)</td><td><strong>≈ 150 à 800 €</strong> sur la période</td></tr>
+        <tr><td>☁️ Infrastructure (VPS, stockage galeries, domaine)</td><td><strong>≈ 150 à 250 €</strong></td></tr>
+        <tr><td><strong>Total dépense réelle</strong></td><td><strong>≈ 300 à 1 050 €</strong></td></tr>
+      </tbody>
+    </table>
+    <h3>Temps humain de guidage (valorisé à titre indicatif, pas une dépense)</h3>
+    <table>
+      <thead><tr><th>Profil</th><th>Estimation</th></tr></thead>
+      <tbody>
+        <tr><td>🧑‍💼 Cécile + Jérémy</td><td><strong>≈ 80 à 140 h</strong> de guidage, tests et validation, valorisés ≈ <strong>4 000 à 7 000 €</strong></td></tr>
+      </tbody>
+    </table>
+    <h3>Coût annuel après migration (vs piste C)</h3>
+    <table>
+      <thead><tr><th>Poste</th><th>Piste C (avant)</th><th>Piste B (après)</th><th>Économie</th></tr></thead>
+      <tbody>
+        <tr><td>Fotostudio</td><td>348 €/an</td><td>0 €</td><td><strong>−348 €</strong></td></tr>
+        <tr><td>Metricool</td><td>0 – 250 €/an</td><td>0 – 250 €/an (si conservé)</td><td>0 à −250 €</td></tr>
+        <tr><td>Hébergement + stockage + IA</td><td>~550 – 900 €/an</td><td>~600 – 1 000 €/an</td><td>+50 à +100 €</td></tr>
+        <tr><td>Canva + domaine + n8n</td><td>~235 €/an</td><td>~235 €/an</td><td>=</td></tr>
+        <tr><td><strong>Total annuel</strong></td><td><strong>≈ 1 000 – 1 500 €/an</strong></td><td><strong>≈ 600 – 1 000 €/an</strong></td><td><strong>−300 à −600 €/an</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <p>💡 <strong>Point d'équilibre</strong> : la migration C → B est « rentabilisée » en <strong>2 à 3 ans</strong> rien que sur les abonnements économisés, sans compter le gain de temps au quotidien.</p>
+      <p>📏 <strong>Marge d'incertitude</strong> : toutes les estimations sont données à <strong>±30 %</strong>, comme pour l'étude technique. Le coût annuel dépend de l'usage réel (stockage des galeries, volume d'appels à l'agent IA).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>⚠️ Risques et points d'attention</h2>
+    <table>
+      <thead><tr><th>Risque</th><th>Niveau</th><th>Comment on le gère</th></tr></thead>
+      <tbody>
+        <tr><td>🖼️ <strong>Stockage des galeries</strong> : les photos prennent beaucoup de place</td><td>🟡 Moyen</td><td>Prévoir un stockage adapté (VPS avec disque conséquent, ou stockage objet type S3 ~5-10 €/mois pour 100 Go)</td></tr>
+        <tr><td>🔄 <strong>Migration des données Fotostudio</strong> : export complet et fidèle de l'historique</td><td>🟡 Moyen</td><td>Le connecteur <a href="glossaire.html#mcp">MCP</a> de Fotostudio facilite l'export ; prévoir un import <a href="glossaire.html#csv">CSV</a> de secours</td></tr>
+        <tr><td>🔒 <strong>RGPD et galeries clients</strong> : accès sécurisé, durée de conservation</td><td>🔴 À ne pas négliger</td><td>Comptes clients individuels, mots de passe, <a href="glossaire.html#rgpd">RGPD</a> : droit à l'effacement, information des clients</td></tr>
+        <tr><td>📣 <strong>API réseaux sociaux restrictives</strong></td><td>🟡 Moyen</td><td>Le jalon 5 est optionnel — Metricool peut rester en appoint pour la publication automatique</td></tr>
+        <tr><td>🐌 <strong>Sous-estimation du périmètre</strong></td><td>🟡 Moyen</td><td>C'est le risque identifié de la piste B dans l'étude technique ; d'où la livraison par jalons avec validation à chaque étape</td></tr>
+        <tr><td>🧑‍💻 <strong>Disponibilité de Cécile</strong> pour valider</td><td>🟢 Faible</td><td>Rythme à temps partiel déjà intégré dans les estimations</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>🎁 Concrètement pour Cécile</h2>
+    <div class="concret">
+      <p>📅 <strong>Dans 7 à 8 mois</strong> après la fin de la piste C, Fotostudio n'est plus nécessaire : tout se passe dans l'outil unique.</p>
+      <p>💰 <strong>Dès la fin de la migration</strong>, entre 300 et 600 € d'abonnements économisés chaque année.</p>
+      <p>🧘 <strong>Pendant le chantier</strong>, rien ne change dans le quotidien : Fotostudio et Metricool continuent de fonctionner, les nouveaux modules arrivent un par un et sont testés avant de remplacer l'ancien outil.</p>
+      <p>🚪 <strong>À chaque jalon</strong>, tu valides avant de passer au suivant : si un module ne convient pas, on ajuste sans tout remettre en cause.</p>
+      <p>🤖 <strong>L'agent IA et le hub</strong> continuent de tourner comme aujourd'hui : la migration ne touche pas à l'automatisation déjà en place.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔗 Voir aussi</h2>
+    <ul>
+      <li><a href="etude-technique.html">Étude technique — les trois pistes</a> : d'où viennent les estimations de B et C</li>
+      <li><a href="etat-des-lieux.html">État des lieux</a> : le constat de départ</li>
+      <li><a href="glossaire.html">Glossaire</a> : tous les termes techniques expliqués</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Projet Cécile Plessis Photographe</span><span class="sep">•</span><span>Migration C → B</span><span class="sep">•</span><span>12/12/2026</span>
+  </footer>
+
+</div>
+</body>
+</html>

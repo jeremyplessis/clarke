@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 12:21
+
+- Création du document de planification `documentation/migration-c-vers-b.md` + version HTML : effort estimé pour passer de la **piste C (mixte)** à la **piste B (outil unique)** — périmètre du chantier (CRM, agenda, contrats/facturation, galeries, réseaux sociaux), **5 jalons** livrés par ordre de valeur (CRM → agenda → contrats/facturation → galeries → réseaux sociaux → clôture), **délai global 5 à 10 mois** à temps partiel selon le scénario (rapide / nominal / prudent), **coût de réalisation 300 à 1 050 €** (dépense réelle), temps de guidage valorisé 4 000 à 7 000 €, et **coût annuel réduit de 300 à 600 €/an** après migration (point d'équilibre 2 à 3 ans). Risques documentés (stockage galeries, migration données Fotostudio, RGPD, API réseaux sociaux).
+
 ## Le 12/12/2026 à 11:45
 
 - Création du guide d'entretien `documentation/cas-utilisation-entretien.md` + version HTML : support à remplir avec Cécile pour recenser les **cas d'utilisation minimaux** avant la proposition technique détaillée — règles d'or de l'intervieweur, questions d'échauffement, fiche type (déclencheur, étapes, douleurs, version minimale, fréquence, appareil, exceptions, priorité S/C/W/Won't), 12 moments du métier (A à L, flux principal + transversaux) avec amorces et squelettes de fiche, questions transverses et mode de synthèse attendu.
