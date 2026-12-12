@@ -1,5 +1,9 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 12/12/2026 à 18:10
+
+- État des lieux (md + HTML) : précision sur l'usage de **Metricool** — utilisé uniquement pour **Google My Business et Pinterest**, pas pour Instagram ni Facebook (tableau, schéma Mermaid/SVG et repli de détail corrigés).
+
 ## Le 12/12/2026 à 18:04
 
 - État des lieux (md + HTML) : ajout de **Google My Business** dans la carte des outils — fiche d'établissement Google (visibilité Google Maps, recherche locale, avis clients) ajoutée au tableau des outils, au schéma Mermaid et au repli de détail.

@@ -42,7 +42,7 @@ Pour gérer toute son activité, Cécile jongle aujourd'hui avec **une petite do
 | 📌 Pinterest | Présence et prospection (visuels, collections) | Réseau social |
 | 📍 Google My Business | Fiche établissement : visibilité sur Google Maps et recherche locale, avis clients | Fiche d'établissement Google |
 | 📧 Gmail | Échanges de mails avec les client·es et prospects ; utilisé par Fotostudio pour envoyer ses messages mis en forme | Webmail |
-| 🗓️ Metricool | Programmation et stats des publications | SaaS |
+| 🗓️ Metricool | Programmation et stats des publications sur Google My Business et Pinterest uniquement | SaaS |
 | 🤖 Claude Pro | Assistant IA au quotidien : rédaction, analyse, appui | SaaS IA |
 | 🎨 [Canva](https://www.canva.com/fr_fr/) (abonnement en cours) | Création des visuels et supports de communication | SaaS création |
 
@@ -68,7 +68,7 @@ flowchart LR
     end
     clients --> site
     clients --> insta & fb & pin & gmb
-    metr -.-> insta & fb & pin
+    metr -.-> pin & gmb
     clients -. "demandes" .-> foto
     foto -. "ressaisie 😩" .-> excel
     excel -. "import" .-> kpi
@@ -91,7 +91,7 @@ flowchart LR
 
 **📧 Gmail** — boîte mail des échanges avec les client·es et prospects. Gmail est relié à Fotostudio : les messages mis en forme par Fotostudio partent par Gmail, et chaque message client arrivant sur Gmail est automatiquement repris dans Fotostudio et rattaché au dossier du prospect ou du client 🤝.
 
-**🗓️ Metricool** — planification multi-réseaux des publications, suivi des statistiques d'audience.
+**🗓️ Metricool** — planification des publications et suivi des statistiques, utilisé **uniquement pour Google My Business et Pinterest** (pas pour Instagram ni Facebook).
 
 **🤖 Claude (Pro)** — assistant IA utilisé au quotidien pour la rédaction (posts, newsletters, réponses clients), l'analyse et l'appui administratif.
 
