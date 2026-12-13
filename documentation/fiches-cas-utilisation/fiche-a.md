@@ -15,5 +15,5 @@
 | 🤖 Ce qui devrait se faire tout seul | « Là, tu voudrais que ça se fasse sans toi, c'est quoi ? » | *la publication, mais aussi la construction du post (story pour cet exemple, mais même chose avec un carroussel ou un reel) à partir de photos et d'un ensemble de gabarits* |
 | 📊 Fréquence & volume | « Combien de fois par jour / semaine / mois ? Y a-t-il une saisonnalité ? » | *toutes les semaines, plusieurs fois par semaine* |
 | 🖥️📱 Où ça se passe | Sur le Mac, l'iPhone, ou les deux ? | *les deux* |
-| 🌪️ Exceptions | « Et quand ça se passe mal ? » | *pas de temps, Cécile ne fait pas de publication* |
+| 🌪️ Exceptions | « Et quand ça se passe mal ? » | *pas de temps, je ne fais pas de publication* |
 | 🏷️ Priorité | **S** indispensable (bloquant) / **C** important / **W** souhaitable / **Won't** hors périmètre v1 | *S* |

@@ -19,6 +19,10 @@ Ajout d'une **contrainte forte** pour la solution (open source et gratuit au max
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
 
+### 21:30 · Relecture des fiches renseignées (échauffement, A–I) — première personne
+
+- Échauffement et fiche A (md + HTML) : correction de passages à la troisième personne — « Cécile a des séances » → « j'ai des séances », « Cécile essaie » → « j'essaie », « Elle répond » → « je réponds », « Elle prépare » → « je prépare », « Cécile ne fait pas de publication » → « je ne fais pas de publication ». Les fiches B à I étaient déjà conformes (réponses de Cécile bien à la première personne).
+
 ### 21:15 · Fiche I remplie avec Cécile
 
 - `fiche-i.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Fidélisation — relances, anniversaires, newsletter, bons cadeaux » — déclencheur : le temps (pour les 1 an du bébé). Aujourd'hui : essai d'envoi d'un mail programmé via Fotostudio offrant un tirage si séance réservée dans les 3 mois. Douleur : rien de pénible. Version minimale : les mails sont déjà programmés dans Fotostudio mais pas envoyés automatiquement car ajustements manuels (prénom, sexe du bébé). Automatisation souhaitée : le mail pourrait partir tout seul si on trouve un moyen d'ajuster le message. Fréquence : 1 fois/mois, sur Mac. Exception : parfois j'oublie de les envoyer. Priorité **W** (souhaitable). Date de session : 13/12/2026.
