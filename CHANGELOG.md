@@ -2,7 +2,7 @@
 
 ## Le 13/12/2026
 
-Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B, C, D, E et F** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
+Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B, C, D, E, F et G** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
 
 - 📐 **AGENTS.md** : nouvelle section « Outils open source et gratuits » — priorité aux solutions libres, auto-hébergeables et sans coût de licence ; un outil payant n'est envisagé qu'en dernier recours, avec justification explicite.
 - 🛠️ **Étude technique** (md + HTML) : nouvelle exigence transverse « open source et gratuit au maximum » commune aux trois pistes, aux côtés de l'agent IA interchangeable.
@@ -11,10 +11,15 @@ Ajout d'une **contrainte forte** pour la solution (open source et gratuit au max
 - ✍️ **Fiche D « Contrat et acompte » remplie** avec Cécile (md + HTML) : gestion de facture éclatée entre Fotostudio, Excel (suivi, cotisations, charges) et impression papier, priorité **S** (bloquant) — au moins 1 fois/semaine.
 - ✍️ **Fiche E « Séance — préparation, déplacement » remplie** avec Cécile (md + HTML) : check-list matériel (batteries, cartes, optiques, studio/extérieur), point météo, déroulé de séance depuis le questionnaire client, priorité **C** (important) — 1 fois/semaine.
 - ✍️ **Fiche F « Post-traitement et galerie » remplie** avec Cécile (md + HTML) : workflow Photomechanic → LR → Evoto/Photoshop → Fotostudio (galerie) → mail + diaporama, traitement pénible (20 min à 3h) et copie SD risquée, priorité **C** (important) — 1 fois/semaine.
+- ✍️ **Fiche G « Facturation et paiement » remplie** avec Cécile (md + HTML) : acompte à la réservation et solde le jour de la séance (pas d'envoi de facture), factures manuelles pour cartes cadeaux et produits, facture de solde à créer automatiquement souhaitée, priorité **W** (souhaitable) — 1 fois/semaine.
 - ✍️ **Échauffement et fiche A** : date de session renseignée (12/12/2026).
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 19:30 · Fiche G remplie avec Cécile
+
+- `fiche-g.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Facturation et paiement — relances, impayés » — déclencheur : acompte à la réservation, solde le jour de la séance (pas d'envoi de facture). Facture d'acompte créée automatiquement dans Fotostudio à l'acceptation du devis, facture de solde créée au moment de l'envoi du mail de rappel. Douleurs : cartes cadeaux et vente de produits nécessitent une facture manuelle. Version minimale : situation déjà satisfaisante (les particuliers se moquent d'avoir la facture). Automatisation souhaitée : facture de solde créée automatiquement. Fréquence : 1 fois/semaine, sur Mac. Exceptions : photos d'identité (facture mensuelle groupée), commandes de produits (facture manuelle). Priorité **W** (souhaitable). Date de session : 13/12/2026.
 
 ### 11:30 · Relecture et corrections des fiches complétées (échauffement, A–F)
 
