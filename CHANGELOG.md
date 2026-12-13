@@ -2,16 +2,21 @@
 
 ## Le 13/12/2026
 
-Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B « Demande entrante »** et **C « Qualifier, devis, RDV »** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
+Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B, C et D** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
 
 - 📐 **AGENTS.md** : nouvelle section « Outils open source et gratuits » — priorité aux solutions libres, auto-hébergeables et sans coût de licence ; un outil payant n'est envisagé qu'en dernier recours, avec justification explicite.
 - 🛠️ **Étude technique** (md + HTML) : nouvelle exigence transverse « open source et gratuit au maximum » commune aux trois pistes, aux côtés de l'agent IA interchangeable.
 - ✍️ **Fiche B « Demande entrante » remplie** avec Cécile (md + HTML) : demande reçue par WhatsApp le 09/12, réponse manuelle sans gabarit, priorité **W** — le même besoin se retrouve sur Instagram (messages trop longs à couper).
 - ✍️ **Fiche C « Qualifier, devis, RDV » remplie** avec Cécile (md + HTML) : double saisie Fotostudio → KPI comme douleur principale, saisie automatique souhaitée + brouillon de réponse, priorité **S** (bloquant) — 2 demandes/semaine.
+- ✍️ **Fiche D « Contrat et acompte » remplie** avec Cécile (md + HTML) : gestion de facture éclatée entre Fotostudio, Excel (suivi, cotisations, charges) et impression papier, priorité **S** (bloquant) — au moins 1 fois/semaine.
 - ✍️ **Échauffement et fiche A** : date de session renseignée (12/12/2026).
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 10:56 · Fiche D remplie avec Cécile
+
+- `fiche-d.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Contrat et acompte » — devis signé et acompte reçu via Fotostudio (séance du 21/12/2026), puis gestion de facture éclatée : marquage « réglée » dans Fotostudio, téléchargement PDF, impression 2 exemplaires, saisie manuelle dans Excel (suivi annuel, onglet cotisations, calcul des charges), saisie dans les comptes, rangement papier. Douleur : toute cette chaîne manuelle. Version minimale : une skill Claude qui récupère la facture, note le règlement dans Fotostudio et rédige les lignes à copier/coller dans Excel. Automatisation souhaitée : tout automatique dès réception du paiement (sauf rangement papier). Fréquence : au moins 1 fois/semaine, sur Mac et iPhone. Exceptions : oubli de saisie faussant le suivi, paiements par chèque sans rappel de dépôt. Priorité **S** (bloquant). Date de session : 13/12/2026.
 
 ### 10:48 · Fiche C remplie avec Cécile
 
