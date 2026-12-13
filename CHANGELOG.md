@@ -2,7 +2,7 @@
 
 ## Le 13/12/2026
 
-Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B, C, D, E, F, G et H** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
+Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B, C, D, E, F, G, H et I** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
 
 - 📐 **AGENTS.md** : nouvelle section « Outils open source et gratuits » — priorité aux solutions libres, auto-hébergeables et sans coût de licence ; un outil payant n'est envisagé qu'en dernier recours, avec justification explicite.
 - 🛠️ **Étude technique** (md + HTML) : nouvelle exigence transverse « open source et gratuit au maximum » commune aux trois pistes, aux côtés de l'agent IA interchangeable.
@@ -13,10 +13,15 @@ Ajout d'une **contrainte forte** pour la solution (open source et gratuit au max
 - ✍️ **Fiche F « Post-traitement et galerie » remplie** avec Cécile (md + HTML) : workflow Photomechanic → LR → Evoto/Photoshop → Fotostudio (galerie) → mail + diaporama, traitement pénible (20 min à 3h) et copie SD risquée, priorité **C** (important) — 1 fois/semaine.
 - ✍️ **Fiche G « Facturation et paiement » remplie** avec Cécile (md + HTML) : acompte à la réservation et solde le jour de la séance (pas d'envoi de facture), factures manuelles pour cartes cadeaux et produits, facture de solde à créer automatiquement souhaitée, priorité **W** (souhaitable) — 1 fois/semaine.
 - ✍️ **Fiche H « Comptabilité, charges, déclarations » remplie** avec Cécile (md + HTML) : déclaration trimestrielle URSSAF, calcul manuel dans Excel + carnet, risque d'erreur de saisie, déclaration automatique souhaitée, priorité **C** (important) — 4 fois/an.
+- ✍️ **Fiche I « Fidélisation » remplie** avec Cécile (md + HTML) : mail programmé pour les 1 an du bébé avec offre de tirage, ajustements manuels (prénom, sexe), envoi automatique souhaité si personnalisation possible, priorité **W** (souhaitable) — 1 fois/mois.
 - ✍️ **Échauffement et fiche A** : date de session renseignée (12/12/2026).
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 21:15 · Fiche I remplie avec Cécile
+
+- `fiche-i.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Fidélisation — relances, anniversaires, newsletter, bons cadeaux » — déclencheur : le temps (pour les 1 an du bébé). Aujourd'hui : essai d'envoi d'un mail programmé via Fotostudio offrant un tirage si séance réservée dans les 3 mois. Douleur : rien de pénible. Version minimale : les mails sont déjà programmés dans Fotostudio mais pas envoyés automatiquement car ajustements manuels (prénom, sexe du bébé). Automatisation souhaitée : le mail pourrait partir tout seul si on trouve un moyen d'ajuster le message. Fréquence : 1 fois/mois, sur Mac. Exception : parfois j'oublie de les envoyer. Priorité **W** (souhaitable). Date de session : 13/12/2026.
 
 ### 19:45 · Fiche H remplie avec Cécile
 
