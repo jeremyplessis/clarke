@@ -8,12 +8,12 @@
 
 | Champ | Question à poser | Réponse de Cécile |
 |---|---|---|
-| 🎬 Déclencheur | « Qu'est-ce qui fait que ce moment commence ? » | *le prospect accepte le devis et signe le contrat* |
-| 🛤️ Aujourd'hui, concrètement | « Raconte-moi la dernière fois, étape par étape, en nommant les outils » | *séance du 21/12/2026. La cliente a signé le devis via Fotostudio et a versé un acompte par virement. J'ai envoyé un mail de confirmation de réservation de séance.* |
-| 😩 Ce qui coince | « Dans ces étapes, c'est quoi le plus pénible ? Le plus risqué ? » | *la gestion de la facture, je dois aller dans Fotostudio pour dire que la facture est réglée, je la télécharge en PDF, je l'imprime en 2 exemplaires, j'ouvre mon outil de suivi (tableau Excel), j'ajoute la cliente sur mon suivi de l'année, dans ce même fichier, je note la facture dans l'onglet des cotisations, j'ai aussi un onglet qui me calcule les charges pour savoir combien je dois mettre de côté. Puis j'ouvre mes comptes pour rentrer l'opération (Excel), puis je range les deux factures, une dans mon dossier en cours et une dans mon dossier facture* |
-| ✅ Version minimale satisfaisante | « C'est réglé si… » (une phrase, pas une fonctionnalité) | *la skill développée sur Claude qui récupère la facture, note qu'elle est réglée dans Fotostudio, me rédige les lignes à copier/coller dans Excel* |
-| 🤖 Ce qui devrait se faire tout seul | « Là, tu voudrais que ça se fasse sans toi, c'est quoi ? » | *que tout se fasse automatiquement : je signale la réception d'un paiement pour une facture et tout le reste se fait tout seul (excepté le rangement physique des impressions)* |
-| 📊 Fréquence & volume | « Combien de fois par jour / semaine / mois ? Y a-t-il une saisonnalité ? » | *au moins une fois par semaine* |
-| 🖥️📱 Où ça se passe | Sur le Mac, l'iPhone, ou les deux ? | *les deux* |
-| 🌪️ Exceptions | « Et quand ça se passe mal ? » | *j'oublie de noter une opération, il manque des saisies, tout est faussé. Et je ne parle pas des paiements par chèque pour lesquels il faudrait un rappel du dépôt de chèque à faire* |
-| 🏷️ Priorité | **S** indispensable (bloquant) / **C** important / **W** souhaitable / **Won't** hors périmètre v1 | *S* |
+| 🎬 Déclencheur | « Qu'est-ce qui fait que ce moment commence ? » | *Le prospect signe le devis et verse l'acompte (ex. séance du 21/12/2026).* |
+| 🛤️ Aujourd'hui, concrètement | « Raconte-moi la dernière fois, étape par étape, en nommant les outils » | *La signature et le paiement se font dans Fotostudio. Ensuite je marque la facture « réglée », je la télécharge en PDF, je l'imprime en 2 exemplaires, je la saisis dans mon tableau Excel (suivi annuel + onglet cotisations + calcul des charges), je rentre l'opération dans mes comptes, et je range les papiers.* |
+| 😩 Ce qui coince | « Dans ces étapes, c'est quoi le plus pénible ? Le plus risqué ? » | *Toute cette chaîne manuelle. Risque : oublier une saisie et fausser mon suivi ; ou oublier de déposer un chèque.* |
+| ✅ Version minimale satisfaisante | « C'est réglé si… » (une phrase, pas une fonctionnalité) | *Une skill Claude qui récupère la facture, marque le règlement dans Fotostudio et me prépare les lignes à copier-coller dans Excel.* |
+| 🤖 Ce qui devrait se faire tout seul | « Là, tu voudrais que ça se fasse sans toi, c'est quoi ? » | *Dès que je signale un paiement reçu, tout le reste se fait tout seul (sauf le rangement papier).* |
+| 📊 Fréquence & volume | « Combien de fois par jour / semaine / mois ? Y a-t-il une saisonnalité ? » | *Au moins 1 fois par semaine.* |
+| 🖥️📱 Où ça se passe | Sur le Mac, l'iPhone, ou les deux ? | *Les deux.* |
+| 🌪️ Exceptions | « Et quand ça se passe mal ? » | *Oubli de saisie = suivi faussé. Paiement par chèque sans rappel de dépôt.* |
+| 🏷️ Priorité | **S** indispensable (bloquant) / **C** important / **W** souhaitable / **Won't** hors périmètre v1 | *S — bloquant : sans ce suivi, je ne sais pas où j'en suis financièrement.* |

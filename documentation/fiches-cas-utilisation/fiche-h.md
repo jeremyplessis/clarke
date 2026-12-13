@@ -8,12 +8,12 @@
 
 | Champ | Question à poser | Réponse de Cécile |
 |---|---|---|
-| 🎬 Déclencheur | « Qu'est-ce qui fait que ce moment commence ? » | *pas de fin de mois, la déclaration est trimestrielle. Fin de trimestre : mois 4, 7, 10 et 1 je sais qu'il faut faire la déclaration. Pour le statut artiste, je ne suis pas au clair sur ce qu'il faut faire* |
-| 🛤️ Aujourd'hui, concrètement | « Raconte-moi la dernière fois, étape par étape, en nommant les outils » | *je vais dans mon tableau cotisations (Excel), je surligne toutes mes lignes du trimestre pour calculer le total, je le note dans mon petit carnet. Je vais sur le site de l'URSSAF, je note le montant à déclarer en vérifiant bien que je suis en "Prestations artisanales", je valide et je vais noter l'opération dans mes comptes (Excel)* |
-| 😩 Ce qui coince | « Dans ces étapes, c'est quoi le plus pénible ? Le plus risqué ? » | *pénible de devoir refaire la somme des montants, le site de l'URSSAF n'est pas très bien fait. Risque : se tromper dans les sommes déclarées* |
-| ✅ Version minimale satisfaisante | « C'est réglé si… » (une phrase, pas une fonctionnalité) | *pas de minimum, il faut que tout soit fait* |
-| 🤖 Ce qui devrait se faire tout seul | « Là, tu voudrais que ça se fasse sans toi, c'est quoi ? » | *le calcul du montant à déclarer, l'ajout de l'opération dans les comptes et si possible la déclaration URSSAF* |
-| 📊 Fréquence & volume | « Combien de fois par jour / semaine / mois ? Y a-t-il une saisonnalité ? » | *4 fois par an* |
-| 🖥️📱 Où ça se passe | Sur le Mac, l'iPhone, ou les deux ? | *Mac* |
-| 🌪️ Exceptions | « Et quand ça se passe mal ? » | *site de l'URSSAF inaccessible parfois* |
-| 🏷️ Priorité | **S** indispensable (bloquant) / **C** important / **W** souhaitable / **Won't** hors périmètre v1 | *C* |
+| 🎬 Déclencheur | « Qu'est-ce qui fait que ce moment commence ? » | *La fin du trimestre (mois 4, 7, 10, 1) : c'est le moment de la déclaration URSSAF.* |
+| 🛤️ Aujourd'hui, concrètement | « Raconte-moi la dernière fois, étape par étape, en nommant les outils » | *Je surligne les lignes du trimestre dans mon tableau Excel des cotisations, je calcule le total à la main et le note dans un carnet. Je vais sur le site de l'URSSAF, je déclare en « Prestations artisanales », puis je saisis l'opération dans mes comptes (Excel).* |
+| 😩 Ce qui coince | « Dans ces étapes, c'est quoi le plus pénible ? Le plus risqué ? » | *Refaire la somme à la main, et le site de l'URSSAF peu ergonomique. Risque : me tromper dans les montants déclarés.* |
+| ✅ Version minimale satisfaisante | « C'est réglé si… » (une phrase, pas une fonctionnalité) | *Tout doit être fait, pas de version allégée possible.* |
+| 🤖 Ce qui devrait se faire tout seul | « Là, tu voudrais que ça se fasse sans toi, c'est quoi ? » | *Le calcul du montant à déclarer, la saisie dans les comptes, et si possible la déclaration URSSAF elle-même.* |
+| 📊 Fréquence & volume | « Combien de fois par jour / semaine / mois ? Y a-t-il une saisonnalité ? » | *4 fois par an.* |
+| 🖥️📱 Où ça se passe | Sur le Mac, l'iPhone, ou les deux ? | *Mac.* |
+| 🌪️ Exceptions | « Et quand ça se passe mal ? » | *Le site de l'URSSAF est parfois inaccessible.* |
+| 🏷️ Priorité | **S** indispensable (bloquant) / **C** important / **W** souhaitable / **Won't** hors périmètre v1 | *C — important : une erreur de déclaration a des conséquences, mais ce n'est que 4 fois par an.* |
