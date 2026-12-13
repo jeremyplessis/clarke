@@ -2,17 +2,22 @@
 
 ## Le 13/12/2026
 
-Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B, C et D** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
+Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B, C, D et E** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
 
 - 📐 **AGENTS.md** : nouvelle section « Outils open source et gratuits » — priorité aux solutions libres, auto-hébergeables et sans coût de licence ; un outil payant n'est envisagé qu'en dernier recours, avec justification explicite.
 - 🛠️ **Étude technique** (md + HTML) : nouvelle exigence transverse « open source et gratuit au maximum » commune aux trois pistes, aux côtés de l'agent IA interchangeable.
 - ✍️ **Fiche B « Demande entrante » remplie** avec Cécile (md + HTML) : demande reçue par WhatsApp le 09/12, réponse manuelle sans gabarit, priorité **W** — le même besoin se retrouve sur Instagram (messages trop longs à couper).
 - ✍️ **Fiche C « Qualifier, devis, RDV » remplie** avec Cécile (md + HTML) : double saisie Fotostudio → KPI comme douleur principale, saisie automatique souhaitée + brouillon de réponse, priorité **S** (bloquant) — 2 demandes/semaine.
 - ✍️ **Fiche D « Contrat et acompte » remplie** avec Cécile (md + HTML) : gestion de facture éclatée entre Fotostudio, Excel (suivi, cotisations, charges) et impression papier, priorité **S** (bloquant) — au moins 1 fois/semaine.
+- ✍️ **Fiche E « Séance — préparation, déplacement » remplie** avec Cécile (md + HTML) : check-list matériel (batteries, cartes, optiques, studio/extérieur), point météo, déroulé de séance depuis le questionnaire client, priorité **C** (important) — 1 fois/semaine.
 - ✍️ **Échauffement et fiche A** : date de session renseignée (12/12/2026).
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 11:05 · Fiche E remplie avec Cécile
+
+- `fiche-e.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Séance — préparation, déplacement » — déclencheur : réservation reçue. Préparation : charge des batteries, vérification/vidage des cartes mémoires, préparation appareils et optiques, choix des décors/flashs (studio) ou itinéraire/météo/sac photo (extérieur), déroulé de séance à partir du questionnaire client. Douleurs : ménage du studio, oublis (batterie, cartes). Version minimale : appareils prêts + déroulé pensé. Automatisation souhaitée : génération automatique du déroulé de séance depuis le questionnaire. Fréquence : 1 fois/semaine, sur Mac. Exception : pas de déroulé pour les mariages (reportage). Priorité **C** (important). Date de session : 13/12/2026.
 
 ### 10:56 · Fiche D remplie avec Cécile
 
