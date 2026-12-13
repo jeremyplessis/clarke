@@ -2,13 +2,20 @@
 
 ## Le 13/12/2026
 
-Ajout d'une **contrainte forte** pour la solution : utiliser au maximum des outils **open source et gratuits** 🌱.
+Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : la **fiche B « Demande entrante »** est complétée, l'échauffement et la fiche A reçoivent leur date de session.
 
 - 📐 **AGENTS.md** : nouvelle section « Outils open source et gratuits » — priorité aux solutions libres, auto-hébergeables et sans coût de licence ; un outil payant n'est envisagé qu'en dernier recours, avec justification explicite.
 - 🛠️ **Étude technique** (md + HTML) : nouvelle exigence transverse « open source et gratuit au maximum » commune aux trois pistes, aux côtés de l'agent IA interchangeable.
+- ✍️ **Fiche B « Demande entrante » remplie** avec Cécile (md) : demande reçue par WhatsApp le 09/12, réponse manuelle sans gabarit, priorité **W** — le même besoin se retrouve sur Instagram (messages trop longs à couper).
+- ✍️ **Échauffement et fiche A** : date de session renseignée (12/12/2026).
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 10:41 · Fiche B remplie, dates de session renseignées
+
+- `fiche-b.md` : réponses de Cécile intégrées pour le moment « Demande entrante » — réception d'un message WhatsApp d'une connaissance (09/12/2026), réponse manuelle sans gabarit (douleur : tout rédiger à la main), demande d'un brouillon WhatsApp relisable (version minimale), même besoin sur Instagram avec limite de longueur des messages, priorité **W** (souhaitable). Date de session : 13/12/2026.
+- `echauffement.md` et `fiche-a.md` : date de session renseignée (12/12/2026).
 
 ### 10:31 · Open source et gratuit au maximum
 

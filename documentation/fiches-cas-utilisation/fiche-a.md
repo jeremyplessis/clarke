@@ -2,7 +2,7 @@
 
 > Fiche à remplir avec Cécile — moment du métier « Attirer — réseaux sociaux, vitrine ».
 > Retour à l'[index des fiches](index.md) · [guide d'entretien](../cas-utilisation-entretien.md) · 📖 [glossaire](../glossaire.md)
-> Date de la session : …
+> Date de la session : 12/12/2026
 
 *Amorces : « Comment décides-tu de ce que tu publies ? Raconte-moi la dernière publication, de l'idée au post. »*
 

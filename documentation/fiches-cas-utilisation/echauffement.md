@@ -2,7 +2,7 @@
 
 > Fiche à remplir en **début de première session** avec Cécile.
 > Retour à l'[index des fiches](index.md) · [guide d'entretien](../cas-utilisation-entretien.md) · 📖 [glossaire](../glossaire.md)
-> Date de la session : …
+> Date de la session : 12/12/2026
 
 Réponses notées ci-dessous :
 
