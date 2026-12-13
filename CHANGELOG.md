@@ -2,7 +2,7 @@
 
 ## Le 13/12/2026
 
-Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B, C, D et E** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
+Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B, C, D, E et F** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
 
 - 📐 **AGENTS.md** : nouvelle section « Outils open source et gratuits » — priorité aux solutions libres, auto-hébergeables et sans coût de licence ; un outil payant n'est envisagé qu'en dernier recours, avec justification explicite.
 - 🛠️ **Étude technique** (md + HTML) : nouvelle exigence transverse « open source et gratuit au maximum » commune aux trois pistes, aux côtés de l'agent IA interchangeable.
@@ -10,10 +10,15 @@ Ajout d'une **contrainte forte** pour la solution (open source et gratuit au max
 - ✍️ **Fiche C « Qualifier, devis, RDV » remplie** avec Cécile (md + HTML) : double saisie Fotostudio → KPI comme douleur principale, saisie automatique souhaitée + brouillon de réponse, priorité **S** (bloquant) — 2 demandes/semaine.
 - ✍️ **Fiche D « Contrat et acompte » remplie** avec Cécile (md + HTML) : gestion de facture éclatée entre Fotostudio, Excel (suivi, cotisations, charges) et impression papier, priorité **S** (bloquant) — au moins 1 fois/semaine.
 - ✍️ **Fiche E « Séance — préparation, déplacement » remplie** avec Cécile (md + HTML) : check-list matériel (batteries, cartes, optiques, studio/extérieur), point météo, déroulé de séance depuis le questionnaire client, priorité **C** (important) — 1 fois/semaine.
+- ✍️ **Fiche F « Post-traitement et galerie » remplie** avec Cécile (md + HTML) : workflow Photomechanic → LR → Evoto/Photoshop → Fotostudio (galerie) → mail + diaporama, traitement pénible (20 min à 3h) et copie SD risquée, priorité **C** (important) — 1 fois/semaine.
 - ✍️ **Échauffement et fiche A** : date de session renseignée (12/12/2026).
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 11:15 · Fiche F remplie avec Cécile
+
+- `fiche-f.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Post-traitement et galerie — livraison, choix photos » — déclencheur : date de séance arrivée. Workflow : vidage carte SD, tri Photomechanic (30 min), mail remerciement via skill Claude (10 min), import LR (10 min), traitement (Evoto/Photoshop, 20 min à 3h), export renommage (1 min), création galerie Fotostudio + import + couverture (15 min), mail à Jérémy pour relecture (2 min), diaporama Claude+Canva (20 min), RDV découverte (45 min–2h) ou envoi galerie par mail (5 min). Douleurs : traitement pénible, Evoto ne transmet pas tous les mots-clés à LR, copie SD risquée. Automatisation souhaitée : traitement + création automatique des collections LR. Fréquence : 1 fois/semaine, sur Mac. Exceptions : panne matérielle (disque, carte), problèmes LR. Priorité **C** (important). Date de session : 13/12/2026.
 
 ### 11:05 · Fiche E remplie avec Cécile
 
