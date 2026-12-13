@@ -2,15 +2,20 @@
 
 ## Le 13/12/2026
 
-Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : la **fiche B « Demande entrante »** est complétée, l'échauffement et la fiche A reçoivent leur date de session.
+Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B « Demande entrante »** et **C « Qualifier, devis, RDV »** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.
 
 - 📐 **AGENTS.md** : nouvelle section « Outils open source et gratuits » — priorité aux solutions libres, auto-hébergeables et sans coût de licence ; un outil payant n'est envisagé qu'en dernier recours, avec justification explicite.
 - 🛠️ **Étude technique** (md + HTML) : nouvelle exigence transverse « open source et gratuit au maximum » commune aux trois pistes, aux côtés de l'agent IA interchangeable.
-- ✍️ **Fiche B « Demande entrante » remplie** avec Cécile (md) : demande reçue par WhatsApp le 09/12, réponse manuelle sans gabarit, priorité **W** — le même besoin se retrouve sur Instagram (messages trop longs à couper).
+- ✍️ **Fiche B « Demande entrante » remplie** avec Cécile (md + HTML) : demande reçue par WhatsApp le 09/12, réponse manuelle sans gabarit, priorité **W** — le même besoin se retrouve sur Instagram (messages trop longs à couper).
+- ✍️ **Fiche C « Qualifier, devis, RDV » remplie** avec Cécile (md + HTML) : double saisie Fotostudio → KPI comme douleur principale, saisie automatique souhaitée + brouillon de réponse, priorité **S** (bloquant) — 2 demandes/semaine.
 - ✍️ **Échauffement et fiche A** : date de session renseignée (12/12/2026).
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 10:48 · Fiche C remplie avec Cécile
+
+- `fiche-c.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Qualifier, devis, rendez-vous » — demande reçue via le formulaire du site, notification Gmail mais mail reçu dans Fotostudio, réponse préparée depuis un modèle Fotostudio avec liens (page séance, réservation en ligne, créneau téléphonique), puis saisie manuelle dans l'outil KPI (douleur : la double saisie). Version minimale : saisie automatique dans l'outil de suivi quand la demande arrive par Fotostudio. Automatisation souhaitée : brouillon de réponse automatique en attente de relecture. Fréquence : 2 fois/semaine, sur Mac. Exceptions : mail invisible dans Gmail (arrive seulement dans Fotostudio), mail de réponse non reçu par le prospect. Priorité **S** (bloquant). Date de session : 13/12/2026.
 
 ### 10:41 · Fiche B remplie, dates de session renseignées
 
