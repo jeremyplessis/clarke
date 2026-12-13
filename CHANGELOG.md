@@ -16,6 +16,10 @@ Ajout d'une **contrainte forte** pour la solution (open source et gratuit au max
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
 
+### 11:30 · Relecture et corrections des fiches complétées (échauffement, A–F)
+
+- Fiches B à F (md + HTML) : correction des coquilles et normalisation des noms propres — « Excle » → « Excel », « annulés » → « annulée », « evoto » → « Evoto », « photoshop » → « Photoshop », « whatsapp » → « WhatsApp », « iphone » → « iPhone », « instagram » → « Instagram », « gmail » → « Gmail », « fotostudio » → « Fotostudio », « personalise » → « personnalise », « mots clefs » → « mots-clés », « => » → « ≈ ». Fiche B : reformulation de la fréquence (WhatsApp exceptionnel, Instagram fréquent) et du champ « tout seul » (explicité au lieu de « idem »).
+
 ### 11:15 · Fiche F remplie avec Cécile
 
 - `fiche-f.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Post-traitement et galerie — livraison, choix photos » — déclencheur : date de séance arrivée. Workflow : vidage carte SD, tri Photomechanic (30 min), mail remerciement via skill Claude (10 min), import LR (10 min), traitement (Evoto/Photoshop, 20 min à 3h), export renommage (1 min), création galerie Fotostudio + import + couverture (15 min), mail à Jérémy pour relecture (2 min), diaporama Claude+Canva (20 min), RDV découverte (45 min–2h) ou envoi galerie par mail (5 min). Douleurs : traitement pénible, Evoto ne transmet pas tous les mots-clés à LR, copie SD risquée. Automatisation souhaitée : traitement + création automatique des collections LR. Fréquence : 1 fois/semaine, sur Mac. Exceptions : panne matérielle (disque, carte), problèmes LR. Priorité **C** (important). Date de session : 13/12/2026.
