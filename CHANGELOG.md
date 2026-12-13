@@ -1,5 +1,22 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 13/12/2026
+
+Ajout d'une **contrainte forte** pour la solution : utiliser au maximum des outils **open source et gratuits** 🌱.
+
+- 📐 **AGENTS.md** : nouvelle section « Outils open source et gratuits » — priorité aux solutions libres, auto-hébergeables et sans coût de licence ; un outil payant n'est envisagé qu'en dernier recours, avec justification explicite.
+- 🛠️ **Étude technique** (md + HTML) : nouvelle exigence transverse « open source et gratuit au maximum » commune aux trois pistes, aux côtés de l'agent IA interchangeable.
+
+<details>
+<summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 10:31 · Open source et gratuit au maximum
+
+- AGENTS.md : nouvelle section « Outils open source et gratuits » consignant que la solution retenue doit utiliser au maximum des outils open source et gratuits (composants libres, auto-hébergeables, sans licence payante), un outil payant n'étant envisagé qu'en dernier recours justifié.
+- Étude technique (md + HTML) : ajout d'une seconde exigence transverse 🆓 « open source et gratuit au maximum » commune aux trois pistes (A, B, C), placée après l'exigence « agent IA interchangeable » — briques cœur en logiciels libres (ex. Activepieces, licence MIT), SaaS propriétaires existants conservés mais aucune nouvelle brique payante sans justification, objectif de minimisation du coût annuel récurrent et de maîtrise des outils.
+
+</details>
+
 ## Le 12/12/2026
 
 Une grosse journée de lancement du projet 🚀 : l'état des lieux du système d'information est créé et enrichi au fil des retours de Cécile, l'étude technique compare trois pistes, et le socle documentaire se met en place.

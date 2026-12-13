@@ -74,6 +74,10 @@ La réalisation est **majoritairement confiée à un agent IA Claude Pro** (ou u
 
 L'agent IA chargé de l'automatisation dans la solution retenue doit être **interchangeable** : aucune dépendance à un agent plutôt qu'un autre (Claude, ChatGPT, Gemini, Mistral, modèle local…). Il est branché derrière une interface standard, ses prompts et outils sont documentés et versionnés indépendamment du fournisseur, et changer d'agent ne doit nécessiter qu'un changement de configuration.
 
+## Outils open source et gratuits
+
+La solution retenue doit utiliser **au maximum des outils open source et gratuits** : chaque composant logiciel (hub d'automatisation, base de données, serveur, bibliothèques, etc.) est choisi en priorité parmi les solutions libres, auto-hébergeables et sans coût de licence. Un outil payant n'est envisagé qu'en dernier recours, lorsqu'aucun équivalent open source satisfaisant n'existe, et ce choix doit être justifié explicitement dans l'étude technique.
+
 ## Règles pour l'étude des solutions
 
 Pour chaque solution étudiée, le document d'analyse doit indiquer :

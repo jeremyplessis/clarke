@@ -52,6 +52,14 @@ Les estimations reposent sur des hypothèses explicites, à affiner dans le cahi
 
 </details>
 
+### 🆓 Une exigence commune aux trois pistes : open source et gratuit au maximum
+
+Quelle que soit la piste retenue, **les outils logiciels retenus doivent être au maximum open source et gratuits** 🌱 : hub d'automatisation, base de données, serveur, bibliothèques… Un composant payant n'est envisagé qu'en dernier recours, lorsqu'aucun équivalent libre satisfaisant n'existe, et ce choix doit être justifié explicitement. Concrètement :
+
+- 🧩 les briques cœur (hub, stockage, base de données) s'appuient sur des logiciels **libres, auto-hébergeables et sans coût de licence** (ex. Activepieces, licence MIT, gratuit en auto-hébergé) ;
+- 🔁 les [SaaS](glossaire.md#saas) propriétaires existants (Fotostudio, Metricool, Canva) sont conservés tant qu'ils apportent une valeur irremplaçable, mais aucune nouvelle brique payante n'est ajoutée sans justification ;
+- 📉 cette exigence vise à **minimiser le coût annuel récurrent** et à **garder la maîtrise** des outils (pas de dépendance à un éditeur qui change ses tarifs ou ferme).
+
 ## 🧩 Piste A — Interconnexion des outils existants
 
 ### 💡 Le principe
