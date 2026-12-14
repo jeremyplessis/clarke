@@ -2,13 +2,19 @@
 
 ## Le 14/12/2026
 
-Poursuite des entretiens avec Cécile : les **fiches J « Photographie artistique » et K « Pilotage et KPI »** sont complétées.
+Poursuite des entretiens avec Cécile : les **fiches J, K et L** sont complétées — le recueil des cas d'utilisation est désormais complet (échauffement + A à L) 🎉
 
 - ✍️ **Fiche J « Photographie artistique » remplie** avec Cécile (md + HTML) : ventes d'œuvres par relations humaines sans formalisme (facturation via Fotostudio), comptabilité URSSAF artiste sur vieux fichier Excel mal tenu, veille automatique des expositions souhaitée, priorité **W** (souhaitable).
 - ✍️ **Fiche K « Pilotage et KPI » remplie** avec Cécile (md + HTML) : chiffres éparpillés entre Excel, KPI et Fotostudio, besoin d'un endroit unique pour tout regrouper + alertes sur ce qui ne va pas, priorité **C** (important) — toutes les semaines.
+- ✍️ **Fiche L « Tâches récurrentes et planifiées » remplie** avec Cécile (md + HTML) : planning hebdomadaire sur papier + coche dans Fotostudio + Google Agenda, risque d'oubli de RDV, planning auto souhaité, priorité **C** (important) — tous les jours.
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 11:00 · Fiche L remplie avec Cécile — recueil des cas d'utilisation complet 🎉
+
+- `fiche-l.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Tâches récurrentes et planifiées » — déclencheur : chaque semaine, dressage du planning (séances + communication). Aujourd'hui : agenda papier + coches dans Fotostudio, RDV auto dans Fotostudio ou Google Agenda. Douleur : risque d'oubli de RDV (rattrapé par notification Google Agenda). Version minimale : à creuser. Automatisation souhaitée : planning généré automatiquement. Fréquence : tous les jours, papier puis Mac/iPhone. Exception : RDV ratés. Priorité **C** (important). Date de session : 14/12/2026.
+- **Échauffement + fiches A à L : le recueil est complet.**
 
 ### 10:30 · Fiche K remplie avec Cécile
 
