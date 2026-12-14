@@ -1,5 +1,20 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 15/12/2026
+
+Rédaction du **calendrier d'implémentation v20261215T0011** à destination de l'agent IA constructeur : 17 fonctionnalités (F01–F17) découpées en 4 phases, chacune avec spécification OpenSpec, implémentation, cas de tests et validation Cécile entre chaque. Matrice de dépendances fournie.
+
+- 📅 **Calendrier d'implémentation v20261215T0011** créé (md + HTML) : mode d'emploi OpenSpec (new → apply → tests → validation → archive), 17 fonctionnalités détaillées (spec, tests, dépendances, priorité S/C/W), matrice de dépendances (Mermaid), checklist agent IA.
+
+<details>
+<summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 00:15 · Calendrier d'implémentation v20261215T0011
+
+- `documentation/calendrier-implementation.md` (+ HTML) : calendrier détaillé pour l'agent IA constructeur, établi à partir du cahier des charges v20261214T2353. 4 phases : Phase 1 cœur métier (F01 socle+BDD, F02 clients, F03 demandes, F04 factures+écritures auto, F05 compta URSSAF, F06 KPI), Phase 2 hub+IA (F07 Activepieces+MCP, F08 agent IA interchangeable, F09 flow demande auto, F10 flow facture auto, F11 dashboard, F12 œuvres), Phase 3 tâches planifiées (F13 planning hebdo, F14 alertes RDV, F15 relance 1 an, F16 récap KPI + rappel chèque), Phase 4 rodage (F17 recette globale). Chaque fonctionnalité : spec OpenSpec, implémentation, cas de tests, validation Cécile, archivage. Matrice de dépendances Mermaid + checklist agent IA.
+
+</details>
+
 ## Le 14/12/2026
 
 Poursuite des entretiens avec Cécile : les **fiches J, K et L** sont complétées, les **questions transverses** sont remplies — le recueil des cas d'utilisation est terminé 🎉. Le **cahier des charges** est rédigé (version `20261214T2353`) sur la base de la piste C recommandée par l'étude technique.
