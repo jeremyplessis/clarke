@@ -2,12 +2,17 @@
 
 ## Le 14/12/2026
 
-Poursuite des entretiens avec Cécile : la **fiche J « Photographie artistique »** est complétée.
+Poursuite des entretiens avec Cécile : les **fiches J « Photographie artistique » et K « Pilotage et KPI »** sont complétées.
 
 - ✍️ **Fiche J « Photographie artistique » remplie** avec Cécile (md + HTML) : ventes d'œuvres par relations humaines sans formalisme (facturation via Fotostudio), comptabilité URSSAF artiste sur vieux fichier Excel mal tenu, veille automatique des expositions souhaitée, priorité **W** (souhaitable).
+- ✍️ **Fiche K « Pilotage et KPI » remplie** avec Cécile (md + HTML) : chiffres éparpillés entre Excel, KPI et Fotostudio, besoin d'un endroit unique pour tout regrouper + alertes sur ce qui ne va pas, priorité **C** (important) — toutes les semaines.
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 10:30 · Fiche K remplie avec Cécile
+
+- `fiche-k.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Pilotage et KPI » — déclencheur : besoin de connaître le CA ou de comparer avec l'année précédente. Aujourd'hui : consultation du fichier Excel de suivi + outil KPI (+ Fotostudio parfois). Douleur : chiffres éparpillés dans plusieurs outils, ne sait pas quoi regarder. Version minimale : un endroit qui regroupe tous les chiffres. Automatisation souhaitée : alerte sur ce qui ne va pas + conseils d'amélioration. Fréquence : toutes les semaines, sur Mac. Exception : chiffres incohérents = stress. Priorité **C** (important). Date de session : 14/12/2026.
 
 ### 10:00 · Fiche J remplie avec Cécile
 

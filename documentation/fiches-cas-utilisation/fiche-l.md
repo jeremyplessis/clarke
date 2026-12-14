@@ -2,7 +2,7 @@
 
 > Fiche à remplir avec Cécile — moment du métier « Tâches récurrentes et planifiées ».
 > Retour à l'[index des fiches](index.md) · [guide d'entretien](../cas-utilisation-entretien.md) · 📖 [glossaire](../glossaire.md)
-> Date de la session : …
+> Date de la session : 14/12/2026
 
 *Amorces : « Qu'est-ce que tu refais chaque semaine / chaque mois sans réfléchir ? Qu'est-ce que tu oublies régulièrement ? »*
 
