@@ -10,6 +10,10 @@ Rédaction du **calendrier d'implémentation v20261215T0011** à destination de 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
 
+### 00:45 · Règles de workflow git affinées (validation des propositions)
+
+- AGENTS.md : corrections — branche créée depuis `develop` (pas `main`), nommage `feat/FXX-nom`/`fix/`/`docs/`, tests = unitaires + recette Cécile, merge develop + push + suppression de la branche, publication sur `main` (pas `master`) avec tag annoté `vAAAAMMJJTHHMM` et entrée CHANGELOG titrée du numéro de version. Revue de code par Jérémy retirée du workflow (validation utilisateur).
+
 ### 00:30 · Règles de workflow git et de publication de version
 
 - AGENTS.md : remplacement de l'ancienne section « Gestion des branches » (branche main unique) par deux nouvelles sections — **Règles d'implémentation** (branche dédiée depuis main + merge develop, travail dans la branche, commit+push après tests, merge sur develop+push) et **Règles de publication d'une version** (numéro AAAAMMJJTHHMM, regroupement entrées CHANGELOG sous ce numéro, commit sur develop, merge develop→master+push, tag version sur master).

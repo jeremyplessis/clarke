@@ -56,18 +56,18 @@ La solution doit permettre de **confier des tâches planifiées au système** : 
 
 ### Règles d'implémentation
 
-1. **Création d'une branche dédiée** depuis `main` + merge de `develop` dans cette branche.
+1. **Création d'une branche dédiée nommée** (`feat/FXX-nom`, `fix/…`, `docs/…`) **depuis `develop`**.
 2. **Travail dans la branche** dédiée (jamais directement sur `main` ni `develop`).
-3. Une fois le travail **testé** : commit + push (si applicable).
-4. **Merge sur `develop`** + push (si applicable).
+3. Une fois le travail **testé** (tests unitaires OK + recette validée par Cécile) : commit + push.
+4. **Merge sur `develop`** + push + **suppression de la branche**.
 
 ### Règles de publication d'une version
 
 1. **Numéro de version** : `AAAAMMJJTHHMM` (ex. : `20261215T0026`).
-2. **Regroupement des entrées CHANGELOG** sous ce numéro de version.
+2. **Regroupement des entrées CHANGELOG** du jour sous une entrée titrée `vAAAAMMJJTHHMM`.
 3. **Commit sur `develop`**.
-4. **Merge `develop` → `master`** + push (si applicable).
-5. **Tag de version** sur `master`.
+4. **Merge `develop` → `main`** + push.
+5. **Tag annoté `vAAAAMMJJTHHMM`** sur `main`, avec un message récapitulatif.
 
 ## Style de rédaction des documents
 
