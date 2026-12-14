@@ -52,9 +52,22 @@ La solution doit permettre de **confier des tâches planifiées au système** : 
 - Tous les fichiers de documentation, **y compris `CHANGELOG.md`**, sont écrits en **markdown**, **à l'exception du présent fichier AGENTS.md**.
 - Chaque fichier markdown est **doublé d'une version HTML** respectant la charte graphique décrite dans le fichier `Charte Graphique Cécile Plessis.pdf`.
 
-## Gestion des branches
+## Gestion des branches et workflow git
 
-Ce projet ne contient qu'une branche `main`. **Il n'y a pas besoin de créer d'autres branches** pour le moment.
+### Règles d'implémentation
+
+1. **Création d'une branche dédiée** depuis `main` + merge de `develop` dans cette branche.
+2. **Travail dans la branche** dédiée (jamais directement sur `main` ni `develop`).
+3. Une fois le travail **testé** : commit + push (si applicable).
+4. **Merge sur `develop`** + push (si applicable).
+
+### Règles de publication d'une version
+
+1. **Numéro de version** : `AAAAMMJJTHHMM` (ex. : `20261215T0026`).
+2. **Regroupement des entrées CHANGELOG** sous ce numéro de version.
+3. **Commit sur `develop`**.
+4. **Merge `develop` → `master`** + push (si applicable).
+5. **Tag de version** sur `master`.
 
 ## Style de rédaction des documents
 

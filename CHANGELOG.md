@@ -5,9 +5,14 @@
 Rédaction du **calendrier d'implémentation v20261215T0011** à destination de l'agent IA constructeur : 17 fonctionnalités (F01–F17) découpées en 4 phases, chacune avec spécification OpenSpec, implémentation, cas de tests et validation Cécile entre chaque. Matrice de dépendances fournie.
 
 - 📅 **Calendrier d'implémentation v20261215T0011** créé (md + HTML) : mode d'emploi OpenSpec (new → apply → tests → validation → archive), 17 fonctionnalités détaillées (spec, tests, dépendances, priorité S/C/W), matrice de dépendances (Mermaid), checklist agent IA.
+- 📐 **AGENTS.md** : nouvelles règles de workflow git — implémentation (branche dédiée depuis main + merge develop, travail dans la branche, commit+push après tests, merge sur develop) et publication de version (numéro AAAAMMJJTHHMM, regroupement CHANGELOG, commit develop, merge develop→master, tag sur master).
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 00:30 · Règles de workflow git et de publication de version
+
+- AGENTS.md : remplacement de l'ancienne section « Gestion des branches » (branche main unique) par deux nouvelles sections — **Règles d'implémentation** (branche dédiée depuis main + merge develop, travail dans la branche, commit+push après tests, merge sur develop+push) et **Règles de publication d'une version** (numéro AAAAMMJJTHHMM, regroupement entrées CHANGELOG sous ce numéro, commit sur develop, merge develop→master+push, tag version sur master).
 
 ### 00:15 · Calendrier d'implémentation v20261215T0011
 
