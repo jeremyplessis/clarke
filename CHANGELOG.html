@@ -143,8 +143,9 @@
 
   <article class="entree">
     <h2><span class="pastille"></span>Le 14/12/2026</h2>
-    <p class="resume">Poursuite des entretiens avec Cécile : les <strong>fiches J, K et L</strong> sont complétées — le recueil des cas d'utilisation est désormais complet (échauffement + A à L) 🎉</p>
+    <p class="resume">Poursuite des entretiens avec Cécile : les <strong>fiches J, K et L</strong> sont complétées, les <strong>questions transverses</strong> sont remplies — le recueil est terminé 🎉. Le <strong>cahier des charges v20261214T2353</strong> est rédigé sur la base de la piste C.</p>
     <ul class="resume">
+      <li>📋 <strong>Cahier des charges v20261214T2353</strong> créé (md + HTML) : architecture piste C (cœur métier + Fotostudio + hub Activepieces + agent IA interchangeable), spécifications fonctionnelles issues des fiches A–L, planning 4 phases sur 5 à 8 mois, budget ≈ 250–950 € / ≈ 750–1 400 €/an.</li>
       <li>✍️ <strong>Fiche J « Photographie artistique » remplie</strong> avec Cécile (md + HTML) : ventes d'œuvres par relations humaines sans formalisme (facturation via Fotostudio), comptabilité URSSAF artiste sur vieux fichier Excel mal tenu, veille automatique des expositions souhaitée, priorité <strong>W</strong> (souhaitable).</li>
       <li>✍️ <strong>Fiche K « Pilotage et KPI » remplie</strong> avec Cécile (md + HTML) : chiffres éparpillés entre Excel, KPI et Fotostudio, besoin d'un endroit unique pour tout regrouper + alertes sur ce qui ne va pas, priorité <strong>C</strong> (important) — toutes les semaines.</li>
       <li>✍️ <strong>Fiche L « Tâches récurrentes et planifiées » remplie</strong> avec Cécile (md + HTML) : planning hebdomadaire sur papier + coche dans Fotostudio + Google Agenda, risque d'oubli de RDV, planning auto souhaité, priorité <strong>C</strong> (important) — tous les jours.</li>
@@ -152,6 +153,11 @@
     </ul>
     <details>
       <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+      <h3>⏱️ 23:55 · Cahier des charges v20261214T2353 rédigé</h3>
+      <ul>
+        <li><code>documentation/cahier-des-charges.md</code> (+ HTML) : cahier des charges complet de la refonte du SI, versionné <code>20261214T2353</code>, retenant la <strong>piste C (architecture mixte)</strong> — cœur métier sur mesure (compta, charges, KPI, demandes) + Fotostudio conservé + site WordPress + hub Activepieces (libre MIT) + agent IA interchangeable (MCP / API OpenAI). Contenu : contexte, architecture, exigences transverses, spécifications fonctionnelles issues des fiches A–L avec priorités S/C/W, planning 4 phases (5 à 8 mois), budget (≈ 250–950 € de réalisation, ≈ 750–1 400 €/an), risques. Prochaine étape : validation par Cécile puis démarrage Phase 1.</li>
+      </ul>
+
       <h3>⏱️ 12:00 · Affinage qualité 10/10 — recoupements, chiffres concrets, précisions</h3>
       <ul>
         <li><code>index.md</code> (+ HTML) : nouvelle section « Recoupements transversaux » listant les douleurs qui reviennent dans plusieurs fiches (double saisie Fotostudio→Excel en C/D/K, comptabilité manuelle en D/H/J, factures manuelles en D/G, oublis en E/I/L, chiffres éparpillés en K) — une seule solution pourrait les couvrir.</li>

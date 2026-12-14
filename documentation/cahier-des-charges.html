@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cahier des charges v20261214T2353 — Cécile Plessis Photographe</title>
+<meta name="description" content="Cahier des charges de la refonte du système d'information — piste C (architecture mixte). Version 20261214T2353.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --jaune:#ECD981; --bleu:#C1D3CE; --vert-clair:#D1CF95; --vert:#879675; --beige:#F4F2ED; --sapin:#353F38; --blanc:#FFF; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+  body { margin:0; font-family:"Roundo","Red Hat Display","Segoe UI",sans-serif; color:var(--sapin); background-color:var(--beige); background-image:linear-gradient(rgba(53,63,56,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(53,63,56,.05) 1px,transparent 1px); background-size:24px 24px; line-height:1.65; }
+  h1,h2,h3 { font-family:"Laviossa","Recoleta","Red Hat Display",Georgia,serif; line-height:1.25; }
+  .wrap { width:85%; margin:0 auto; padding:2rem 1.5rem 4rem; }
+  header.hero { background:var(--sapin); color:var(--blanc); border-radius:1.25rem; padding:2.5rem; margin-top:2rem; }
+  header.hero .sur-titre { text-transform:uppercase; letter-spacing:.25em; font-size:.8rem; color:var(--jaune); margin:0 0 .75rem; }
+  header.hero h1 { margin:0 0 .75rem; font-size:clamp(1.7rem,4vw,2.4rem); }
+  header.hero .version { display:inline-block; margin-top:1rem; padding:.35rem 1rem; border-radius:999px; background:rgba(255,255,255,.1); font-family:monospace; font-size:.95rem; color:var(--jaune); }
+  header.hero p { margin:.5rem 0 0; color:var(--bleu); }
+  header.hero a { color:var(--jaune); }
+  section { background:var(--blanc); border-radius:1.25rem; padding:2rem 2.5rem; margin-top:2rem; box-shadow:0 1px 3px rgba(53,63,56,.08); }
+  h2 { font-size:1.5rem; margin:0 0 1rem; padding-bottom:.5rem; border-bottom:3px solid var(--vert-clair); }
+  h3 { font-size:1.15rem; margin:1.5rem 0 .5rem; color:var(--vert); }
+  table { width:100%; border-collapse:collapse; font-size:.93rem; margin:1rem 0; }
+  th { text-align:left; text-transform:uppercase; letter-spacing:.06em; font-size:.75rem; color:var(--blanc); background:var(--vert); padding:.6rem .85rem; }
+  td { padding:.6rem .85rem; border-bottom:1px solid var(--bleu); vertical-align:top; }
+  tr:nth-child(even) td { background:var(--beige); }
+  a { color:var(--vert); text-underline-offset:3px; } a:hover { color:var(--sapin); }
+  code { background:var(--beige); border-radius:.35rem; padding:.1rem .4rem; font-size:.9em; }
+  blockquote { background:var(--beige); border-left:4px solid var(--jaune); padding:1rem 1.5rem; border-radius:0 .75rem .75rem 0; margin:1rem 0; font-style:italic; }
+  ul,ol { padding-left:1.3rem; } li { margin:.4rem 0; }
+  details { background:var(--beige); border:1px solid var(--bleu); border-radius:.9rem; padding:.9rem 1.4rem; margin:1rem 0; }
+  details summary { cursor:pointer; font-weight:700; color:var(--vert); }
+  details summary:hover { color:var(--sapin); }
+  .mermaid { background:var(--beige); border-radius:.75rem; padding:1rem; overflow-x:auto; }
+  footer { text-align:center; margin-top:3rem; font-size:.85rem; color:var(--vert); }
+  footer .sep { color:var(--jaune); margin:0 .5rem; }
+  @media (max-width:40rem){ header.hero,section{padding:1.5rem 1.25rem;} td,th{padding:.45rem .55rem;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="sur-titre">Projet de refonte du SI</p>
+    <h1>📋 Cahier des charges — Refonte du système d'information</h1>
+    <span class="version">Version : 20261214T2353</span>
+    <p>Élaboré à partir de l'état des lieux, de l'étude technique et du recueil des cas d'utilisation (échauffement + fiches A à L). Piste retenue : <strong>C — architecture mixte</strong> 🌿</p>
+    <p>📖 <a href="glossaire.html">Glossaire</a> · <a href="etat-des-lieux.html">État des lieux</a> · <a href="etude-technique.html">Étude technique</a> · <a href="fiches-cas-utilisation/index.html">Cas d'utilisation</a></p>
+  </header>
+
+  <section>
+    <h2>🎯 Résumé exécutif</h2>
+    <p>Cécile Plessis Photographe exerce en micro-entreprise à Cahors, sur deux activités (photographie sociale et artistique), avec un écosystème 100 % Apple. Son système d'information actuel disperse les données entre une douzaine d'outils non reliés, ce qui cause ressaisies, oublis et absence de vision d'ensemble.</p>
+    <p>Le présent cahier des charges retient la <strong>piste C — architecture mixte</strong> recommandée par l'étude technique :</p>
+    <ul>
+      <li>🏢 un <strong>cœur métier sur mesure</strong> (compta, charges, KPI, demandes) développé à partir du socle KPI existant ;</li>
+      <li>📋 <strong>Fotostudio conservé</strong> pour les réservations, contrats, facturation et galeries ;</li>
+      <li>🌐 <strong>site WordPress conservé</strong> comme vitrine ;</li>
+      <li>🤖 un <strong>hub d'automatisation</strong> (Activepieces, libre et gratuit) + un <strong>agent IA interchangeable</strong> pour relier le tout.</li>
+    </ul>
+    <p><strong>Planning :</strong> 5 à 8 mois à temps partiel, livrable par étapes. <strong>Coût de réalisation :</strong> ≈ 250 à 950 € de dépense réelle. <strong>Coût annuel :</strong> ≈ 750 à 1 400 €/an.</p>
+  </section>
+
+  <section>
+    <h2>🧭 Contexte et objectifs</h2>
+    <h3>L'entreprise</h3>
+    <table>
+      <tr><th>Élément</th><th>Détail</th></tr>
+      <tr><td>Entreprise</td><td>Cécile Plessis Photographe — micro-entreprise, Cahors (Lot)</td></tr>
+      <tr><td>Activités</td><td>Photographie sociale (naissance, famille, mariage, identité) + artistique (expos, ventes d'œuvres)</td></tr>
+      <tr><td>Vitrine</td><td><a href="https://cecileplessis.com">cecileplessis.com</a> — WordPress chez OVH (mutualisé), Thrive Architect</td></tr>
+      <tr><td>Écosystème</td><td>Mac Studio M2 + iPhone 16 Pro — 100 % Apple</td></tr>
+      <tr><td>Saisonnalité</td><td>Fort en été, creux en janvier–février–mars</td></tr>
+    </table>
+    <h3>Objectifs</h3>
+    <ol>
+      <li>Supprimer la double saisie là où elle coûte le plus (compta, charges, suivi des demandes) — fiches C, D, H, J, K.</li>
+      <li>Donner une vision d'ensemble (KPI consolidés) — fiche K.</li>
+      <li>Automatiser les tâches récurrentes (mails, relances, planning) — fiches I, L.</li>
+      <li>Conserver ce qui marche (Fotostudio, site, Metricool).</li>
+      <li>Rester sobre : open source au maximum, agent IA interchangeable, compatible Apple.</li>
+    </ol>
+    <blockquote>🚫 <strong>Anti-but</strong> : « Qu'est-ce qui ferait dire que l'outil est raté, même s'il fonctionne ? » → <strong>Qu'il fasse perdre du temps.</strong></blockquote>
+  </section>
+
+  <section>
+    <h2>🏗️ Architecture retenue — Piste C (mixte)</h2>
+    <div class="mermaid">
+      flowchart TB
+        site["🌐 Site WordPress"] --> ap(("⚙️ Activepieces + Agent IA"))
+        foto["📋 Fotostudio"] <--> ap
+        ap <--> coeur["🏢 Cœur métier<br/>compta · charges · KPI · demandes"]
+        metr["🗓️ Metricool"] --> ap
+    </div>
+    <h3>Les trois briques</h3>
+    <table>
+      <tr><th>Brique</th><th>Rôle</th><th>Technologie</th><th>Licence / coût</th></tr>
+      <tr><td>🏢 Cœur métier</td><td>Compta, charges, KPI, demandes — source de vérité pour ces données</td><td>Python 3.13 / SQLite (socle KPI existant)</td><td>Libre, 0 €</td></tr>
+      <tr><td>🤖 Hub + agent IA</td><td>Orchestration des flux, tâches planifiées, agent IA interchangeable</td><td>Activepieces auto-hébergé + agent via MCP / API OpenAI</td><td>Activepieces MIT 0 € — IA : ~15–22 €/mois + API ~1–70 €/an</td></tr>
+      <tr><td>📋 Fotostudio + site</td><td>Réservations, contrats, facturation, galeries, vitrine</td><td>SaaS existants, connecteurs MCP</td><td>Fotostudio 29 €/mois</td></tr>
+    </table>
+    <h3>Hébergement</h3>
+    <ul>
+      <li>Cœur métier + hub sur <strong>serveur distinct</strong> : VPS (~8 €/mois) ou serveur dédié à domicile sous Linux.</li>
+      <li>Site WordPress inchangé sur OVH mutualisé.</li>
+      <li>Sauvegardes automatiques de la base SQLite et des configs du hub.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>⚙️ Exigences transverses</h2>
+    <table>
+      <tr><th>Exigence</th><th>Détail</th><th>Source</th></tr>
+      <tr><td>🍎 100 % Apple</td><td>Interface utilisable sur Mac et iPhone, aucune dépendance Windows</td><td>AGENTS.md, état des lieux</td></tr>
+      <tr><td>🔄 Agent IA interchangeable</td><td>Interface standard (MCP / API OpenAI), prompts versionnés, changement = config</td><td>AGENTS.md, étude technique</td></tr>
+      <tr><td>🆓 Open source au maximum</td><td>Briques cœur libres (Activepieces MIT, SQLite, Python), aucun nouveau SaaS payant sans justification</td><td>AGENTS.md</td></tr>
+      <tr><td>⏰ Tâches planifiées</td><td>Mails, relances, planning confiés au hub</td><td>AGENTS.md, fiche L</td></tr>
+      <tr><td>🔔 Notifications</td><td>Dans l'appli + récap hebdo + alerte iPhone RDV &lt; 1h et relance en retard</td><td>Questions transverses</td></tr>
+      <tr><td>💾 Données</td><td>Tout conserver indéfiniment</td><td>Questions transverses</td></tr>
+      <tr><td>🔒 RGPD</td><td>Données sécurisées, droit à l'effacement</td><td>Migration C→B</td></tr>
+      <tr><td>🔍 SEO</td><td>Référencement naturel du site maintenu à jour</td><td>État des lieux</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>📐 Spécifications fonctionnelles</h2>
+    <p>Chaque domaine reprend les enseignements des <a href="fiches-cas-utilisation/index.html">fiches A à L</a>. Priorités exprimées par Cécile : <strong>S</strong> = bloquant, <strong>C</strong> = important, <strong>W</strong> = souhaitable.</p>
+
+    <h3>1. Cœur métier — Comptabilité, charges, déclarations (fiches D, H, J)</h3>
+    <table>
+      <tr><th>Besoin</th><th>Détail</th><th>Priorité</th></tr>
+      <tr><td>Supprimer la chaîne manuelle facture → Excel → comptes</td><td>Paiement reçu → facture réglée dans Fotostudio + écritures compta auto + calcul des charges</td><td><strong>S</strong></td></tr>
+      <tr><td>Calcul auto du montant URSSAF trimestriel</td><td>Depuis les écritures, sans recalcul manuel</td><td><strong>C</strong></td></tr>
+      <tr><td>Fiabiliser la compta artiste</td><td>Remplacer le vieux Excel par la base unique du cœur</td><td><strong>W</strong></td></tr>
+      <tr><td>Déclaration URSSAF</td><td>Pré-remplissage ou alerte + montant calculé</td><td><strong>C</strong></td></tr>
+    </table>
+
+    <h3>2. Cœur métier — KPI et pilotage (fiche K)</h3>
+    <table>
+      <tr><th>Besoin</th><th>Détail</th><th>Priorité</th></tr>
+      <tr><td>Un seul endroit pour tous les chiffres</td><td>CA mois vs année précédente, demandes, conversion — sans ressaisie</td><td><strong>C</strong></td></tr>
+      <tr><td>Alertes intelligentes</td><td>« Ce qui ne va pas » + conseils dans le récap hebdo</td><td><strong>C</strong></td></tr>
+    </table>
+
+    <h3>3. Cœur métier — Suivi des demandes (fiche C)</h3>
+    <table>
+      <tr><th>Besoin</th><th>Détail</th><th>Priorité</th></tr>
+      <tr><td>Saisie auto dans le suivi</td><td>Dès l'arrivée dans Fotostudio, sans double saisie</td><td><strong>S</strong></td></tr>
+      <tr><td>Brouillon de réponse auto</td><td>Depuis un modèle, prêt à relire et envoyer</td><td><strong>S</strong></td></tr>
+    </table>
+
+    <h3>4. Hub + agent IA — Flux automatisés (fiches A, B, C, F, G, I)</h3>
+    <table>
+      <tr><th>Flux</th><th>Action automatique</th><th>Priorité</th></tr>
+      <tr><td>Demande site → Fotostudio → KPI</td><td>Rattacher au dossier + saisir dans le suivi + brouillon de réponse</td><td><strong>S</strong></td></tr>
+      <tr><td>Publication réseaux sociaux</td><td>Visuel (gabarits) + programmation via Metricool ; Instagram manuel (API restreintes)</td><td><strong>S</strong> (A)</td></tr>
+      <tr><td>Réponse demande (WhatsApp/Insta)</td><td>Brouillon de réponse dans l'app de messagerie</td><td><strong>W</strong></td></tr>
+      <tr><td>Post-traitement</td><td>Tri, import LR, galerie Fotostudio, mail client</td><td><strong>C</strong></td></tr>
+      <tr><td>Facture de solde</td><td>Création auto dans Fotostudio au mail de rappel</td><td><strong>W</strong></td></tr>
+      <tr><td>Relance fidélisation (1 an bébé)</td><td>Mail programmé personnalisé envoyé auto</td><td><strong>W</strong></td></tr>
+    </table>
+
+    <h3>5. Tâches planifiées (fiche L)</h3>
+    <table>
+      <tr><th>Besoin</th><th>Détail</th><th>Priorité</th></tr>
+      <tr><td>Planning hebdo auto</td><td>Depuis les RDV Fotostudio + tâches récurrentes</td><td><strong>C</strong></td></tr>
+      <tr><td>Alertes RDV</td><td>Notification iPhone &lt; 1h avant</td><td><strong>C</strong></td></tr>
+      <tr><td>Rappel chèque</td><td>Alerte paiement chèque non déposé</td><td><strong>S</strong> (D)</td></tr>
+    </table>
+
+    <h3>6. Fotostudio, site, photo artistique</h3>
+    <ul>
+      <li>📋 <strong>Fotostudio conservé</strong> — hub connecté via MCP (CSV/webhooks en secours).</li>
+      <li>🌐 <strong>Site WordPress conservé</strong> — vitrine + connecteur MCP + SEO maintenu.</li>
+      <li>🎨 <strong>Photo artistique</strong> (fiche J, W) — ventes tracées dans le cœur, veille auto des expositions.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🗓️ Planning de réalisation</h2>
+    <p>Rythme : temps partiel, 1 à 2 jours/semaine de guidage par Cécile, développement par un agent IA (Claude Pro ou supérieur), appui de Jérémy.</p>
+    <table>
+      <tr><th>Phase</th><th>Contenu</th><th>Durée</th><th>Cumul</th></tr>
+      <tr><td><strong>Phase 1 — Cœur métier</strong></td><td>Socle sécurisé, compta &amp; charges, KPI &amp; demandes</td><td>10 semaines</td><td>~2,5 mois</td></tr>
+      <tr><td><strong>Phase 2 — Hub + IA</strong></td><td>Activepieces déployé, agent IA branché, flux demande et facture auto</td><td>10 semaines</td><td>~5 mois</td></tr>
+      <tr><td><strong>Phase 3 — Tâches planifiées</strong></td><td>Planning auto, relances, brouillons de réponses</td><td>6 semaines</td><td>~6,5 mois</td></tr>
+      <tr><td><strong>Phase 4 — Rodage</strong></td><td>Tests, ajustements, recette avec Cécile</td><td>4 semaines</td><td><strong>~7,5 mois</strong></td></tr>
+    </table>
+    <p>Marge d'incertitude : ±30 %. Scénarios : rapide 5 mois, nominal 7–8 mois, prudent 9 mois.</p>
+  </section>
+
+  <section>
+    <h2>💶 Budget</h2>
+    <h3>Coût de réalisation (dépense réelle)</h3>
+    <table>
+      <tr><th>Poste</th><th>Estimation</th></tr>
+      <tr><td>🤖 Abonnement agent IA (Claude Pro ~21 €/mois × 8 mois)</td><td>≈ 170 – 800 €</td></tr>
+      <tr><td>☁️ Infrastructure (VPS + domaine)</td><td>≈ 100 – 150 €</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>≈ 250 – 950 €</strong></td></tr>
+    </table>
+    <h3>Temps humain de guidage (valorisé, pas une dépense)</h3>
+    <p>Cécile + Jérémy : ≈ 100 à 150 h, ≈ 5 000 à 7 500 € à 50 €/h.</p>
+    <h3>Coût annuel en exploitation</h3>
+    <table>
+      <tr><th>Poste</th><th>€/an</th></tr>
+      <tr><td>Fotostudio</td><td>348 €</td></tr>
+      <tr><td>Metricool (gratuit 1 marque)</td><td>0 – 250 €</td></tr>
+      <tr><td>Canva</td><td>~120 €</td></tr>
+      <tr><td>Claude Pro (chat)</td><td>~252 €</td></tr>
+      <tr><td>API IA agent (modèle léger)</td><td>≈ 20 – 50 €</td></tr>
+      <tr><td>Activepieces (MIT)</td><td>0 €</td></tr>
+      <tr><td>Hébergement cœur + hub (VPS)</td><td>~100 €</td></tr>
+      <tr><td>Domaine</td><td>~15 €</td></tr>
+      <tr><td><strong>Total annuel</strong></td><td><strong>≈ 750 – 1 400 €/an</strong></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>⚠️ Risques</h2>
+    <table>
+      <tr><th>Risque</th><th>Niveau</th><th>Mitigation</th></tr>
+      <tr><td>🔌 Connecteurs MCP à maintenir</td><td>🟡 Moyen</td><td>Exports CSV / webhooks en secours</td></tr>
+      <tr><td>🔄 Cohérence cœur ↔ Fotostudio</td><td>🟡 Moyen</td><td>Cœur = source de vérité compta/KPI ; Fotostudio = RDV/factures</td></tr>
+      <tr><td>📉 Sous-estimation du périmètre</td><td>🟡 Moyen</td><td>Livraison par phases avec validation</td></tr>
+      <tr><td>🧑‍💻 Disponibilité de Cécile</td><td>🟢 Faible</td><td>Rythme temps partiel intégré</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>🔗 Documents de référence</h2>
+    <ul>
+      <li><a href="etat-des-lieux.html">État des lieux du SI</a></li>
+      <li><a href="etude-technique.html">Étude technique</a></li>
+      <li><a href="fiches-cas-utilisation/index.html">Recueil des cas d'utilisation</a></li>
+      <li><a href="migration-c-vers-b.html">Migration C vers B</a></li>
+      <li><a href="glossaire.html">Glossaire</a></li>
+    </ul>
+  </section>
+
+  <footer><span>Projet Cécile Plessis Photographe</span><span class="sep">•</span><span>Cahier des charges v20261214T2353</span><span class="sep">•</span><span>14/12/2026</span></footer>
+</div>
+</body>
+</html>

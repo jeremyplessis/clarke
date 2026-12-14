@@ -2,7 +2,9 @@
 
 ## Le 14/12/2026
 
-Poursuite des entretiens avec Cécile : les **fiches J, K et L** sont complétées — le recueil des cas d'utilisation est désormais complet (échauffement + A à L) 🎉
+Poursuite des entretiens avec Cécile : les **fiches J, K et L** sont complétées, les **questions transverses** sont remplies — le recueil des cas d'utilisation est terminé 🎉. Le **cahier des charges** est rédigé (version `20261214T2353`) sur la base de la piste C recommandée par l'étude technique.
+
+- 📋 **Cahier des charges v20261214T2353** créé (md + HTML) : architecture piste C (cœur métier sur mesure + Fotostudio conservé + hub Activepieces + agent IA interchangeable), spécifications fonctionnelles issues des fiches A–L, planning en 4 phases sur 5 à 8 mois, budget ≈ 250–950 € de réalisation et ≈ 750–1 400 €/an d'exploitation.
 
 - ✍️ **Fiche J « Photographie artistique » remplie** avec Cécile (md + HTML) : ventes d'œuvres par relations humaines sans formalisme (facturation via Fotostudio), comptabilité URSSAF artiste sur vieux fichier Excel mal tenu, veille automatique des expositions souhaitée, priorité **W** (souhaitable).
 - ✍️ **Fiche K « Pilotage et KPI » remplie** avec Cécile (md + HTML) : chiffres éparpillés entre Excel, KPI et Fotostudio, besoin d'un endroit unique pour tout regrouper + alertes sur ce qui ne va pas, priorité **C** (important) — toutes les semaines.
@@ -11,6 +13,10 @@ Poursuite des entretiens avec Cécile : les **fiches J, K et L** sont complété
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 23:55 · Cahier des charges v20261214T2353 rédigé
+
+- `documentation/cahier-des-charges.md` (+ HTML) : cahier des charges complet de la refonte du SI, versionné `20261214T2353`, retenant la **piste C (architecture mixte)** — cœur métier sur mesure (compta, charges, KPI, demandes, socle KPI existant) + Fotostudio conservé + site WordPress conservé + hub Activepieces (libre, MIT) + agent IA interchangeable (MCP / API OpenAI). Contenu : contexte, architecture, exigences transverses (Apple, open source, tâches planifiées, RGPD, SEO, notifications), spécifications fonctionnelles détaillées par domaine issues des fiches A–L avec priorités S/C/W, planning en 4 phases (cœur métier → hub+IA → tâches planifiées → rodage, 5 à 8 mois à temps partiel), budget (≈ 250–950 € de dépense réelle, ≈ 750–1 400 €/an), risques et mitigations. Prochaine étape : validation par Cécile puis démarrage Phase 1.
 
 ### 12:00 · Affinage qualité 10/10 — recoupements, chiffres concrets, précisions
 
