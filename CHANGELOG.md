@@ -1,5 +1,20 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 14/12/2026
+
+Poursuite des entretiens avec Cécile : la **fiche J « Photographie artistique »** est complétée.
+
+- ✍️ **Fiche J « Photographie artistique » remplie** avec Cécile (md + HTML) : ventes d'œuvres par relations humaines sans formalisme (facturation via Fotostudio), comptabilité URSSAF artiste sur vieux fichier Excel mal tenu, veille automatique des expositions souhaitée, priorité **W** (souhaitable).
+
+<details>
+<summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 10:00 · Fiche J remplie avec Cécile
+
+- `fiche-j.md` (+ HTML) : réponses de Cécile intégrées pour le moment « Photographie artistique — collections, expositions, ventes d'œuvres » — déclencheur : exposition via connaissances (candidatures infructueuses), vente d'œuvre au vernissage ou via galerie. Aujourd'hui : relaciones humaines, pas d'outil, seule la facturation passe par Fotostudio. Douleur : comptabilité URSSAF artiste sur un vieux fichier Excel mal tenu. Version minimale : un outil de comptabilité fiable. Automatisation souhaitée : veille automatique des opportunités d'expo avec envoi de candidatures. Fréquence : aucun rythme particulier, sur Mac. Exception : mauvaise gestion de la comptabilité. Priorité **W** (souhaitable). Date de session : 14/12/2026.
+
+</details>
+
 ## Le 13/12/2026
 
 Ajout d'une **contrainte forte** pour la solution (open source et gratuit au maximum 🌱) et poursuite des entretiens avec Cécile : les **fiches B, C, D, E, F, G, H et I** sont complétées, l'échauffement et la fiche A reçoivent leur date de session.

@@ -2,7 +2,7 @@
 
 > Fiche à remplir avec Cécile — moment du métier « Pilotage et KPI ».
 > Retour à l'[index des fiches](index.md) · [guide d'entretien](../cas-utilisation-entretien.md) · 📖 [glossaire](../glossaire.md)
-> Date de la session : …
+> Date de la session : 14/12/2026
 
 *Amorces : « Qu'est-ce que tu regardes pour savoir si ça va ? Combien de temps avant d'avoir la réponse ? »*
 
