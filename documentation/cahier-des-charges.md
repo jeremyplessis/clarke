@@ -347,3 +347,291 @@ Cécile + Jérémy : ≈ 100 à 150 h, valorisés ≈ 5 000 à 7 500 € à 50 �
 1. ✅ Validation de ce cahier des charges par Cécile
 2. 🏗️ Démarrage de la Phase 1 (cœur métier) — socle KPI + compta
 3. 🔄 Mise en place du hub Activepieces en parallèle
+
+---
+
+# 🔬 Annexe A — Détails d'implémentation
+
+> Cette annexe détaille concrètement comment chaque brique sera construite. Elle sert de référence à l'agent IA développeur.
+
+## A.1 🗄️ Schéma de la base de données (SQLite)
+
+```mermaid
+erDiagram
+    CLIENTS ||--o{ DEMANDES : "fait"
+    CLIENTS ||--o{ SEANCES : "réserve"
+    CLIENTS ||--o{ FACTURES : "reçoit"
+    SEANCES ||--o{ FACTURES : "génère"
+    DEMANDES ||--o{ SEANCES : "devient"
+    FACTURES ||--o{ ECRITURES : "génère"
+    ECRITURES }o--|| COMPTES : "appartient"
+    CLIENTS {
+        int id PK
+        text nom
+        text prenom
+        text email
+        text telephone
+        text type "particulier | galerie | collectivite"
+        text source "site | instagram | whatsapp | bouche-a-oreille"
+        date date_naissance
+        text notes
+        datetime created_at
+        datetime updated_at
+    }
+    DEMANDES {
+        int id PK
+        int client_id FK
+        text canal "formulaire | instagram | whatsapp | telephone"
+        text type_seance "famille | naissance | grossesse | mariage | identite | oeuvre"
+        text statut "recue | qualifiee | devis_envoye | acceptee | refusee"
+        text contenu_message
+        datetime date_demande
+        datetime date_reponse
+        text reponse_envoyee
+        datetime created_at
+    }
+    SEANCES {
+        int id PK
+        int client_id FK
+        int demande_id FK
+        text type "famille | naissance | grossesse | mariage | identite | expo"
+        datetime date_seance
+        text lieu
+        text statut "planifiee | realisee | annulee"
+        int prix_ht
+        datetime created_at
+    }
+    FACTURES {
+        int id PK
+        int client_id FK
+        int seance_id FK
+        text numero "F2027-001"
+        text type "acompte | solde | produit | carte_cadeau | oeuvre"
+        datetime date_emission
+        int montant_ht
+        int montant_tva
+        int montant_ttc
+        text statut "emise | payee | en_retard | annulee"
+        text moyen_paiement "virement | cheque | especes | cb"
+        datetime date_paiement
+        text fotostudio_id "id externe Fotostudio"
+        datetime created_at
+    }
+    ECRITURES {
+        int id PK
+        int facture_id FK
+        int compte_id FK
+        datetime date
+        text libelle
+        int debit
+        int credit
+        text categorie "vente | achat | charge | banque"
+        datetime created_at
+    }
+    COMPTES {
+        int id PK
+        text code "411 | 512 | 6xx | 7xx"
+        text libelle
+        text type "client | banque | charge | produit"
+    }
+    OEUVRES {
+        int id PK
+        int client_id FK
+        text titre
+        text description
+        int prix_ht
+        text statut "disponible | reservee | vendue"
+        datetime date_creation
+        text technique "tirage | toile | numerique"
+    }
+    KPIS {
+        int id PK
+        date periode "mensuelle"
+        int nb_demandes
+        int nb_seances
+        int ca_ht
+        int nb_nouveaux_clients
+        float taux_conversion
+        datetime calcule_at
+    }
+```
+
+## A.2 🌐 API REST du cœur métier
+
+Base URL : `https://coeur.cecileplessis.com/api/v1`
+
+| Méthode | Endpoint | Description | Payload exemple |
+|---|---|---|---|
+| `GET` | `/clients` | Liste paginée des clients | `?page=1&statut=actif` |
+| `POST` | `/clients` | Créer un client | `{nom, prenom, email, telephone, source}` |
+| `GET` | `/clients/{id}` | Détail client + historique demandes/séances/factures | — |
+| `POST` | `/demandes` | Enregistrer une demande (appelé par le hub) | `{client_id, canal, type_seance, contenu, date_demande}` |
+| `PATCH` | `/demandes/{id}` | Changer le statut | `{statut: "acceptee"}` |
+| `POST` | `/factures` | Créer une facture (appelé par le hub depuis Fotostudio) | `{client_id, seance_id, numero, type, montant_ht, fotostudio_id}` |
+| `PATCH` | `/factures/{id}/payer` | Marquer payée + générer écritures auto | `{date_paiement, moyen_paiement}` |
+| `GET` | `/compta/ecritures` | Écritures filtrées | `?periode=2027-T1&categorie=vente` |
+| `GET` | `/compta/urssaf?trimestre=2027-T1` | Calcul auto déclaration URSSAF | retourne `{montant_a_declarer, detail_par_categorie}` |
+| `GET` | `/kpi/dashboard` | Tableau de bord KPI | `?periode=2027-01` retourne tous les indicateurs |
+| `POST` | `/oeuvres` | Enregistrer une vente d'œuvre | `{client_id, titre, prix_ht, technique}` |
+| `GET` | `/health` | Healthcheck | `{status: "ok", version}` |
+
+Authentification : token JWT (émis par le hub Activepieces après authentification Cécile).
+
+## A.3 🖥️ Écrans et parcours utilisateur
+
+| Écran | URL | Contenu | Actions |
+|---|---|---|---|
+| 🏠 Tableau de bord | `/` | KPI du mois en cours, alertes du jour, prochains RDV | Clic sur alerte → détail |
+| 👥 Clients | `/clients` | Liste filtrable (nom, type, source) | Recherche, filtre, « + Nouveau client » |
+| 📥 Demandes | `/demandes` | Pipeline visuel (reçue → qualifiée → devis → acceptée) | Glisser-déposer pour changer le statut |
+| 💰 Compta | `/compta` | Écritures du mois, solde banque, charges à prévoir | Export CSV, filtre par période |
+| 🧾 Factures | `/factures` | Liste avec statut (payée/en retard), lien Fotostudio | Marquer payée, voir PDF |
+| 📈 KPI | `/kpi` | Graphiques CA mensuel, demandes, conversion vs année précédente | Changement de période |
+| 🗓️ Planning | `/planning` | Planning hebdo auto-généré, tâches cochables | Cocher/décocher, ajouter tâche manuelle |
+| 🎨 Œuvres | `/oeuvres` | Collections, statut de chaque œuvre | Ajouter œuvre, marquer vendue |
+| ⚙️ Réglages | `/settings` | Notifications, modèles de mails, connexion Fotostudio | Sauvegarder |
+
+## A.4 ⚙️ Scénarios Activepieces (flows)
+
+| # | Nom du flow | Déclencheur | Étapes | Fréquence |
+|---|---|---|---|---|
+| F1 | `demande-site-to-kpi` | Webhook site WordPress (MCP) | 1. Recevoir payload demande → 2. Créer/MAJ client dans cœur via API → 3. Créer demande avec statut « reçue » → 4. Appeler agent IA pour brouillon réponse → 5. Créer brouillon dans Fotostudio | À chaque demande |
+| F2 | `facture-to-compta` | Webhook Fotostudio (paiement reçu) | 1. Recevoir facture Fotostudio → 2. POST `/factures` cœur → 3. PATCH `/factures/{id}/payer` → 3. Écritures auto générées → 4. MAJ KPI | À chaque paiement |
+| F3 | `planning-hebdo` | Cron dimanche 20h | 1. GET RDV Fotostudio semaine suivante → 2. GET tâches récurrentes → 3. Générer planning → 4. Notifier Cécile (appli + mail récap) | Hebdomadaire |
+| F4 | `relance-1an` | Cron quotidien 9h | 1. Chercher clients avec date_naissance = aujourd'hui - 1 an → 2. Appeler agent IA (prompt F4) pour mail personnalisé → 3. Envoyer via Fotostudio/Gmail | Quotidien |
+| F5 | `alerte-rdv` | Cron toutes les 15 min | 1. GET prochains RDV < 1h → 2. Notifier iPhone (push) | Toutes les 15 min |
+| F6 | `recap-kpi-hebdo` | Cron lundi 8h | 1. GET `/kpi/dashboard` → 2. Agent IA génère récap + alertes → 3. Mail à Cécile | Hebdomadaire |
+| F7 | `rappel-cheque` | Cron quotidien 10h | 1. GET factures payées par chèque > 7 jours sans dépôt → 2. Alerte Cécile | Quotidien |
+
+## A.5 🤖 Prompts de l'agent IA (exemples versionnés)
+
+```yaml
+# prompts/demande-reponse.md — v1.0
+role: Tu es l'assistant de Cécile Plessis, photographe à Cahors.
+tâche: Rédiger un brouillon de réponse à une demande de séance photo.
+ton: chaleureux, professionnel, concis (max 5 phrases).
+infos_client: "{{client.nom}} {{client.prenom}}, canal: {{demande.canal}}, type: {{demande.type_seance}}"
+consignes:
+  - toujours inclure le lien vers la page de la séance concernée
+  - proposer un appel téléphonique de 15 min
+  - ne jamais donner de prix par écrit (devis sur mesure)
+sortie: texte du mail prêt à copier-coller
+```
+
+```yaml
+# prompts/relance-1an.md — v1.0
+role: Assistant de Cécile Plessis.
+tâche: Rédiger un mail de relance pour le 1er anniversaire d'un bébé photographié.
+personnalisation: "{{client.prenom}}" (prénom du parent), "{{bebe.prenom}}" (prénom du bébé), "{{bebe.sexe}}" (pour adapter « il/elle")
+contenu: féliciter, rappeler la séance nouveau-né, offrir un tirage si séance réservée dans les 3 mois.
+ton: chaleureux, familial, court.
+sortie: objet + corps du mail
+```
+
+```yaml
+# prompts/recap-kpi.md — v1.0
+role: Assistant de Cécile Plessis.
+tâche: Rédiger le récap hebdomadaire des KPI.
+données: "{{kpi.ca_mois}} €, {{kpi.nb_demandes}} demandes, {{kpi.taux_conversion}}% conversion, vs mois dernier: {{kpi.variation}}"
+consignes:
+  - si CA en baisse > 20% vs mois précédent → alerte prioritaire
+  - suggérer 1 action concrète pour la semaine
+sortie: mail structuré (3 sections max)
+```
+
+## A.6 📁 Arborescence du code
+
+```
+coeur-metier/
+├── app/
+│   ├── __init__.py
+│   ├── main.py              # point d'entrée FastAPI/Flask
+│   ├── models.py            # modèles SQLAlchemy (tables A.1)
+│   ├── schemas.py           # schémas Pydantic (validation API)
+│   ├── routes/              # endpoints (A.2)
+│   │   ├── clients.py
+│   │   ├── demandes.py
+│   │   ├── factures.py
+│   │   ├── compta.py
+│   │   ├── kpi.py
+│   │   └── oeuvres.py
+│   ├── services/            # logique métier
+│   │   ├── compta_service.py   # calculs URSSAF, charges, écritures auto
+│   │   ├── kpi_service.py      # calcul indicateurs
+│   │   └── facture_service.py  # génération numéros, PDF
+│   ├── templates/           # templates HTML (écrans A.3)
+│   └── static/              # CSS, JS, images
+├── hub/
+│   ├── flows/               # scénarios Activepieces exportés (F1–F7)
+│   └── docker-compose.yml   # déploiement local du hub
+├── agent-ia/
+│   ├── prompts/             # prompts versionnés (A.5)
+│   ├── tools/               # définitions d'outils MCP pour l'agent
+│   └── config.yaml          # config fournisseur (interchangeable)
+├── db/
+│   ├── schema.sql           # schéma SQLite (A.1)
+│   └── migrations/          # scripts de migration BDD
+├── tests/
+│   ├── test_api.py
+│   ├── test_compta.py
+│   └── test_flows.py
+├── docs/
+│   └── ...                  # documentation technique
+├── Dockerfile
+├── docker-compose.yml       # cœur + hub + BDD
+└── README.md
+```
+
+## A.7 🚀 Environnements et déploiement
+
+| Environnement | URL | Hébergement | Données |
+|---|---|---|---|
+| 🧪 **Dev** | `http://localhost:8000` | Mac Studio (Cécile) ou poste Jérémy | BDD de test (fixtures) |
+| 🧪 **Recette** | `https://recette.cecileplessis.com` | VPS dédié recette | Copie anonymisée de la prod |
+| 🟢 **Prod** | `https://coeur.cecileplessis.com` | VPS prod ou serveur dédié domicile | Données réelles |
+
+Déploiement : `docker-compose up -d` (build CI sur push `main`). Rollback : `docker-compose down && git checkout <tag-precedent> && docker-compose up -d`.
+
+Sauvegardes : BDD SQLite copiée chaque nuit vers stockage externe (cron + `rclone`), rétention 30 jours glissants + 1 copie mensuelle longue durée.
+
+## A.8 🔄 Flux de données détaillés (séquences)
+
+### Séquence 1 : demande site → suivi (flow F1)
+
+```mermaid
+sequenceDiagram
+    participant Site as 🌐 Site WordPress
+    participant Hub as ⚙️ Activepieces
+    participant IA as 🤖 Agent IA
+    participant Coeur as 🏢 Cœur métier
+    participant Foto as 📋 Fotostudio
+    Site->>Hub: POST webhook (nouvelle demande)
+    Hub->>Coeur: POST /api/v1/clients (créer/MAJ client)
+    Coeur-->>Hub: client_id
+    Hub->>Coeur: POST /api/v1/demandes {client_id, canal: formulaire, ...}
+    Coeur-->>Hub: demande_id, statut=reçue
+    Hub->>IA: prompt demande-réponse (client + type séance)
+    IA-->>Hub: brouillon de réponse
+    Hub->>Foto: créer brouillon mail (MCP)
+    Hub->>Coeur: PATCH /demandes/{id} statut=qualifiee
+```
+
+### Séquence 2 : paiement → compta (flow F2)
+
+```mermaid
+sequenceDiagram
+    participant Foto as 📋 Fotostudio
+    participant Hub as ⚙️ Activepieces
+    participant Coeur as 🏢 Cœur métier
+    participant BDD as 💽 SQLite
+    Foto->>Hub: webhook "paiement reçu" (facture_id, montant, date)
+    Hub->>Coeur: POST /api/v1/factures {fotostudio_id, montant_ht, ...}
+    Coeur->>BDD: INSERT facture (statut=emise)
+    Hub->>Coeur: PATCH /factures/{id}/payer {date, moyen}
+    Coeur->>BDD: UPDATE facture statut=payee
+    Coeur->>BDD: INSERT écritures (débit banque, crédit produit)
+    Coeur->>BDD: UPDATE kpi (CA du mois)
+    Coeur-->>Hub: facture_id, écritures générées
+```
+
+

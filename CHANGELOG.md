@@ -14,6 +14,10 @@ Poursuite des entretiens avec Cécile : les **fiches J, K et L** sont complété
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
 
+### 14:30 · Annexe A — détails d'implémentation ajoutée au CdC
+
+- `cahier-des-charges.md` (+ HTML) : annexe technique complète — schéma BDD (8 tables, ERD Mermaid), API REST (11 endpoints avec payloads), 9 écrans utilisateur, 7 flows Activepieces (F1–F7), 3 prompts agent IA versionnés, arborescence du code, 3 environnements (dev/recette/prod) + déploiement Docker, 2 séquences de flux de données (Mermaid sequenceDiagram).
+
 ### 14:00 · CdC enrichi — gouvernance, recette, périmètre, doc livrable (objectif 10/10)
 
 - `cahier-des-charges.md` (+ HTML) : ajout des sections manquantes — périmètre/hors périmètre v1, critères d'acceptation et recette par phase (tests mesurables + anti-but vérifié), gouvernance (rôles Cécile/Jérémy/agent IA + rituel hebdo), spécifications techniques (stack, sécurité, sauvegardes), documentation livrable, et « concrètement pour Cécile » phase par phase.

@@ -318,6 +318,67 @@
     </ul>
   </section>
 
+  <section>
+    <h2>🔬 Annexe A — Détails d'implémentation</h2>
+
+    <h3>A.1 🗄️ Schéma de la base de données (SQLite)</h3>
+    <p>8 tables : <code>clients</code>, <code>demandes</code>, <code>seances</code>, <code>factures</code>, <code>ecritures</code>, <code>comptes</code>, <code>oeuvres</code>, <code>kpis</code>. Clés étrangères sur <code>client_id</code>, <code>seance_id</code>, <code>facture_id</code>, <code>compte_id</code>. Champs principaux : montants en centimes (int), dates en <code>datetime</code>, statuts textuels contraints.</p>
+
+    <h3>A.2 🌐 API REST du cœur métier</h3>
+    <p>Base URL : <code>https://coeur.cecileplessis.com/api/v1</code> — endpoints : <code>GET/POST /clients</code>, <code>GET /clients/{id}</code>, <code>POST/PATCH /demandes</code>, <code>POST /factures</code>, <code>PATCH /factures/{id}/payer</code>, <code>GET /compta/ecritures</code>, <code>GET /compta/urssaf?trimestre=...</code>, <code>GET /kpi/dashboard</code>, <code>POST /oeuvres</code>, <code>GET /health</code>. Auth : JWT émis par le hub.</p>
+
+    <h3>A.3 🖥️ Écrans</h3>
+    <table>
+      <tr><th>Écran</th><th>URL</th><th>Contenu</th></tr>
+      <tr><td>🏠 Tableau de bord</td><td><code>/</code></td><td>KPI du mois, alertes, prochains RDV</td></tr>
+      <tr><td>👥 Clients</td><td><code>/clients</code></td><td>Liste filtrable + recherche</td></tr>
+      <tr><td>📥 Demandes</td><td><code>/demandes</code></td><td>Pipeline visuel glisser-déposer</td></tr>
+      <tr><td>💰 Compta</td><td><code>/compta</code></td><td>Écritures, solde, charges, export CSV</td></tr>
+      <tr><td>🧾 Factures</td><td><code>/factures</code></td><td>Liste + statut + lien Fotostudio</td></tr>
+      <tr><td>📈 KPI</td><td><code>/kpi</code></td><td>Graphiques CA, demandes, conversion</td></tr>
+      <tr><td>🗓️ Planning</td><td><code>/planning</code></td><td>Planning hebdo auto, tâches cochables</td></tr>
+      <tr><td>🎨 Œuvres</td><td><code>/oeuvres</code></td><td>Collections, statut œuvres</td></tr>
+      <tr><td>⚙️ Réglages</td><td><code>/settings</code></td><td>Notifications, modèles mails, connexion Fotostudio</td></tr>
+    </table>
+
+    <h3>A.4 ⚙️ Scénarios Activepieces (flows F1–F7)</h3>
+    <table>
+      <tr><th>#</th><th>Flow</th><th>Déclencheur</th><th>Fréquence</th></tr>
+      <tr><td>F1</td><td>demande-site-to-kpi</td><td>Webhook site WordPress</td><td>À chaque demande</td></tr>
+      <tr><td>F2</td><td>facture-to-compta</td><td>Webhook Fotostudio (paiement)</td><td>À chaque paiement</td></tr>
+      <tr><td>F3</td><td>planning-hebdo</td><td>Cron dimanche 20h</td><td>Hebdo</td></tr>
+      <tr><td>F4</td><td>relance-1an</td><td>Cron quotidien 9h</td><td>Quotidien</td></tr>
+      <tr><td>F5</td><td>alerte-rdv</td><td>Cron toutes les 15 min</td><td>15 min</td></tr>
+      <tr><td>F6</td><td>recap-kpi-hebdo</td><td>Cron lundi 8h</td><td>Hebdo</td></tr>
+      <tr><td>F7</td><td>rappel-cheque</td><td>Cron quotidien 10h</td><td>Quotidien</td></tr>
+    </table>
+
+    <h3>A.5 🤖 Prompts agent IA (versionnés dans <code>agent-ia/prompts/</code>)</h3>
+    <ul>
+      <li><code>demande-reponse.md</code> — brouillon de réponse à une demande (lien séance + proposition appel 15 min, jamais de prix par écrit)</li>
+      <li><code>relance-1an.md</code> — mail anniversaire bébé personnalisé (prénom, civilité il/elle, offre tirage si séance dans 3 mois)</li>
+      <li><code>recap-kpi.md</code> — récap hebdo structuré, alerte si CA en baisse &gt; 20 %, 1 action concrète suggérée</li>
+    </ul>
+
+    <h3>A.6 📁 Arborescence du code</h3>
+    <pre style="background:var(--beige);padding:1rem;border-radius:.5rem;overflow-x:auto;font-size:.85rem;">coeur-metier/
+├── app/           # main.py, models.py, routes/, services/, templates/
+├── hub/flows/     # scénarios Activepieces F1–F7
+├── agent-ia/      # prompts/, tools/, config.yaml (interchangeable)
+├── db/            # schema.sql, migrations/
+├── tests/
+├── Dockerfile + docker-compose.yml</pre>
+
+    <h3>A.7 🚀 Environnements et déploiement</h3>
+    <table>
+      <tr><th>Env</th><th>URL</th><th>Hébergement</th><th>Données</th></tr>
+      <tr><td>🧪 Dev</td><td><code>localhost:8000</code></td><td>Poste Cécile/Jérémy</td><td>Fixtures test</td></tr>
+      <tr><td>🧪 Recette</td><td><code>recette.cecileplessis.com</code></td><td>VPS recette</td><td>Copie anonymisée prod</td></tr>
+      <tr><td>🟢 Prod</td><td><code>coeur.cecileplessis.com</code></td><td>VPS prod ou serveur domicile</td><td>Réelles</td></tr>
+    </table>
+    <p>Déploiement : <code>docker-compose up -d</code> (CI sur push main). Rollback par tag précédent. Sauvegardes : BDD copiée chaque nuit vers stockage externe (cron + rclone), rétention 30 j glissants + 1 mensuelle.</p>
+  </section>
+
   <footer><span>Projet Cécile Plessis Photographe</span><span class="sep">•</span><span>Cahier des charges v20261214T2353</span><span class="sep">•</span><span>14/12/2026</span></footer>
 </div>
 </body>
