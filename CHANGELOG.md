@@ -7,9 +7,14 @@ Poursuite des entretiens avec Cécile : les **fiches J, K et L** sont complété
 - ✍️ **Fiche J « Photographie artistique » remplie** avec Cécile (md + HTML) : ventes d'œuvres par relations humaines sans formalisme (facturation via Fotostudio), comptabilité URSSAF artiste sur vieux fichier Excel mal tenu, veille automatique des expositions souhaitée, priorité **W** (souhaitable).
 - ✍️ **Fiche K « Pilotage et KPI » remplie** avec Cécile (md + HTML) : chiffres éparpillés entre Excel, KPI et Fotostudio, besoin d'un endroit unique pour tout regrouper + alertes sur ce qui ne va pas, priorité **C** (important) — toutes les semaines.
 - ✍️ **Fiche L « Tâches récurrentes et planifiées » remplie** avec Cécile (md + HTML) : planning hebdomadaire sur papier + coche dans Fotostudio + Google Agenda, risque d'oubli de RDV, planning auto souhaité, priorité **C** (important) — tous les jours.
+- 🧰 **Questions transverses remplies** (md + HTML) : anti-but = ne pas perdre de temps, notifications dans l'appli avec récap hebdo, tout conserver indéfiniment, saisonnalité forte en été / creuse en janvier–mars.
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 11:30 · Questions transverses remplies avec Cécile
+
+- `questions-transverses.md` (+ HTML) : réponses de Cécile intégrées — anti-but : « que l'outil me fasse perdre du temps » ; notifications : dans l'application avec récap hebdomadaire ; données : tout conserver tout le temps, exports à voir plus tard ; saisonnalité : fort en été, creux en janvier–février–mars. Date de session : 14/12/2026.
 
 ### 11:00 · Fiche L remplie avec Cécile — recueil des cas d'utilisation complet 🎉
 
