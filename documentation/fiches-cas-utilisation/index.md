@@ -45,3 +45,15 @@ flowchart LR
 ## 🃏 Rappel : la fiche type
 
 Chaque fiche reprend la même trame (voir le [guide d'entretien](../cas-utilisation-entretien.md#🃏-la-fiche-type)) : 🎬 déclencheur · 🛤️ étapes aujourd'hui · 😩 ce qui coince · ✅ version minimale · 🤖 tout seul · 📊 fréquence · 🖥️📱 où · 🌪️ exceptions · 🏷️ priorité S/C/W/Won't.
+
+## 🔁 Recoupements transversaux identifiés
+
+Plusieurs douleurs reviennent dans plusieurs fiches — une seule solution pourrait les couvrir :
+
+| Douleur récurrente | Fiches concernées | Priorité la plus haute |
+|---|---|---|
+| Double saisie / copier-coller entre Fotostudio et Excel | C, D, K | **S** (C, D) |
+| Gestion manuelle de la comptabilité sur Excel | D, H, J | **S** (D) |
+| Factures à créer manuellement (cartes cadeaux, produits) | D, G | **S** (D) |
+| Oublis (RDV, tâches, envois) | E, I, L | **C** (E, L) |
+| Chiffres éparpillés, pas de vision d'ensemble | K (+ C, D, H) | **C** (K) |

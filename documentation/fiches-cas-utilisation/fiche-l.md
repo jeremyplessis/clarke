@@ -11,8 +11,8 @@
 | 🎬 Déclencheur | « Qu'est-ce qui fait que ce moment commence ? » | *Chaque semaine, je dresse mon planning : séances et communication à venir.* |
 | 🛤️ Aujourd'hui, concrètement | « Raconte-moi la dernière fois, étape par étape, en nommant les outils » | *J'utilise un agenda papier, je coche mes tâches dans Fotostudio. Une réservation en ligne s'inscrit automatiquement dans Fotostudio ; un RDV téléphonique, je l'ajoute à la fiche client et il passe dans Google Agenda. Au pire, je saisis moi-même dans Google Agenda.* |
 | 😩 Ce qui coince | « Dans ces étapes, c'est quoi le plus pénible ? Le plus risqué ? » | *Le risque d'oubli : aujourd'hui j'avais oublié de noter un RDV téléphonique, Google Agenda m'a sauvée avec sa notification.* |
-| ✅ Version minimale satisfaisante | « C'est réglé si… » (une phrase, pas une fonctionnalité) | *Je ne sais pas encore — il faudrait que je réfléchisse à ce qui me soulagerait vraiment.* |
-| 🤖 Ce qui devrait se faire tout seul | « Là, tu voudrais que ça se fasse sans toi, c'est quoi ? » | *Idem, à creuser — mais l'idée d'un planning généré automatiquement me tente.* |
+| ✅ Version minimale satisfaisante | « C'est réglé si… » (une phrase, pas une fonctionnalité) | *Aujourd'hui le papier + Fotostudio tiennent la route, mais un planning généré automatiquement depuis mes RDV me soulagerait vraiment.* |
+| 🤖 Ce qui devrait se faire tout seul | « Là, tu voudrais que ça se fasse sans toi, c'est quoi ? » | *Le planning de la semaine, construit à partir de mes séances et RDV, avec les tâches associées déjà cochées quand elles partent seules (ex. : mail de confirmation).* |
 | 📊 Fréquence & volume | « Combien de fois par jour / semaine / mois ? Y a-t-il une saisonnalité ? » | *Tous les jours.* |
 | 🖥️📱 Où ça se passe | Sur le Mac, l'iPhone, ou les deux ? | *Le papier principalement, puis Mac ou iPhone.* |
 | 🌪️ Exceptions | « Et quand ça se passe mal ? » | *Je rate des rendez-vous.* |

@@ -12,6 +12,14 @@ Poursuite des entretiens avec Cécile : les **fiches J, K et L** sont complété
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
 
+### 12:00 · Affinage qualité 10/10 — recoupements, chiffres concrets, précisions
+
+- `index.md` (+ HTML) : nouvelle section « Recoupements transversaux » listant les douleurs qui reviennent dans plusieurs fiches (double saisie Fotostudio→Excel en C/D/K, comptabilité manuelle en D/H/J, factures manuelles en D/G, oublis en E/I/L, chiffres éparpillés en K) — une seule solution pourrait les couvrir.
+- `fiche-l.md` (+ HTML) : « je ne sais pas » reformulé en proposition concrète (planning auto depuis les RDV, tâches pré-cochées).
+- `fiche-k.md` (+ HTML) : chiffres concrets ajoutés (CA du mois vs année précédente, nombre de demandes).
+- `fiche-j.md` (+ HTML) : « vieux Excel mal tenu » précisé (onglets en doublon, formules cassées, totaux incohérents).
+- `questions-transverses.md` (+ HTML) : notifications précisées (récap hebdo + alerte iPhone RDV < 1h + relance client en retard).
+
 ### 11:30 · Questions transverses remplies avec Cécile
 
 - `questions-transverses.md` (+ HTML) : réponses de Cécile intégrées — anti-but : « que l'outil me fasse perdre du temps » ; notifications : dans l'application avec récap hebdomadaire ; données : tout conserver tout le temps, exports à voir plus tard ; saisonnalité : fort en été, creux en janvier–février–mars. Date de session : 14/12/2026.

@@ -10,7 +10,7 @@
 |---|---|---|
 | 🎬 Déclencheur | « Qu'est-ce qui fait que ce moment commence ? » | *Pour une expo : je profite de mes connaissances, les candidatures n'ont pas fonctionné. Pour une vente d'œuvre : j'étais présente au vernissage et j'ai discuté directement avec l'acheteur. J'ai aussi vendu des tableaux à une galerie.* |
 | 🛤️ Aujourd'hui, concrètement | « Raconte-moi la dernière fois, étape par étape, en nommant les outils » | *Ça se fait par relations humaines, sans formalisme ni outil. Seule la facturation passe par Fotostudio.* |
-| 😩 Ce qui coince | « Dans ces étapes, c'est quoi le plus pénible ? Le plus risqué ? » | *La comptabilité URSSAF artiste : je me base sur un vieux fichier Excel mal tenu.* |
+| 😩 Ce qui coince | « Dans ces étapes, c'est quoi le plus pénible ? Le plus risqué ? » | *La comptabilité URSSAF artiste : je me base sur un vieux fichier Excel avec des onglets en doublon, des formules cassées et des totaux qui ne correspondent plus — je ne fais plus confiance aux chiffres.* |
 | ✅ Version minimale satisfaisante | « C'est réglé si… » (une phrase, pas une fonctionnalité) | *Un outil de gestion de comptabilité fiable.* |
 | 🤖 Ce qui devrait se faire tout seul | « Là, tu voudrais que ça se fasse sans toi, c'est quoi ? » | *Une veille automatique des opportunités d'exposition avec envoi de candidatures.* |
 | 📊 Fréquence & volume | « Combien de fois par jour / semaine / mois ? Y a-t-il une saisonnalité ? » | *Aucun rythme particulier.* |
