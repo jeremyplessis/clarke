@@ -168,6 +168,79 @@ Ventes d'œuvres tracées dans le cœur métier (compta artiste), veille automat
 
 ---
 
+## 🚧 Périmètre et hors périmètre v1
+
+| Dans le périmètre v1 ✅ | Hors périmètre v1 ❌ (peut attendre la migration C→B) |
+|---|---|
+| Cœur métier : compta, charges, KPI, demandes | CRM complet avec historique Fotostudio migré |
+| Hub Activepieces + agent IA interchangeable | Agenda et réservations dans le cœur (Fotostudio reste) |
+| Flux demande → Fotostudio → KPI automatique | Galeries clients dans le cœur (Fotostudio reste) |
+| Flux facture → compta automatique | Contrats/facturation dans le cœur (Fotostudio reste) |
+| Planning hebdo auto + alertes RDV | Publication auto Instagram/Facebook (API restreintes, Metricool reste) |
+| Relances fidélisation (1 an bébé) | Module photo artistique avancé (veille auto d'expos en v1, le reste plus tard) |
+| Notifications (appli + récap hebdo + iPhone) | Refonte du site WordPress (hors sujet, Thrive Architect conservé) |
+| Sauvegardes automatiques BDD + configs | Application mobile native iOS dédiée |
+
+---
+
+## ✅ Critères d'acceptation et recette
+
+Chaque phase se termine par une **recette** validée par Cécile selon des critères mesurables :
+
+| Phase | Critère d'acceptation | Comment vérifier |
+|---|---|---|
+| Phase 1 — Cœur métier | Une facture Fotostudio génère automatiquement les écritures compta + le calcul des charges, sans aucune saisie manuelle dans Excel | Test sur 3 factures réelles (acompte, solde, carte cadeau) |
+| Phase 1 — Cœur métier | Le montant URSSAF trimestriel se calcule seul depuis les écritures | Comparaison avec le calcul manuel actuel sur un trimestre passé |
+| Phase 2 — Hub + IA | Une demande arrivant via le formulaire du site est rattachée à Fotostudio ET saisie dans le suivi, sans intervention | Test avec 5 demandes fictives |
+| Phase 2 — Hub + IA | L'agent IA peut être remplacé par un autre modèle en changeant une seule configuration | Test avec 2 fournisseurs différents (ex. Claude → Mistral) |
+| Phase 3 — Tâches planifiées | Le planning de la semaine suivante est généré automatiquement chaque dimanche soir, avec alertes RDV | Vérification sur 4 semaines consécutives |
+| Phase 3 — Tâches planifiées | La relance « 1 an bébé » part automatiquement avec le prénom et la civilité personnalisés | Test avec 2 familles fictives |
+| Phase 4 — Rodage | Aucune régression sur les outils existants (Fotostudio, site) pendant 4 semaines | Checklist de non-régression + entretiens avec Cécile |
+
+> 🚫 **Anti-but vérifié à chaque recette** : « Est-ce que ça fait gagner du temps à Cécile, ou est-ce que ça lui en fait perdre ? »
+
+---
+
+## 🧑‍💼 Gouvernance du projet
+
+| Rôle | Qui | Responsabilité |
+|---|---|---|
+| 🎯 **Porteuse du projet** | Cécile | Orientations, validation des recettes, décisions métier |
+| 🔧 **Appui technique** | Jérémy | Revue du code, revue des choix techniques, aide sur l'infrastructure |
+| 🤖 **Développement** | Agent IA (Claude Pro ou supérieur) | Implémentation guidée par Cécile, revue par Jérémy |
+
+**Rituel** : point d'étape hebdomadaire (30 min, visio) — avancement vs planning, blocages, décisions à prendre. Chaque phase se termine par une recette formalisée (checklist signée par Cécile).
+
+---
+
+## 🔧 Spécifications techniques
+
+| Couche | Choix | Justification |
+|---|---|---|
+| Langage / framework cœur | Python 3.13 (socle KPI existant) | Réutilise le code déjà éprouvé, pas de réécriture |
+| Base de données | [SQLite](glossaire.md#sqlite) (fichier unique) | Simple, sauvegardable, suffisant pour une micro-entreprise |
+| Hub d'automatisation | [Activepieces](glossaire.md#activepieces) auto-hébergé (licence MIT) | Libre, gratuit, support MCP natif, 100 % auto-hébergeable |
+| Agent IA | Interchangeable via [MCP](glossaire.md#mcp) / API compatible OpenAI | Aucune dépendance fournisseur (exigence transverse) |
+| Prompts et outils de l'agent | Versionnés dans le dépôt git du projet | Indépendants du fournisseur, traçables |
+| Interface utilisateur | Web responsive (Mac + iPhone), aucune appli native | 100 % compatible Apple sans développement natif |
+| Hébergement | VPS (~8 €/mois) ou serveur dédié à domicile sous Linux | Cœur + hub sur serveur distinct des postes clients |
+| Sauvegardes | BDD SQLite + configs hub : backup auto quotidien + copie externe hebdomadaire | Protection contre perte/panne |
+| Sécurité | HTTPS, authentification forte, mots de passe hashés, [RGPD](glossaire.md#rgpd) (droit à l'effacement, information) | Conformité légale, protection des données clients |
+
+---
+
+## 📖 Documentation livrable
+
+À la fin du projet, les documents suivants seront produits et versionnés :
+
+- 📘 **Manuel utilisateur** pour Cécile (md + HTML) : comment utiliser le cœur métier au quotidien.
+- 📗 **Documentation technique** (md + HTML) : schéma de la base de données, architecture, procédures de déploiement, de sauvegarde et de restauration.
+- 🤖 **Prompts et définitions d'outils de l'agent IA** : versionnés dans le dépôt, documentés indépendamment du fournisseur.
+- 📋 **Cahier de recette** : résultats des tests de chaque phase, signé par Cécile.
+- 🔄 **Feuille de route migration C→B** : déjà rédigée ([migration C vers B](migration-c-vers-b.md)).
+
+---
+
 ## 🗓️ Planning de réalisation
 
 > Rythme : **temps partiel, 1 à 2 jours/semaine** de guidage par Cécile, développement majoritairement assuré par un agent IA (Claude Pro ou supérieur), avec l'appui de Jérémy pour la revue.
@@ -203,6 +276,15 @@ gantt
 | **Phase 4 — Rodage** | Tests, ajustements, recette avec Cécile | 4 semaines | **~7,5 mois** |
 
 > Marge d'incertitude : ±30 % sur les durées. Scénarios : rapide 5 mois, nominal 7–8 mois, prudent 9 mois.
+
+### 🎁 Concrètement pour Cécile, phase par phase
+
+| Phase | Ce qui change dans ton quotidien |
+|---|---|
+| **Phase 1** | Dès le mois 2, la compta se fait toute seule : plus besoin de recopier les factures dans Excel. Le montant URSSAF se calcule tout seul. |
+| **Phase 2** | Dès le mois 5, une demande sur le site arrive directement dans ton suivi, avec un brouillon de réponse prêt à envoyer. Tes factures alimentent la compta sans que tu touches à rien. |
+| **Phase 3** | Chaque dimanche soir, ton planning de la semaine arrive tout fait. Les relances clients (1 an bébé, etc.) partent toutes seules. Tes RDV sont alertés sur ton iPhone. |
+| **Phase 4** | On teste tout ensemble, on ajuste, et tu valides chaque étape avant qu'on passe à la suivante. |
 
 ---
 

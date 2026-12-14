@@ -181,6 +181,75 @@
   </section>
 
   <section>
+    <h2>🚧 Périmètre et hors périmètre v1</h2>
+    <table>
+      <tr><th>Dans le périmètre v1 ✅</th><th>Hors périmètre v1 ❌</th></tr>
+      <tr><td>Cœur métier : compta, charges, KPI, demandes</td><td>CRM complet avec historique Fotostudio migré</td></tr>
+      <tr><td>Hub Activepieces + agent IA interchangeable</td><td>Agenda et réservations dans le cœur (Fotostudio reste)</td></tr>
+      <tr><td>Flux demande → Fotostudio → KPI automatique</td><td>Galeries clients dans le cœur (Fotostudio reste)</td></tr>
+      <tr><td>Flux facture → compta automatique</td><td>Contrats/facturation dans le cœur (Fotostudio reste)</td></tr>
+      <tr><td>Planning hebdo auto + alertes RDV</td><td>Publication auto Instagram/Facebook (API restreintes)</td></tr>
+      <tr><td>Relances fidélisation (1 an bébé)</td><td>Refonte du site WordPress</td></tr>
+      <tr><td>Notifications (appli + récap hebdo + iPhone)</td><td>Application mobile native iOS dédiée</td></tr>
+      <tr><td>Sauvegardes automatiques BDD + configs</td><td></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>✅ Critères d'acceptation et recette</h2>
+    <p>Chaque phase se termine par une <strong>recette</strong> validée par Cécile selon des critères mesurables :</p>
+    <table>
+      <tr><th>Phase</th><th>Critère d'acceptation</th><th>Comment vérifier</th></tr>
+      <tr><td>Phase 1 — Cœur métier</td><td>Une facture Fotostudio génère automatiquement les écritures compta + calcul des charges, sans saisie manuelle dans Excel</td><td>Test sur 3 factures réelles (acompte, solde, carte cadeau)</td></tr>
+      <tr><td>Phase 1 — Cœur métier</td><td>Le montant URSSAF trimestriel se calcule seul depuis les écritures</td><td>Comparaison avec le calcul manuel sur un trimestre passé</td></tr>
+      <tr><td>Phase 2 — Hub + IA</td><td>Une demande via le formulaire site est rattachée à Fotostudio ET saisie dans le suivi, sans intervention</td><td>Test avec 5 demandes fictives</td></tr>
+      <tr><td>Phase 2 — Hub + IA</td><td>L'agent IA peut être remplacé par un autre modèle en changeant une seule configuration</td><td>Test avec 2 fournisseurs (ex. Claude → Mistral)</td></tr>
+      <tr><td>Phase 3 — Tâches planifiées</td><td>Le planning de la semaine suivante est généré chaque dimanche soir, avec alertes RDV</td><td>Vérification sur 4 semaines consécutives</td></tr>
+      <tr><td>Phase 3 — Tâches planifiées</td><td>La relance « 1 an bébé » part automatiquement avec prénom et civilité personnalisés</td><td>Test avec 2 familles fictives</td></tr>
+      <tr><td>Phase 4 — Rodage</td><td>Aucune régression sur Fotostudio et le site pendant 4 semaines</td><td>Checklist de non-régression + entretien avec Cécile</td></tr>
+    </table>
+    <blockquote>🚫 <strong>Anti-but vérifié à chaque recette</strong> : « Est-ce que ça fait gagner du temps à Cécile, ou est-ce que ça lui en fait perdre ? »</blockquote>
+  </section>
+
+  <section>
+    <h2>🧑‍💼 Gouvernance du projet</h2>
+    <table>
+      <tr><th>Rôle</th><th>Qui</th><th>Responsabilité</th></tr>
+      <tr><td>🎯 Porteuse du projet</td><td>Cécile</td><td>Orientations, validation des recettes, décisions métier</td></tr>
+      <tr><td>🔧 Appui technique</td><td>Jérémy</td><td>Revue du code, revue des choix techniques, infrastructure</td></tr>
+      <tr><td>🤖 Développement</td><td>Agent IA (Claude Pro ou supérieur)</td><td>Implémentation guidée par Cécile, revue par Jérémy</td></tr>
+    </table>
+    <p><strong>Rituel :</strong> point d'étape hebdomadaire (30 min, visio) — avancement vs planning, blocages, décisions. Chaque phase se termine par une recette formalisée (checklist signée par Cécile).</p>
+  </section>
+
+  <section>
+    <h2>🔧 Spécifications techniques</h2>
+    <table>
+      <tr><th>Couche</th><th>Choix</th><th>Justification</th></tr>
+      <tr><td>Langage / framework cœur</td><td>Python 3.13 (socle KPI existant)</td><td>Réutilise le code éprouvé, pas de réécriture</td></tr>
+      <tr><td>Base de données</td><td><a href="glossaire.html#sqlite">SQLite</a> (fichier unique)</td><td>Simple, sauvegardable, suffisant pour une micro-entreprise</td></tr>
+      <tr><td>Hub d'automatisation</td><td><a href="glossaire.html#activepieces">Activepieces</a> auto-hébergé (MIT)</td><td>Libre, gratuit, support MCP natif</td></tr>
+      <tr><td>Agent IA</td><td>Interchangeable via <a href="glossaire.html#mcp">MCP</a> / API OpenAI</td><td>Aucune dépendance fournisseur</td></tr>
+      <tr><td>Prompts et outils</td><td>Versionnés dans le dépôt git du projet</td><td>Indépendants du fournisseur, traçables</td></tr>
+      <tr><td>Interface utilisateur</td><td>Web responsive (Mac + iPhone)</td><td>100 % compatible Apple sans appli native</td></tr>
+      <tr><td>Hébergement</td><td>VPS (~8 €/mois) ou serveur dédié à domicile sous Linux</td><td>Serveur distinct des postes clients</td></tr>
+      <tr><td>Sauvegardes</td><td>Backup auto quotidien + copie externe hebdomadaire</td><td>Protection perte/panne</td></tr>
+      <tr><td>Sécurité</td><td>HTTPS, auth forte, mots de passe hashés, <a href="glossaire.html#rgpd">RGPD</a></td><td>Conformité légale, protection données clients</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>📖 Documentation livrable</h2>
+    <ul>
+      <li>📘 <strong>Manuel utilisateur</strong> pour Cécile (md + HTML)</li>
+      <li>📗 <strong>Documentation technique</strong> : schéma BDD, architecture, déploiement, sauvegarde/restauration</li>
+      <li>🤖 <strong>Prompts et définitions d'outils de l'agent IA</strong> versionnés dans le dépôt</li>
+      <li>📋 <strong>Cahier de recette</strong> signé par Cécile</li>
+      <li>🔄 <strong>Feuille de route migration C→B</strong> (déjà rédigée)</li>
+    </ul>
+  </section>
+
+  <section>
     <h2>🗓️ Planning de réalisation</h2>
     <p>Rythme : temps partiel, 1 à 2 jours/semaine de guidage par Cécile, développement par un agent IA (Claude Pro ou supérieur), appui de Jérémy.</p>
     <table>
@@ -191,6 +260,14 @@
       <tr><td><strong>Phase 4 — Rodage</strong></td><td>Tests, ajustements, recette avec Cécile</td><td>4 semaines</td><td><strong>~7,5 mois</strong></td></tr>
     </table>
     <p>Marge d'incertitude : ±30 %. Scénarios : rapide 5 mois, nominal 7–8 mois, prudent 9 mois.</p>
+    <h3>🎁 Concrètement pour Cécile, phase par phase</h3>
+    <table>
+      <tr><th>Phase</th><th>Ce qui change dans ton quotidien</th></tr>
+      <tr><td><strong>Phase 1</strong></td><td>Dès le mois 2, la compta se fait toute seule : plus de recopie dans Excel. Le montant URSSAF se calcule tout seul.</td></tr>
+      <tr><td><strong>Phase 2</strong></td><td>Dès le mois 5, une demande sur le site arrive directement dans ton suivi, avec un brouillon de réponse prêt. Tes factures alimentent la compta sans intervention.</td></tr>
+      <tr><td><strong>Phase 3</strong></td><td>Chaque dimanche soir, ton planning de la semaine arrive tout fait. Les relances (1 an bébé…) partent seules. Tes RDV alertés sur iPhone.</td></tr>
+      <tr><td><strong>Phase 4</strong></td><td>On teste tout ensemble, on ajuste, tu valides chaque étape avant la suivante.</td></tr>
+    </table>
   </section>
 
   <section>

@@ -14,6 +14,10 @@ Poursuite des entretiens avec Cécile : les **fiches J, K et L** sont complété
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
 
+### 14:00 · CdC enrichi — gouvernance, recette, périmètre, doc livrable (objectif 10/10)
+
+- `cahier-des-charges.md` (+ HTML) : ajout des sections manquantes — périmètre/hors périmètre v1, critères d'acceptation et recette par phase (tests mesurables + anti-but vérifié), gouvernance (rôles Cécile/Jérémy/agent IA + rituel hebdo), spécifications techniques (stack, sécurité, sauvegardes), documentation livrable, et « concrètement pour Cécile » phase par phase.
+
 ### 23:55 · Cahier des charges v20261214T2353 rédigé
 
 - `documentation/cahier-des-charges.md` (+ HTML) : cahier des charges complet de la refonte du SI, versionné `20261214T2353`, retenant la **piste C (architecture mixte)** — cœur métier sur mesure (compta, charges, KPI, demandes, socle KPI existant) + Fotostudio conservé + site WordPress conservé + hub Activepieces (libre, MIT) + agent IA interchangeable (MCP / API OpenAI). Contenu : contexte, architecture, exigences transverses (Apple, open source, tâches planifiées, RGPD, SEO, notifications), spécifications fonctionnelles détaillées par domaine issues des fiches A–L avec priorités S/C/W, planning en 4 phases (cœur métier → hub+IA → tâches planifiées → rodage, 5 à 8 mois à temps partiel), budget (≈ 250–950 € de dépense réelle, ≈ 750–1 400 €/an), risques et mitigations. Prochaine étape : validation par Cécile puis démarrage Phase 1.
