@@ -1,5 +1,26 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 16/12/2026
+
+Intégration des règles de gestion des skills `traiter-demande` et `publier-version` dans l'**AGENTS.md** : la section « Gestion des branches et workflow git » est réécrite en trois volets — workflow d'une demande de développement, publication d'une version et règles de sécurité git.
+
+- 🔀 **Workflow d'une demande de développement enrichi** : arbre propre avant branchage, branche dédiée depuis `develop` (fusion de `origin/develop`), spécification OpenSpec d'abord (`openspec-propose` → commit `docs` → `openspec-update-change` si ajustement), implémentation (`openspec-apply-change`), tests automatisés + recette Cécile, documentation à jour, commit d'implémentation suffixé `@FXX`, archivage (`openspec-archive-change` + `openspec validate --specs --strict`), entrée CHANGELOG, push, merge sur `develop` et suppression de la branche.
+- 🏷️ **Publication de version avec contrôles préalables** : numéro `AAAAMMJJTHHMM` strictement postérieur au dernier tag et inexistant en local comme à distance, arbre propre, balises du CHANGELOG équilibrées, mise en version du CHANGELOG, merge `develop` → `main`, tag annoté poussé puis vérifié (le tag doit désigner le commit de `origin/main`), nettoyage final.
+- 🛡️ **Règles de sécurité git** : jamais de `git branch -D`, jamais de force push, jamais de tag publié supprimé ou déplacé ; en cas d'échec, s'arrêter et proposer une correction ; reprise après interruption de session en déduisant l'étape atteinte de l'état du dépôt.
+- 🧭 **Choix tranchés avec Jérémy** : versions `AAAAMMJJTHHMM` conservées (le semver `X.Y.Z` des skills génériques n'est pas adopté), agent autonome sur git (commit, push, merge, tag) ; les règles du présent AGENTS.md priment sur toute skill externe décrivant un workflow équivalent.
+
+<details>
+<summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 23:05 · Intégration des skills `traiter-demande` et `publier-version` à AGENTS.md
+
+- Lecture des skills utilisateurices `~/.vibe/skills/traiter-demande` (workflow complet d'une demande : branche → spécification OpenSpec → implémentation → tests → finalisation → merge → nettoyage) et `~/.vibe/skills/publier-version` (publication en 7 étapes : contrôles, mise en version du CHANGELOG, merge vers la branche principale, tag annoté, nettoyage).
+- Choix d'intégration : AGENTS.md (fichier injecté dans le contexte de tout agent IA travaillant sur le dépôt, quel que soit l'outil) plutôt qu'une copie des skills dans le projet ; les skills génériques restent disponibles pour d'autres projets.
+- Adaptations aux conventions du projet : versions `AAAAMMJJTHHMM` au lieu de `X.Y.Z`, branches `main`/`develop` au lieu de `master`, nommage `feat/FXX-nom` au lieu de `<type>-<us>-<nom>-<matricule>`, exécution des commandes git par l'agent (pas de mode pas-à-pas ni de merge request manuelle), suffixe `@FXX` en lieu et place de `@<us>`.
+- `git status --short` : arbre propre sur la branche `modif-agents` avant l'édition.
+
+</details>
+
 ## Le 15/12/2026
 
 Rédaction du **calendrier d'implémentation v20261215T0011** à destination de l'agent IA constructeur : 17 fonctionnalités (F01–F17) découpées en 4 phases, chacune avec spécification OpenSpec, implémentation, cas de tests et validation Cécile entre chaque. Matrice de dépendances fournie.

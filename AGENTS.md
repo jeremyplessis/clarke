@@ -54,20 +54,36 @@ La solution doit permettre de **confier des tâches planifiées au système** : 
 
 ## Gestion des branches et workflow git
 
-### Règles d'implémentation
+Cette section décrit le workflow complet d'une demande de développement et celui d'une publication de version. Si une skill externe décrit un workflow équivalent (p. ex. `traiter-demande` ou `publier-version`), **les règles du présent fichier priment** : versions au format `AAAAMMJJTHHMM`, branches `main`/`develop`, exécution directe des commandes git par l'agent.
 
-1. **Création d'une branche dédiée nommée** (`feat/FXX-nom`, `fix/…`, `docs/…`) **depuis `develop`**.
-2. **Travail dans la branche** dédiée (jamais directement sur `main` ni `develop`).
-3. Une fois le travail **testé** (tests unitaires OK + recette validée par Cécile) : commit + push.
-4. **Merge sur `develop`** + push + **suppression de la branche**.
+### Workflow d'une demande de développement
 
-### Règles de publication d'une version
+1. **Arbre de travail propre** avant de commencer : `git status --short` ne doit rien afficher. Sinon, signaler les fichiers en attente avant d'aller plus loin (ils seraient emportés sur la branche de travail).
+2. **Branche dédiée** au format `feat/FXX-nom`, `fix/…` ou `docs/…`, **créée depuis `develop`** (à jour de sa version distante : `git fetch origin` puis fusion de `origin/develop`). Jamais de travail directement sur `main` ni `develop`. En cas de conflit à la fusion, **s'arrêter**, lister les fichiers en conflit et proposer une résolution.
+3. **Spécification OpenSpec d'abord** : construire le change avec la skill `openspec-propose` (proposal, design, specs, tasks) sous `openspec/changes/<nom>/`, puis le committer (message de type `docs`). Toute demande d'ajustement ultérieure passe par `openspec-update-change`, suivie d'un nouveau commit `docs`.
+4. **Implémentation** du change avec la skill `openspec-apply-change`, puis **tests** : suites automatisées du projet + **recette validée par Cécile**. En cas d'échec d'un test ou de bug signalé : corriger, puis relancer les tests concernés, **sans repasser par la spécification** ; ne revenir à l'étape de spécification que si Cécile le demande explicitement.
+5. **Finalisation** :
+   - la **documentation** reflète tout ajout ou modification (option, commande, comportement) ;
+   - **commit d'implémentation** au format conventional commits (`feat:`/`fix:`), avec le suffixe `@FXX` quand le travail relève d'un change OpenSpec ;
+   - **archivage du change** (`openspec-archive-change`), puis contrôle : `openspec validate --specs --strict` (en cas d'erreur, **s'arrêter** et le signaler) ;
+   - **mise à jour du `CHANGELOG.md`** (voir « Suivi des changements ») + commit.
+6. **Push de la branche**, **merge sur `develop`** + push, puis **suppression de la branche**.
 
-1. **Numéro de version** : `AAAAMMJJTHHMM` (ex. : `20261215T0026`).
-2. **Regroupement des entrées CHANGELOG** du jour sous une entrée titrée `vAAAAMMJJTHHMM`.
-3. **Commit sur `develop`**.
+### Publication d'une version
+
+1. **Numéro de version** : `AAAAMMJJTHHMM` (ex. : `20261215T0026`), strictement postérieur au dernier tag (`git tag --sort=-v:refname | head -1`) et inexistant en local comme à distance (`git tag -l` et `git ls-remote --tags origin` vides).
+2. **Contrôles préalables** : arbre de travail propre (`git status --short` vide) ; balises du `CHANGELOG.md` équilibrées (`<details>` et `</details>` en nombre égal). En cas de contrôle non satisfait, **s'arrêter** et signaler le contrôle en cause.
+3. **Mise en version du CHANGELOG** : regroupement des entrées CHANGELOG du jour sous une entrée titrée `vAAAAMMJJTHHMM`, puis **commit sur `develop`**.
 4. **Merge `develop` → `main`** + push.
-5. **Tag annoté `vAAAAMMJJTHHMM`** sur `main`, avec un message récapitulatif.
+5. **Tag annoté `vAAAAMMJJTHHMM`** sur `main`, avec un message récapitulatif, puis push du tag. Vérifier ensuite que le tag désigne bien le commit de `origin/main` (`git ls-remote --tags origin` vs `git rev-parse origin/main`).
+6. **Nettoyage** : retour sur `develop` (à jour, `git pull origin develop`), suppression des branches de mise en version temporaires éventuelles.
+
+### Règles de sécurité git
+
+- **Jamais de `git branch -D`** (suppression forcée) : si `git branch -d` refuse (merge squash/rebase), le signaler et laisser la décision.
+- **Jamais de force push**, **jamais de suppression ou de déplacement d'un tag** déjà publié.
+- En cas d'échec à une étape (conflit, commande en erreur, contrôle non satisfait) : **s'arrêter, signaler et proposer une action corrective** — ne pas improviser.
+- **Reprise après interruption de session** : déduire l'étape atteinte de l'état du dépôt (branche courante, `git status --short`, commits de la branche `git log --oneline origin/develop..HEAD`, change OpenSpec actif ou archivé sous `openspec/changes/`, haut du `CHANGELOG.md` sur `develop` et `main`), puis la faire confirmer avant de reprendre.
 
 ## Style de rédaction des documents
 

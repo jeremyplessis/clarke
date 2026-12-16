@@ -142,6 +142,27 @@
   </header>
 
   <article class="entree">
+    <h2><span class="pastille"></span>Le 16/12/2026</h2>
+    <p class="resume">Intégration des règles de gestion des skills <code>traiter-demande</code> et <code>publier-version</code> dans l'<strong>AGENTS.md</strong> : la section « Gestion des branches et workflow git » est réécrite en trois volets — workflow d'une demande de développement, publication d'une version et règles de sécurité git.</p>
+    <ul class="resume">
+      <li>🔀 <strong>Workflow d'une demande de développement enrichi</strong> : arbre propre avant branchage, branche dédiée depuis <code>develop</code> (fusion de <code>origin/develop</code>), spécification OpenSpec d'abord (<code>openspec-propose</code> → commit <code>docs</code> → <code>openspec-update-change</code> si ajustement), implémentation (<code>openspec-apply-change</code>), tests automatisés + recette Cécile, documentation à jour, commit d'implémentation suffixé <code>@FXX</code>, archivage (<code>openspec-archive-change</code> + <code>openspec validate --specs --strict</code>), entrée CHANGELOG, push, merge sur <code>develop</code> et suppression de la branche.</li>
+      <li>🏷️ <strong>Publication de version avec contrôles préalables</strong> : numéro <code>AAAAMMJJTHHMM</code> strictement postérieur au dernier tag et inexistant en local comme à distance, arbre propre, balises du CHANGELOG équilibrées, mise en version du CHANGELOG, merge <code>develop</code> → <code>main</code>, tag annoté poussé puis vérifié (le tag doit désigner le commit de <code>origin/main</code>), nettoyage final.</li>
+      <li>🛡️ <strong>Règles de sécurité git</strong> : jamais de <code>git branch -D</code>, jamais de force push, jamais de tag publié supprimé ou déplacé ; en cas d'échec, s'arrêter et proposer une correction ; reprise après interruption de session en déduisant l'étape atteinte de l'état du dépôt.</li>
+      <li>🧭 <strong>Choix tranchés avec Jérémy</strong> : versions <code>AAAAMMJJTHHMM</code> conservées (le semver <code>X.Y.Z</code> des skills génériques n'est pas adopté), agent autonome sur git (commit, push, merge, tag) ; les règles du présent AGENTS.md priment sur toute skill externe décrivant un workflow équivalent.</li>
+    </ul>
+    <details>
+      <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+      <h3>⏱️ 23:05 · Intégration des skills <code>traiter-demande</code> et <code>publier-version</code> à AGENTS.md</h3>
+      <ul>
+        <li>Lecture des skills utilisateurices <code>~/.vibe/skills/traiter-demande</code> (workflow complet d'une demande : branche → spécification OpenSpec → implémentation → tests → finalisation → merge → nettoyage) et <code>~/.vibe/skills/publier-version</code> (publication en 7 étapes : contrôles, mise en version du CHANGELOG, merge vers la branche principale, tag annoté, nettoyage).</li>
+        <li>Choix d'intégration : <code>AGENTS.md</code> (fichier injecté dans le contexte de tout agent IA travaillant sur le dépôt, quel que soit l'outil) plutôt qu'une copie des skills dans le projet ; les skills génériques restent disponibles pour d'autres projets.</li>
+        <li>Adaptations aux conventions du projet : versions <code>AAAAMMJJTHHMM</code> au lieu de <code>X.Y.Z</code>, branches <code>main</code>/<code>develop</code> au lieu de <code>master</code>, nommage <code>feat/FXX-nom</code> au lieu de <code>&lt;type&gt;-&lt;us&gt;-&lt;nom&gt;-&lt;matricule&gt;</code>, exécution des commandes git par l'agent (pas de mode pas-à-pas ni de merge request manuelle), suffixe <code>@FXX</code> en lieu et place de <code>@&lt;us&gt;</code>.</li>
+        <li><code>git status --short</code> : arbre propre sur la branche <code>modif-agents</code> avant l'édition.</li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="entree">
     <h2><span class="pastille"></span>Le 15/12/2026</h2>
     <p class="resume">Rédaction du <strong>calendrier d'implémentation v20261215T0011</strong> à destination de l'agent IA constructeur : 17 fonctionnalités (F01–F17) en 4 phases, avec spécification OpenSpec, implémentation, cas de tests et validation Cécile entre chaque.</p>
     <ul class="resume">
