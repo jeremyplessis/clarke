@@ -142,7 +142,7 @@
   </header>
 
   <article class="entree">
-    <h2><span class="pastille"></span>Le 16/12/2026</h2>
+    <h2><span class="pastille"></span>v20261216T2305 — Le 16/12/2026</h2>
     <p class="resume">Intégration des règles de gestion des skills <code>traiter-demande</code> et <code>publier-version</code> dans l'<strong>AGENTS.md</strong> : la section « Gestion des branches et workflow git » est réécrite en trois volets — workflow d'une demande de développement, publication d'une version et règles de sécurité git.</p>
     <ul class="resume">
       <li>🔀 <strong>Workflow d'une demande de développement enrichi</strong> : arbre propre avant branchage, branche dédiée depuis <code>develop</code> (fusion de <code>origin/develop</code>), spécification OpenSpec d'abord (<code>openspec-propose</code> → commit <code>docs</code> → <code>openspec-update-change</code> si ajustement), implémentation (<code>openspec-apply-change</code>), tests automatisés + recette Cécile, documentation à jour, commit d'implémentation suffixé <code>@FXX</code>, archivage (<code>openspec-archive-change</code> + <code>openspec validate --specs --strict</code>), entrée CHANGELOG, push, merge sur <code>develop</code> et suppression de la branche.</li>
@@ -158,6 +158,11 @@
         <li>Choix d'intégration : <code>AGENTS.md</code> (fichier injecté dans le contexte de tout agent IA travaillant sur le dépôt, quel que soit l'outil) plutôt qu'une copie des skills dans le projet ; les skills génériques restent disponibles pour d'autres projets.</li>
         <li>Adaptations aux conventions du projet : versions <code>AAAAMMJJTHHMM</code> au lieu de <code>X.Y.Z</code>, branches <code>main</code>/<code>develop</code> au lieu de <code>master</code>, nommage <code>feat/FXX-nom</code> au lieu de <code>&lt;type&gt;-&lt;us&gt;-&lt;nom&gt;-&lt;matricule&gt;</code>, exécution des commandes git par l'agent (pas de mode pas-à-pas ni de merge request manuelle), suffixe <code>@FXX</code> en lieu et place de <code>@&lt;us&gt;</code>.</li>
         <li><code>git status --short</code> : arbre propre sur la branche <code>modif-agents</code> avant l'édition.</li>
+      </ul>
+
+      <h3>⏱️ 23:40 · Publication de la version v20261216T2305</h3>
+      <ul>
+        <li>Mise en version du CHANGELOG (md + HTML) : entrée du jour titrée <code>v20261216T2305</code>, commit sur <code>develop</code>, merge <code>develop</code> → <code>main</code>, tag annoté <code>v20261216T2305</code> sur <code>main</code>. Première version publiée du dépôt : elle couvre l'étude technique complète (cahier des charges v20261214T2353, calendrier d'implémentation v20261215T0011, spécifications OpenSpec F01–F17, règles de workflow git).</li>
       </ul>
     </details>
   </article>

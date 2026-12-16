@@ -1,6 +1,6 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
-## Le 16/12/2026
+## v20261216T2305 — Le 16/12/2026
 
 Intégration des règles de gestion des skills `traiter-demande` et `publier-version` dans l'**AGENTS.md** : la section « Gestion des branches et workflow git » est réécrite en trois volets — workflow d'une demande de développement, publication d'une version et règles de sécurité git.
 
@@ -18,6 +18,10 @@ Intégration des règles de gestion des skills `traiter-demande` et `publier-ver
 - Choix d'intégration : AGENTS.md (fichier injecté dans le contexte de tout agent IA travaillant sur le dépôt, quel que soit l'outil) plutôt qu'une copie des skills dans le projet ; les skills génériques restent disponibles pour d'autres projets.
 - Adaptations aux conventions du projet : versions `AAAAMMJJTHHMM` au lieu de `X.Y.Z`, branches `main`/`develop` au lieu de `master`, nommage `feat/FXX-nom` au lieu de `<type>-<us>-<nom>-<matricule>`, exécution des commandes git par l'agent (pas de mode pas-à-pas ni de merge request manuelle), suffixe `@FXX` en lieu et place de `@<us>`.
 - `git status --short` : arbre propre sur la branche `modif-agents` avant l'édition.
+
+### 23:40 · Publication de la version v20261216T2305
+
+- Mise en version du CHANGELOG (md + HTML) : entrée du jour titrée `v20261216T2305`, commit sur `develop`, merge `develop` → `main`, tag annoté `v20261216T2305` sur `main`. Première version publiée du dépôt : elle couvre l'étude technique complète (cahier des charges v20261214T2353, calendrier d'implémentation v20261215T0011, spécifications OpenSpec F01–F17, règles de workflow git).
 
 </details>
 
