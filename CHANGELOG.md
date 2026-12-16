@@ -6,9 +6,17 @@ Rédaction du **calendrier d'implémentation v20261215T0011** à destination de 
 
 - 📅 **Calendrier d'implémentation v20261215T0011** créé (md + HTML) : mode d'emploi OpenSpec (new → apply → tests → validation → archive), 17 fonctionnalités détaillées (spec, tests, dépendances, priorité S/C/W), matrice de dépendances (Mermaid), checklist agent IA.
 - 📐 **AGENTS.md** : nouvelles règles de workflow git — implémentation (branche dédiée depuis main + merge develop, travail dans la branche, commit+push après tests, merge sur develop) et publication de version (numéro AAAAMMJJTHHMM, regroupement CHANGELOG, commit develop, merge develop→master, tag sur master).
+- 🧪 **Spécifications OpenSpec F01–F17 rédigées** : un change OpenSpec complet par fonctionnalité du calendrier (proposal, specs, design, tasks) — 19 capacités, 90 exigences et 176 scénarios testables reprenant les cas de tests du calendrier ; validation stricte OK pour les 17.
 
 <details>
 <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 13:25 · Spécifications OpenSpec F01–F17 — les 17 changes de développement rédigés
+
+- `openspec/` : initialisation OpenSpec à la racine du dépôt (schéma spec-driven, langue française) + 17 changes `f01-…` à `f17-…`, un par fonctionnalité du calendrier d'implémentation. Chaque change contient `proposal.md` (pourquoi, quoi, capacités, impact et dépendances FXX), `specs/<capacité>/spec.md` (exigences SHALL/MUST + scénarios WHEN/THEN testables, cas d'erreur compris), `design.md` (choix techniques, alternatives rejetées, risques) et `tasks.md` (checklist de tâches vérifiables + workflow follow-up : cas de tests à Cécile, recette signée, archivage, commit `feat: FXX … (@FXX)`).
+- 19 capacités couvertes : `socle-technique`, `clients`, `demandes`, `factures`, `comptabilite`, `kpi`, `hub-automatisation`, `agent-ia`, `flux-demande-site`, `flux-facture-compta`, `tableau-de-bord`, `oeuvres`, `planning-hebdo`, `alertes-rdv`, `relance-fidelisation`, `recap-kpi-hebdo`, `rappel-cheque`, `performance`, `documentation-livrable`.
+- Bilan : 90 exigences, 176 scénarios, validation `openspec validate --changes --strict` 17/17 OK. F01 rédigée en référence, F02–F17 rédigées phase par phase en parallèle puis passées en revue. Branche de travail : `docs/specifications-openspec`.
+- `.agents/` et `.vibe/` : 7 skills OpenSpec projet installés par `openspec init` (new, apply, continue, ff, verify, archive, bulk-archive).
 
 ### 00:45 · Règles de workflow git affinées (validation des propositions)
 

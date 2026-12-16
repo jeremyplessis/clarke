@@ -147,9 +147,18 @@
     <ul class="resume">
       <li>📅 <strong>Calendrier d'implémentation v20261215T0011</strong> créé (md + HTML) : mode d'emploi OpenSpec, 17 fonctionnalités détaillées (spec, tests, dépendances, priorité S/C/W), matrice de dépendances, checklist agent IA.</li>
       <li>📐 <strong>AGENTS.md</strong> : nouvelles règles de workflow git — implémentation (branche dédiée, merge develop, commit+push, merge develop) et publication de version (numéro AAAAMMJJTHHMM, regroupement CHANGELOG, merge develop→master, tag).</li>
+      <li>🧪 <strong>Spécifications OpenSpec F01–F17 rédigées</strong> : un change OpenSpec complet par fonctionnalité du calendrier (proposal, specs, design, tasks) — 19 capacités, 90 exigences et 176 scénarios testables reprenant les cas de tests du calendrier ; validation stricte OK pour les 17.</li>
     </ul>
     <details>
       <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+      <h3>⏱️ 13:25 · Spécifications OpenSpec F01–F17 — les 17 changes de développement rédigés</h3>
+      <ul>
+        <li><code>openspec/</code> : initialisation OpenSpec à la racine du dépôt (schéma spec-driven, langue française) + 17 changes <code>f01-…</code> à <code>f17-…</code>, un par fonctionnalité du calendrier d'implémentation. Chaque change contient <code>proposal.md</code> (pourquoi, quoi, capacités, impact et dépendances FXX), <code>specs/&lt;capacité&gt;/spec.md</code> (exigences SHALL/MUST + scénarios WHEN/THEN testables, cas d'erreur compris), <code>design.md</code> (choix techniques, alternatives rejetées, risques) et <code>tasks.md</code> (checklist de tâches vérifiables + workflow follow-up : cas de tests à Cécile, recette signée, archivage, commit <code>feat: FXX … (@FXX)</code>).</li>
+        <li>19 capacités couvertes : <code>socle-technique</code>, <code>clients</code>, <code>demandes</code>, <code>factures</code>, <code>comptabilite</code>, <code>kpi</code>, <code>hub-automatisation</code>, <code>agent-ia</code>, <code>flux-demande-site</code>, <code>flux-facture-compta</code>, <code>tableau-de-bord</code>, <code>oeuvres</code>, <code>planning-hebdo</code>, <code>alertes-rdv</code>, <code>relance-fidelisation</code>, <code>recap-kpi-hebdo</code>, <code>rappel-cheque</code>, <code>performance</code>, <code>documentation-livrable</code>.</li>
+        <li>Bilan : 90 exigences, 176 scénarios, validation <code>openspec validate --changes --strict</code> 17/17 OK. F01 rédigée en référence, F02–F17 rédigées phase par phase en parallèle puis passées en revue. Branche de travail : <code>docs/specifications-openspec</code>.</li>
+        <li><code>.agents/</code> et <code>.vibe/</code> : 7 skills OpenSpec projet installés par <code>openspec init</code> (new, apply, continue, ff, verify, archive, bulk-archive).</li>
+      </ul>
+
       <h3>⏱️ 00:45 · Règles de workflow git affinées (validation des propositions)</h3>
       <ul>
         <li>AGENTS.md : branche depuis <code>develop</code>, nommage <code>feat/FXX-nom</code>, tests = unitaires + recette Cécile, merge develop + suppression branche, publication sur <code>main</code> avec tag annoté <code>vAAAAMMJJTHHMM</code>. Revue Jérémy retirée (validation utilisateur).</li>
