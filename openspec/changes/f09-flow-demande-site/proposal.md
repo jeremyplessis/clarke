@@ -9,8 +9,8 @@ Aujourd'hui, une demande arrivant via le formulaire du site atterrit dans Fotost
 ## What Changes
 
 - Construction du flow Activepieces **F1 `demande-site-to-kpi`** (annexe A.4, séquence A.8.1) déclenché par le webhook du site WordPress à chaque nouvelle demande.
-- **Créer/mettre à jour le client** dans le cœur métier via l'API (rattachement par email ; mise à jour si le client existe déjà).
-- **Création automatique de la demande** dans le cœur métier, statut « recue », canal « formulaire ».
+- **Créer/mettre à jour le client** dans clarke via l'API (rattachement par email ; mise à jour si le client existe déjà).
+- **Création automatique de la demande** dans clarke, statut « recue », canal « formulaire ».
 - Appel à l'**agent IA** (prompt `demande-reponse.md` versionné) pour générer un **brouillon de réponse**.
 - Dépôt du **brouillon dans Fotostudio** via le connecteur MCP, prêt à relire et envoyer ; la demande passe au statut « qualifiee » une fois le brouillon déposé.
 - Gestion gracieuse des demandes incomplètes (sans email notamment).
@@ -28,7 +28,7 @@ Aujourd'hui, une demande arrivant via le formulaire du site atterrit dans Fotost
 ## Impact
 
 - **Hub** : nouveau flow Activepieces F1, exporté/versionné dans `hub/flows/`.
-- **Cœur métier** : aucune modification du code — le flow consomme les endpoints `/clients` et `/demandes` de F02/F03 ; le passage « qualifiee » se fait par le `PATCH` de statut existant.
+- **Clarke** : aucune modification du code — le flow consomme les endpoints `/clients` et `/demandes` de F02/F03 ; le passage « qualifiee » se fait par le `PATCH` de statut existant.
 - **Outils externes** : site WordPress inchangé (webhook sortant existant) ; Fotostudio reçoit le brouillon via son connecteur MCP, sans modification de l'outil.
 - **Agent IA** : le prompt `demande-reponse.md` (amorcé en F08) est finalisé ici.
 - **Impact aval** : la saisie automatique alimente les KPI de F06 et le tableau de bord de F11 ; prépare la relance 1 an (F15).

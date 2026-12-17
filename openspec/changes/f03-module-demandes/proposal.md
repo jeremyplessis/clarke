@@ -4,7 +4,7 @@
 
 ## Why
 
-Aujourd'hui, chaque demande reçue via le formulaire du site doit être ressaisie à la main dans l'outil KPI après traitement dans Fotostudio — une double saisie pénible et risquée : sans suivi, Cécile perd la trace des demandes et de ses taux de conversion ([fiche C](../../../documentation/fiches-cas-utilisation/fiche-c.md)). Avec le référentiel clients de [F02](../f02-module-clients/) en place, ce change donne au cœur métier son outil de suivi des demandes, brique S du projet : c'est lui qui alimentera les KPI (F06), le flow site → Fotostudio → KPI (F09) et la relance 1 an bébé (F15).
+Aujourd'hui, chaque demande reçue via le formulaire du site doit être ressaisie à la main dans l'outil KPI après traitement dans Fotostudio — une double saisie pénible et risquée : sans suivi, Cécile perd la trace des demandes et de ses taux de conversion ([fiche C](../../../documentation/fiches-cas-utilisation/fiche-c.md)). Avec le référentiel clients de [F02](../f02-module-clients/) en place, ce change donne dans clarke son outil de suivi des demandes, brique S du projet : c'est lui qui alimentera les KPI (F06), le flow site → Fotostudio → KPI (F09) et la relance 1 an bébé (F15).
 
 ## What Changes
 
@@ -17,7 +17,7 @@ Aujourd'hui, chaque demande reçue via le formulaire du site doit être ressaisi
 
 ### New Capabilities
 
-- `demandes` : suivi des demandes entrantes du cœur métier — enregistrement rattaché à un client, pipeline de statuts avec changement persisté, filtres par canal et type, écran pipeline avec glisser-déposer.
+- `demandes` : suivi des demandes entrantes de clarke — enregistrement rattaché à un client, pipeline de statuts avec changement persisté, filtres par canal et type, écran pipeline avec glisser-déposer.
 
 ### Modified Capabilities
 

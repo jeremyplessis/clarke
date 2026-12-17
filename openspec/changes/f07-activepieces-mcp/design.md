@@ -2,14 +2,14 @@
 
 ## Context
 
-La piste C (cahier des charges) fait du hub d'automatisation l'orchestrateur reliant site WordPress, Fotostudio, cœur métier et agent IA. Le socle technique existe (F01 : serveur, Docker, HTTPS, JWT). Références : annexe A.4 (flows), A.6 (`hub/`), A.7 (environnements). Ce change ne construit aucun flow métier — il pose le hub et ses connexions.
+La piste C (cahier des charges) fait du hub d'automatisation l'orchestrateur reliant site WordPress, Fotostudio, clarke et agent IA. Le socle technique existe (F01 : serveur, Docker, HTTPS, JWT). Références : annexe A.4 (flows), A.6 (`hub/`), A.7 (environnements). Ce change ne construit aucun flow métier — il pose le hub et ses connexions.
 
 ## Goals / Non-Goals
 
 **Goals**
 - Activepieces auto-hébergé, démarrable par `docker compose up -d` dans `hub/`, accessible en HTTPS authentifié.
 - Connecteurs MCP Fotostudio et site WordPress testés et opérationnels (lecture).
-- Le hub peut s'authentifier auprès de l'API du cœur métier (jeton JWT en variable d'environnement).
+- Le hub peut s'authentifier auprès de l'API de clarke (jeton JWT en variable d'environnement).
 - Secrets hors du dépôt ; erreurs de connexion tracées et compréhensibles.
 
 **Non-Goals**
@@ -26,7 +26,7 @@ Retenu par le cahier des charges : libre, gratuit, support MCP natif, 100 % auto
 Fotostudio et le site WordPress exposent des connecteurs MCP ; le hub s'y branche directement (cahier des charges §6 et §7). Les exports CSV / webhooks restent le plan de secours documenté en cas d'indisponibilité d'un connecteur — ce mécanisme de secours ne sera développé que si nécessaire. **Alternative rejetée** : parsing d'exports CSV dès le départ (plus fragile, moins temps réel).
 
 ### Secrets en variables d'environnement
-Clés d'API Fotostudio/WordPress, jeton JWT du cœur, secrets internes Activepieces : injectés via un fichier `.env` non versionné, documenté par `.env.example`. Cohérent avec le choix de F01. **Alternative rejetée** : coffre-fort de secrets dédié (surdimensionné pour une micro-entreprise).
+Clés d'API Fotostudio/WordPress, jeton JWT de clarke, secrets internes Activepieces : injectés via un fichier `.env` non versionné, documenté par `.env.example`. Cohérent avec le choix de F01. **Alternative rejetée** : coffre-fort de secrets dédié (surdimensionné pour une micro-entreprise).
 
 ### HTTPS + authentification au niveau du hub
 Terminaison TLS sur le reverse proxy déjà en place (F01), redirection HTTP→HTTPS. L'interface Activepieces reste protégée par ses propres comptes, créés lors du déploiement.

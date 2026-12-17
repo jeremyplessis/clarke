@@ -1,7 +1,7 @@
 # Spec Delta — `oeuvres`
 
 ## Purpose
-Le module œuvres trace dans le cœur métier le catalogue artistique de Cécile et ses ventes, en remplaçant l'Excel de compta artiste devenu indigne de confiance (fiche J). Il relie chaque vente à une facture de type « oeuvre » et aux écritures comptables générées automatiquement, de bout en bout.
+Le module œuvres trace dans clarke le catalogue artistique de Cécile et ses ventes, en remplaçant l'Excel de compta artiste devenu indigne de confiance (fiche J). Il relie chaque vente à une facture de type « oeuvre » et aux écritures comptables générées automatiquement, de bout en bout.
 
 ## ADDED Requirements
 

@@ -1,7 +1,7 @@
 # Spec Delta — `tableau-de-bord`
 
 ## Purpose
-Le tableau de bord est l'écran d'accueil du cœur métier : il réunit en un seul endroit les chiffres du mois, ce qui demande une action aujourd'hui, et les rendez-vous à venir. Il supprime la consultation éparpillée entre Excel, KPI et Fotostudio qui caractérise le pilotage actuel.
+Le tableau de bord est l'écran d'accueil de clarke : il réunit en un seul endroit les chiffres du mois, ce qui demande une action aujourd'hui, et les rendez-vous à venir. Il supprime la consultation éparpillée entre Excel, KPI et Fotostudio qui caractérise le pilotage actuel.
 
 ## ADDED Requirements
 

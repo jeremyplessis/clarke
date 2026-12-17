@@ -6,7 +6,7 @@
 - [ ] 1.2 Écrire les modèles et schémas de validation correspondants — vérification : insertion d'un planning et d'une tâche via l'ORM OK, doublon rejeté
 - [ ] 1.3 Mettre en place la définition des tâches récurrentes (table ou écran de saisie : libellé, périodicité) avec quelques tâches de test — vérification : les tâches récurrentes de test sont lues par le service de génération
 
-## 2. API planning du cœur métier
+## 2. API planning de clarke
 
 - [ ] 2.1 Implémenter les endpoints de génération et lecture du planning (générer/régénérer une semaine de façon idempotente, lister les plannings, détail d'une semaine) — vérification : deux appels de génération pour la même semaine ne créent pas de doublon
 - [ ] 2.2 Implémenter le cochage/décochage et l'ajout de tâches manuelles (état `faite` persisté, tâche manuelle rattachée à une semaine) — vérification : tâche cochée → rechargement → toujours cochée
@@ -14,13 +14,13 @@
 
 ## 3. Flow F3 dans Activepieces
 
-- [ ] 3.1 Créer le flow `planning-hebdo` (cron dimanche 20h) : récupération des RDV Fotostudio de la semaine suivante via le connecteur MCP, lecture des tâches récurrentes, appel de l'API de génération du cœur — vérification : déclenchement manuel du flow en recette génère le planning attendu
+- [ ] 3.1 Créer le flow `planning-hebdo` (cron dimanche 20h) : récupération des RDV Fotostudio de la semaine suivante via le connecteur MCP, lecture des tâches récurrentes, appel de l'API de génération de clarke — vérification : déclenchement manuel du flow en recette génère le planning attendu
 - [ ] 3.2 Gérer l'échec propre : Fotostudio indisponible → incident signalé à Cécile (notification + mail), planning partiel uniquement s'il n'existe pas déjà — vérification : test avec connecteur coupé, aucun RDV inventé, Cécile avertie
 - [ ] 3.3 Exporter le flow dans `hub/flows/` — vérification : le fichier d'export versionné reflète le flow déployé en recette
 
 ## 4. Notifications
 
-- [ ] 4.1 Enregistrer une notification « planning de la semaine » dans le cœur, visible dans la zone alertes du tableau de bord — vérification : après génération, la notification apparaît sur `/`
+- [ ] 4.1 Enregistrer une notification « planning de la semaine » dans clarke, visible dans la zone alertes du tableau de bord — vérification : après génération, la notification apparaît sur `/`
 - [ ] 4.2 Envoyer le mail récapitulatif du planning (RDV + tâches de la semaine) via le connecteur mail du hub — vérification : mail reçu en recette avec le contenu de la semaine générée
 - [ ] 4.3 Écrire les tests des notifications (présence appli + envoi mail) — vérification : `pytest tests/test_flows.py` passe
 

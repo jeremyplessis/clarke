@@ -9,16 +9,16 @@ Aujourd'hui, chaque paiement reçu déclenche une chaîne entièrement manuelle 
 ## What Changes
 
 - Construction du flow Activepieces **F2 `facture-to-compta`** déclenché par le webhook Fotostudio « paiement reçu » (à chaque paiement).
-- **Création de la facture** dans le cœur métier via `POST /factures` (rattachement par `fotostudio_id`, type de facture : acompte / solde / produit / carte cadeau).
+- **Création de la facture** dans clarke via `POST /factures` (rattachement par `fotostudio_id`, type de facture : acompte / solde / produit / carte cadeau).
 - **Marquage payée** via `PATCH /factures/{id}/payer` avec date et moyen de paiement.
-- **Écritures comptables générées automatiquement** par le cœur (débit banque / crédit produit — mécanisme de F04) et **mise à jour des KPI**.
+- **Écritures comptables générées automatiquement** par clarke (débit banque / crédit produit — mécanisme de F04) et **mise à jour des KPI**.
 - **Idempotence** : un paiement Fotostudio déjà traité (webhook rejoué ou doublon) est ignoré sans erreur ni écriture en double.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `flux-facture-compta` : automatisation du traitement d'un paiement Fotostudio — création de la facture dans le cœur, marquage payée, génération automatique des écritures comptables et mise à jour des KPI, avec détection des paiements en double.
+- `flux-facture-compta` : automatisation du traitement d'un paiement Fotostudio — création de la facture dans clarke, marquage payée, génération automatique des écritures comptables et mise à jour des KPI, avec détection des paiements en double.
 
 ### Modified Capabilities
 
@@ -27,7 +27,7 @@ Aujourd'hui, chaque paiement reçu déclenche une chaîne entièrement manuelle 
 ## Impact
 
 - **Hub** : nouveau flow Activepieces F2, exporté/versionné dans `hub/flows/`.
-- **Cœur métier** : aucune modification du code — le flow consomme les endpoints `/factures` et `/factures/{id}/payer` de F04 (écritures auto et MAJ KPI déjà implémentées).
+- **Clarke** : aucune modification du code — le flow consomme les endpoints `/factures` et `/factures/{id}/payer` de F04 (écritures auto et MAJ KPI déjà implémentées).
 - **Fotostudio** : inchangé — le flow s'appuie sur son webhook « paiement reçu » et son identifiant de facture.
 - **Impact aval** : alimente le calcul URSSAF (F05), les KPI (F06), le tableau de bord (F11) et le rappel chèque (F16, flow F7).
 - **Conséquence métier** : l'Excel de suivi annuel n'a plus à être tenu à la main pour ces paiements.

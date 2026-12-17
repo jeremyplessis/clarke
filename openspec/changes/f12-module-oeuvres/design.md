@@ -7,14 +7,14 @@ La table `oeuvres` existe depuis F01 (schéma A.1) mais aucun module ne l'exploi
 ## Goals / Non-Goals
 
 **Goals**
-- CRUD œuvres + écran `/oeuvres` cohérent avec les écrans existants du cœur.
+- CRUD œuvres + écran `/oeuvres` cohérent avec les écrans existants de clarke.
 - Une vente d'œuvre = une facture type « oeuvre » (numérotation F04) + écritures via le paiement, sans ressaisie.
 - Traçabilité : une œuvre vendue ne disparaît pas (suppression refusée), l'historique alimente la compta artiste.
 
 **Non-Goals**
 - Pas de galerie d'images des œuvres en v1 (champs texte uniquement ; le stockage d'images est un sujet « migration C→B »).
 - Pas de veille automatique des opportunités d'exposition ni d'envoi de candidatures (hors périmètre v1, fiche J).
-- Pas de remplacement de la facturation Fotostudio : le cœur trace la vente pour la compta artiste ; Fotostudio reste maître des factures émises pour les clients.
+- Pas de remplacement de la facturation Fotostudio : clarke trace la vente pour la compta artiste ; Fotostudio reste maître des factures émises pour les clients.
 
 ## Decisions
 
@@ -33,7 +33,7 @@ Liste filtrable par statut, actions « ajouter œuvre » / « marquer réservee 
 ## Risks / Trade-offs
 
 - [Prix affiché à l'œuvre divergent de la facture réelle Fotostudio (remise, négociation)] → Le prix HT saisi à la création est repris par défaut dans la facture ; possibilité de modifier le montant à la vente ; l'écart éventuel reste visible dans la compta.
-- [Double facturation si Cécile facture aussi dans Fotostudio] → Convention documentée : le cœur trace la vente artiste, Fotostudio peut émettre la facture client ; le rapprochement se fait sur le numéro de facture noté dans les deux outils ; risque accepté (volume faible, priorité W).
+- [Double facturation si Cécile facture aussi dans Fotostudio] → Convention documentée : clarke trace la vente artiste, Fotostudio peut émettre la facture client ; le rapprochement se fait sur le numéro de facture noté dans les deux outils ; risque accepté (volume faible, priorité W).
 - [Périmètre « veille expositions » tentant en cours de route] → Explicitement hors périmètre v1 (cahier des charges) ; note d'amélioration documentée.
 
 ## Migration Plan

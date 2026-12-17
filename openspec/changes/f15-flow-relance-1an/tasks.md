@@ -1,6 +1,6 @@
 # Tasks — F15 : Flow F4, relance fidélisation « 1 an bébé »
 
-## 1. Sélection des familles dans le cœur métier
+## 1. Sélection des familles dans clarke
 
 - [ ] 1.1 Implémenter l'endpoint de sélection des clients « premier anniversaire du jour » (date_naissance = date du jour − 1 an exactement) — vérification : avec des clients de test (J−1 an, J−11 mois, J−13 mois, sans date), seul le client J−1 an est retourné
 - [ ] 1.2 Écrire les tests de sélection (anniversaire exact retenu, sans date_naissance ignoré sans erreur, aucun résultat → liste vide) — vérification : `pytest tests/` passe

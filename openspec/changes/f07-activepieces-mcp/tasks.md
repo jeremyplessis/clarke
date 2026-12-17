@@ -8,8 +8,8 @@
 
 ## 2. Secrets et configuration
 
-- [ ] 2.1 Créer `hub/.env.example` listant toutes les variables attendues (clés API Fotostudio et WordPress, jeton JWT du cœur, secrets internes Activepieces) et ajouter `.env` au `.gitignore` — vérification : `git grep` ne trouve aucun secret en clair dans le dépôt
-- [ ] 2.2 Provisionner le jeton JWT du hub pour l'API du cœur métier et le charger par variable d'environnement — vérification : un appel authentifié de test depuis le hub vers `GET /health` protégé du cœur aboutit
+- [ ] 2.1 Créer `hub/.env.example` listant toutes les variables attendues (clés API Fotostudio et WordPress, jeton JWT de clarke, secrets internes Activepieces) et ajouter `.env` au `.gitignore` — vérification : `git grep` ne trouve aucun secret en clair dans le dépôt
+- [ ] 2.2 Provisionner le jeton JWT du hub pour l'API de clarke et le charger par variable d'environnement — vérification : un appel authentifié de test depuis le hub vers `GET /health` protégé de clarke aboutit
 
 ## 3. Connecteur MCP Fotostudio
 

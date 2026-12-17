@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Pilotage comptable du cœur métier : calcul automatique du montant URSSAF trimestriel et des charges à mettre de côté depuis les écritures, consultation des écritures filtrables par période et catégorie avec solde de banque, et export CSV depuis l'écran `/compta`.
+Pilotage comptable de clarke : calcul automatique du montant URSSAF trimestriel et des charges à mettre de côté depuis les écritures, consultation des écritures filtrables par période et catégorie avec solde de banque, et export CSV depuis l'écran `/compta`.
 
 ## ADDED Requirements
 

@@ -2,12 +2,12 @@
 
 ## Context
 
-F02 livre le référentiel clients. Ce change branche la table `factures` (schéma A.1) et la génération d'écritures dans `ecritures` (comptes `411 | 512 | 6xx | 7xx` déjà posés par F01). Fotostudio reste l'outil de facturation client (PDF, contrat, encaissement) : le cœur métier en enregistre le miroir comptable, alimenté soit manuellement depuis `/factures`, soit par le hub (flow F2 / F10, séquence A.8-2 : `POST /factures` puis `PATCH /factures/{id}/payer`). Références : annexe A.1, A.2, A.3 (écran `/factures`), A.6 (`compta_service.py`, `facture_service.py`), A.8 (séquence 2).
+F02 livre le référentiel clients. Ce change branche la table `factures` (schéma A.1) et la génération d'écritures dans `ecritures` (comptes `411 | 512 | 6xx | 7xx` déjà posés par F01). Fotostudio reste l'outil de facturation client (PDF, contrat, encaissement) : le clarke en enregistre le miroir comptable, alimenté soit manuellement depuis `/factures`, soit par le hub (flow F2 / F10, séquence A.8-2 : `POST /factures` puis `PATCH /factures/{id}/payer`). Références : annexe A.1, A.2, A.3 (écran `/factures`), A.6 (`compta_service.py`, `facture_service.py`), A.8 (séquence 2).
 
 ## Goals / Non-Goals
 
 **Goals**
-- Miroir fidèle des factures Fotostudio dans le cœur, numéroté sans trou.
+- Miroir fidèle des factures Fotostudio dans clarke, numéroté sans trou.
 - Paiement = transaction unique : statut, date, moyen et écritures (débit `512` / crédit `7xx`) en une opération atomique.
 - Idempotence du point de vue du hub : un webhook rejoué ne crée ni double statut ni double écriture.
 - Base saine pour F05 (URSSAF, charges) et F06 (KPI) : les écritures portent la période et la catégorie.
@@ -19,8 +19,8 @@ F02 livre le référentiel clients. Ce change branche la table `factures` (sché
 
 ## Decisions
 
-### Numérotation `FAAAA-NNN` générée par le cœur
-Le numéro est attribué par le serveur au moment de la création (`facture_service.py`), séquence annuelle stockée en base, incrémentation dans une transaction SQLite (verrou d'écriture) pour éviter tout trou ou doublon en création simultanée. L'année du numéro est l'année de la date d'émission. **Alternative rejetée** : reprendre le numéro Fotostudio comme clé (format non garanti stable, et le calendrier impose une séquence sans trou côté cœur) ; **alternative rejetée** : compteur en mémoire (perdu au redémarrage).
+### Numérotation `FAAAA-NNN` générée par clarke
+Le numéro est attribué par le serveur au moment de la création (`facture_service.py`), séquence annuelle stockée en base, incrémentation dans une transaction SQLite (verrou d'écriture) pour éviter tout trou ou doublon en création simultanée. L'année du numéro est l'année de la date d'émission. **Alternative rejetée** : reprendre le numéro Fotostudio comme clé (format non garanti stable, et le calendrier impose une séquence sans trou côté clarke) ; **alternative rejetée** : compteur en mémoire (perdu au redémarrage).
 
 ### Écritures au paiement, schéma simplifié débit 512 / crédit 7xx
 Conformément au calendrier et à la séquence A.8-2, les écritures sont générées par `PATCH /factures/{id}/payer` : débit compte `512` (banque) et crédit compte `7xx` (produit) pour le montant TTC encaissé, rattachées à la facture (`facture_id`) avec catégorie `banque`/`vente`. Le compte `411` (client) reste réservé aux évolutions (lettrage), non requis par le périmètre v1. **Alternative rejetée** : écritures à l'émission (débit `411`/crédit `7xx`) + lettrage au encaissement (juste en comptabilité mais complexité inutile ici ; réversible sans casser les specs : le comportement observable reste « paiement → écritures »).
@@ -37,7 +37,7 @@ Liste, filtre par statut, colonne lien Fotostudio (URL construite depuis `fotost
 ## Risks / Trade-offs
 
 - [Numéro attribué mais création qui échoue = trou potentiel] → Attribution dans la même transaction que l'INSERT de la facture.
-- [Écart cœur ↔ Fotostudio (facture payée là-bas, pas ici)] → Le statut du cœur est mis à jour par l'action manuelle ou par le flow F10 ; l'écran affiche le lien Fotostudio pour contrôle visuel rapide.
+- [Écart clarke ↔ Fotostudio (facture payée là-bas, pas ici)] → Le statut de clarke est mis à jour par l'action manuelle ou par le flow F10 ; l'écran affiche le lien Fotostudio pour contrôle visuel rapide.
 - [Montants stockés en centimes entiers] → Conventions A.1 (`int`) respectées : tous les montants en centimes d'euro pour éviter tout flottant en compta.
 
 ## Migration Plan

@@ -25,7 +25,7 @@ La fidélisation par le mail « 1 an du bébé » est aujourd'hui semi-manuelle 
 
 ## Impact
 
-- **Nouveau code** : flow F4 exporté dans `hub/flows/`, prompt `agent-ia/prompts/relance-1an.md` versionné, endpoint de sélection des clients anniversaires dans le cœur métier.
-- **Dépendances** : F08 (agent IA interchangeable, couche d'abstraction) et F09 (patterns d'appels hub → cœur → Fotostudio déjà éprouvés) — matrice de dépendances du calendrier.
+- **Nouveau code** : flow F4 exporté dans `hub/flows/`, prompt `agent-ia/prompts/relance-1an.md` versionné, endpoint de sélection des clients anniversaires dans clarke.
+- **Dépendances** : F08 (agent IA interchangeable, couche d'abstraction) et F09 (patterns d'appels hub → clarke → Fotostudio déjà éprouvés) — matrice de dépendances du calendrier.
 - **Systèmes externes** : Fotostudio/Gmail en écriture (envoi du mail) ; le site WordPress n'est pas concerné.
 - **RGPD** : envoi automatique de mail à des clients existants (relation établie, offre liée à la prestation passée) ; information des clients déjà couverte par les exigences transverses.

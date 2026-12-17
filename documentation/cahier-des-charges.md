@@ -12,7 +12,7 @@ Cécile Plessis Photographe exerce en micro-entreprise à Cahors, sur deux activ
 
 Le présent cahier des charges retient la **piste C — architecture mixte** recommandée par l'[étude technique](etude-technique.md) 🌿 :
 
-- 🏢 un **cœur métier sur mesure** (compta, charges, KPI, demandes) développé à partir du socle [KPI](glossaire.md#kpi) existant ;
+- 🏢 un **clarke sur mesure** (compta, charges, KPI, demandes) développé à partir du socle [KPI](glossaire.md#kpi) existant ;
 - 📋 **Fotostudio conservé** pour les réservations, contrats, facturation et galeries ;
 - 🌐 **site WordPress conservé** comme vitrine ;
 - 🤖 un **hub d'automatisation** ([Activepieces](glossaire.md#activepieces), libre et gratuit) + un **agent IA interchangeable** pour relier le tout et automatiser le [workflow](glossaire.md#workflow).
@@ -60,7 +60,7 @@ flowchart TB
         ap(("⚙️ Activepieces<br/>(libre, gratuit, auto-hébergé)"))
         ia["🧠 Agent IA<br/>(Claude / Mistral / autre — interchangeable)"]
     end
-    subgraph coeur["🏢 Cœur métier sur mesure (socle KPI existant)"]
+    subgraph clarke["🏢 Clarke sur mesure (socle KPI existant)"]
         db[("💽 SQLite")]
         compta["💰 Compta & charges"]
         kpi["📈 KPI & demandes"]
@@ -72,22 +72,22 @@ flowchart TB
     rs --> metr --> ap
     mail --> ap
     ap <--> foto
-    ap <--> coeur
+    ap <--> clarke
     ap <--> ia
-    coeur --> db
+    clarke --> db
 ```
 
 ### Les trois briques
 
 | Brique | Rôle | Technologie | Licence / coût |
 |---|---|---|---|
-| 🏢 **Cœur métier** | Compta, charges, KPI, demandes — la source de vérité pour ces données | Python 3.13 / [SQLite](glossaire.md#sqlite), étendu depuis l'outil KPI existant | Libre, 0 € |
+| 🏢 **Clarke** | Compta, charges, KPI, demandes — la source de vérité pour ces données | Python 3.13 / [SQLite](glossaire.md#sqlite), étendu depuis l'outil KPI existant | Libre, 0 € |
 | 🤖 **Hub + agent IA** | Orchestration des flux, tâches planifiées, agent IA interchangeable | [Activepieces](glossaire.md#activepieces) auto-hébergé + agent IA branché via [MCP](glossaire.md#mcp) / API compatible OpenAI | Activepieces : MIT, 0 € — agent IA : abonnement chat (~15–22 €/mois) + API au token (~1–70 €/an selon modèle) |
 | 📋 **Fotostudio + site** | Réservations, contrats, facturation, galeries, vitrine | SaaS existants, connecteurs MCP | Fotostudio 29 €/mois, site déjà en place |
 
 ### Hébergement
 
-- Le cœur métier et le hub tournent sur un **serveur distinct** des machines de Cécile : **VPS** (~8 €/mois) ou **serveur dédié à domicile sous Linux** (électricité ~30–60 €/an, maintenance à assumer).
+- Le clarke et le hub tournent sur un **serveur distinct** des machines de Cécile : **VPS** (~8 €/mois) ou **serveur dédié à domicile sous Linux** (électricité ~30–60 €/an, maintenance à assumer).
 - Le site WordPress reste sur son hébergement mutualisé OVH (inchangé).
 - Sauvegardes automatiques de la base SQLite et des configurations du hub.
 
@@ -99,7 +99,7 @@ flowchart TB
 |---|---|---|
 | 🍎 **100 % compatible Apple** | Interface utilisable sur Mac et iPhone, aucune dépendance Windows | AGENTS.md, état des lieux |
 | 🔄 **Agent IA interchangeable** | Branché derrière une interface standard (MCP / API OpenAI), prompts et outils versionnés dans le dépôt, changement d'agent = changement de config | AGENTS.md, étude technique |
-| 🆓 **Open source et gratuit au maximum** | Briques cœur en logiciels libres (Activepieces MIT, SQLite, Python), aucun nouveau SaaS payant sans justification explicite | AGENTS.md, étude technique |
+| 🆓 **Open source et gratuit au maximum** | briques cœur en logiciels libres (Activepieces MIT, SQLite, Python), aucun nouveau SaaS payant sans justification explicite | AGENTS.md, étude technique |
 | ⏰ **Tâches planifiées** | Envois de mails, relances, planning de travail confiés au hub | AGENTS.md, fiche L |
 | 🔔 **Notifications** | Dans l'appli + récap hebdomadaire + alerte iPhone pour RDV < 1h et relance client en retard | Questions transverses |
 | 💾 **Données** | Tout conserver indéfiniment ; exports à définir plus tard | Questions transverses |
@@ -112,23 +112,23 @@ flowchart TB
 
 Chaque domaine reprend les enseignements des fiches du [recueil des cas d'utilisation](fiches-cas-utilisation/index.md). Les priorités sont celles exprimées par Cécile : **S** = bloquant, **C** = important, **W** = souhaitable.
 
-### 1. Cœur métier — Comptabilité, charges, déclarations (fiches D, H, J — priorité S/C)
+### 1. Clarke — Comptabilité, charges, déclarations (fiches D, H, J — priorité S/C)
 
 | Besoin | Détail | Priorité |
 |---|---|---|
 | Supprimer la chaîne manuelle facture → Excel → comptes → papier | Dès réception d'un paiement, marquer la facture réglée dans Fotostudio, générer les écritures compta, calculer les charges | **S** (fiche D) |
 | Calcul automatique du montant URSSAF trimestriel | Depuis les écritures, sans recalcul manuel | **C** (fiche H) |
-| Fiabiliser la comptabilité artiste | Remplacer le vieux Excel (onglets en doublon, formules cassées) par la base unique du cœur métier | **W** (fiche J) |
+| Fiabiliser la comptabilité artiste | Remplacer le vieux Excel (onglets en doublon, formules cassées) par la base unique de clarke | **W** (fiche J) |
 | Déclaration URSSAF automatisée si possible | Pré-remplissage, à défaut : alerte + montant calculé | **C** (fiche H) |
 
-### 2. Cœur métier — KPI et pilotage (fiche K — priorité C)
+### 2. Clarke — KPI et pilotage (fiche K — priorité C)
 
 | Besoin | Détail | Priorité |
 |---|---|---|
 | Un seul endroit pour tous les chiffres | CA du mois vs année précédente, nombre de demandes, taux de conversion — depuis Fotostudio + compta, sans ressaisie | **C** |
 | Alertes intelligentes | « Ce qui ne va pas » + conseils d'amélioration dans le récap hebdo | **C** |
 
-### 3. Cœur métier — Suivi des demandes (fiche C — priorité S)
+### 3. Clarke — Suivi des demandes (fiche C — priorité S)
 
 | Besoin | Détail | Priorité |
 |---|---|---|
@@ -164,7 +164,7 @@ Le site reste la vitrine. Son connecteur MCP permet de pousser des contenus (blo
 
 ### 8. Photographie artistique (fiche J — priorité W)
 
-Ventes d'œuvres tracées dans le cœur métier (compta artiste), veille automatique des opportunités d'exposition avec envoi de candidatures.
+Ventes d'œuvres tracées dans clarke (compta artiste), veille automatique des opportunités d'exposition avec envoi de candidatures.
 
 ---
 
@@ -172,10 +172,10 @@ Ventes d'œuvres tracées dans le cœur métier (compta artiste), veille automat
 
 | Dans le périmètre v1 ✅ | Hors périmètre v1 ❌ (peut attendre la migration C→B) |
 |---|---|
-| Cœur métier : compta, charges, KPI, demandes | CRM complet avec historique Fotostudio migré |
-| Hub Activepieces + agent IA interchangeable | Agenda et réservations dans le cœur (Fotostudio reste) |
-| Flux demande → Fotostudio → KPI automatique | Galeries clients dans le cœur (Fotostudio reste) |
-| Flux facture → compta automatique | Contrats/facturation dans le cœur (Fotostudio reste) |
+| Clarke : compta, charges, KPI, demandes | CRM complet avec historique Fotostudio migré |
+| Hub Activepieces + agent IA interchangeable | Agenda et réservations dans clarke (Fotostudio reste) |
+| Flux demande → Fotostudio → KPI automatique | Galeries clients dans clarke (Fotostudio reste) |
+| Flux facture → compta automatique | Contrats/facturation dans clarke (Fotostudio reste) |
 | Planning hebdo auto + alertes RDV | Publication auto Instagram/Facebook (API restreintes, Metricool reste) |
 | Relances fidélisation (1 an bébé) | Module photo artistique avancé (veille auto d'expos en v1, le reste plus tard) |
 | Notifications (appli + récap hebdo + iPhone) | Refonte du site WordPress (hors sujet, Thrive Architect conservé) |
@@ -189,8 +189,8 @@ Chaque phase se termine par une **recette** validée par Cécile selon des crit�
 
 | Phase | Critère d'acceptation | Comment vérifier |
 |---|---|---|
-| Phase 1 — Cœur métier | Une facture Fotostudio génère automatiquement les écritures compta + le calcul des charges, sans aucune saisie manuelle dans Excel | Test sur 3 factures réelles (acompte, solde, carte cadeau) |
-| Phase 1 — Cœur métier | Le montant URSSAF trimestriel se calcule seul depuis les écritures | Comparaison avec le calcul manuel actuel sur un trimestre passé |
+| Phase 1 — Clarke | Une facture Fotostudio génère automatiquement les écritures compta + le calcul des charges, sans aucune saisie manuelle dans Excel | Test sur 3 factures réelles (acompte, solde, carte cadeau) |
+| Phase 1 — Clarke | Le montant URSSAF trimestriel se calcule seul depuis les écritures | Comparaison avec le calcul manuel actuel sur un trimestre passé |
 | Phase 2 — Hub + IA | Une demande arrivant via le formulaire du site est rattachée à Fotostudio ET saisie dans le suivi, sans intervention | Test avec 5 demandes fictives |
 | Phase 2 — Hub + IA | L'agent IA peut être remplacé par un autre modèle en changeant une seule configuration | Test avec 2 fournisseurs différents (ex. Claude → Mistral) |
 | Phase 3 — Tâches planifiées | Le planning de la semaine suivante est généré automatiquement chaque dimanche soir, avec alertes RDV | Vérification sur 4 semaines consécutives |
@@ -217,13 +217,13 @@ Chaque phase se termine par une **recette** validée par Cécile selon des crit�
 
 | Couche | Choix | Justification |
 |---|---|---|
-| Langage / framework cœur | Python 3.13 (socle KPI existant) | Réutilise le code déjà éprouvé, pas de réécriture |
+| Langage / framework clarke | Python 3.13 (socle KPI existant) | Réutilise le code déjà éprouvé, pas de réécriture |
 | Base de données | [SQLite](glossaire.md#sqlite) (fichier unique) | Simple, sauvegardable, suffisant pour une micro-entreprise |
 | Hub d'automatisation | [Activepieces](glossaire.md#activepieces) auto-hébergé (licence MIT) | Libre, gratuit, support MCP natif, 100 % auto-hébergeable |
 | Agent IA | Interchangeable via [MCP](glossaire.md#mcp) / API compatible OpenAI | Aucune dépendance fournisseur (exigence transverse) |
 | Prompts et outils de l'agent | Versionnés dans le dépôt git du projet | Indépendants du fournisseur, traçables |
 | Interface utilisateur | Web responsive (Mac + iPhone), aucune appli native | 100 % compatible Apple sans développement natif |
-| Hébergement | VPS (~8 €/mois) ou serveur dédié à domicile sous Linux | Cœur + hub sur serveur distinct des postes clients |
+| Hébergement | VPS (~8 €/mois) ou serveur dédié à domicile sous Linux | Clarke + hub sur serveur distinct des postes clients |
 | Sauvegardes | BDD SQLite + configs hub : backup auto quotidien + copie externe hebdomadaire | Protection contre perte/panne |
 | Sécurité | HTTPS, authentification forte, mots de passe hashés, [RGPD](glossaire.md#rgpd) (droit à l'effacement, information) | Conformité légale, protection des données clients |
 
@@ -233,7 +233,7 @@ Chaque phase se termine par une **recette** validée par Cécile selon des crit�
 
 À la fin du projet, les documents suivants seront produits et versionnés :
 
-- 📘 **Manuel utilisateur** pour Cécile (md + HTML) : comment utiliser le cœur métier au quotidien.
+- 📘 **Manuel utilisateur** pour Cécile (md + HTML) : comment utiliser le clarke au quotidien.
 - 📗 **Documentation technique** (md + HTML) : schéma de la base de données, architecture, procédures de déploiement, de sauvegarde et de restauration.
 - 🤖 **Prompts et définitions d'outils de l'agent IA** : versionnés dans le dépôt, documentés indépendamment du fournisseur.
 - 📋 **Cahier de recette** : résultats des tests de chaque phase, signé par Cécile.
@@ -250,7 +250,7 @@ gantt
     title Planning de réalisation — Piste C (5 à 8 mois)
     dateFormat YYYY-MM
     axisFormat %b %Y
-    section 🏢 Cœur métier
+    section 🏢 Clarke
     Socle KPI + base SQLite sécurisée     :a1, 2027-01, 3w
     Module compta & charges              :a2, after a1, 4w
     Module KPI & demandes                  :a3, after a2, 3w
@@ -270,7 +270,7 @@ gantt
 
 | Phase | Contenu | Durée | Cumul |
 |---|---|---|---|
-| **Phase 1 — Cœur métier** | Socle sécurisé, compta & charges, KPI & demandes | 10 semaines | ~2,5 mois |
+| **Phase 1 — Clarke** | Socle sécurisé, compta & charges, KPI & demandes | 10 semaines | ~2,5 mois |
 | **Phase 2 — Hub + IA** | Activepieces déployé, agent IA interchangeable branché, flux demande et facture automatisés | 10 semaines | ~5 mois |
 | **Phase 3 — Tâches planifiées** | Planning auto, relances, brouillons de réponses | 6 semaines | ~6,5 mois |
 | **Phase 4 — Rodage** | Tests, ajustements, recette avec Cécile | 4 semaines | **~7,5 mois** |
@@ -312,7 +312,7 @@ Cécile + Jérémy : ≈ 100 à 150 h, valorisés ≈ 5 000 à 7 500 € à 50 �
 | Claude Pro (chat quotidien) | ~252 € |
 | API IA agent (modèle léger type Haiku/Small) | ≈ 20 – 50 € |
 | Activepieces auto-hébergé (MIT) | 0 € |
-| Hébergement cœur + hub (VPS) | ~100 € |
+| Hébergement clarke + hub (VPS) | ~100 € |
 | Domaine | ~15 € |
 | **Total annuel** | **≈ 750 – 1 400 €/an** (marge haute si modèle IA premium) |
 
@@ -325,7 +325,7 @@ Cécile + Jérémy : ≈ 100 à 150 h, valorisés ≈ 5 000 à 7 500 € à 50 �
 | Risque | Niveau | Mitigation |
 |---|---|---|
 | 🔌 Connecteurs MCP Fotostudio/site à maintenir | 🟡 Moyen | Exports CSV / webhooks en secours ; tests à chaque mise à jour |
-| 🔄 Cohérence des données cœur ↔ Fotostudio | 🟡 Moyen | Le cœur est la source de vérité pour compta/KPI ; Fotostudio pour RDV/factures |
+| 🔄 Cohérence des données clarke ↔ Fotostudio | 🟡 Moyen | Le clarke est la source de vérité pour compta/KPI ; Fotostudio pour RDV/factures |
 | 📉 Sous-estimation du périmètre | 🟡 Moyen | Livraison par phases avec validation à chaque étape |
 | 🖼️ Stockage futur des galeries (si migration vers B) | 🟢 Faible | Hors périmètre v1 — documenté dans la [migration C→B](migration-c-vers-b.md) |
 | 🧑‍💻 Disponibilité de Cécile pour valider | 🟢 Faible | Rythme temps partiel déjà intégré |
@@ -345,7 +345,7 @@ Cécile + Jérémy : ≈ 100 à 150 h, valorisés ≈ 5 000 à 7 500 € à 50 �
 ## 📌 Prochaines étapes
 
 1. ✅ Validation de ce cahier des charges par Cécile
-2. 🏗️ Démarrage de la Phase 1 (cœur métier) — socle KPI + compta
+2. 🏗️ Démarrage de la Phase 1 (clarke) — socle KPI + compta
 3. 🔄 Mise en place du hub Activepieces en parallèle
 
 ---
@@ -456,9 +456,9 @@ erDiagram
     }
 ```
 
-## A.2 🌐 API REST du cœur métier
+## A.2 🌐 API REST de clarke
 
-Base URL : `https://coeur.cecileplessis.com/api/v1`
+Base URL : `https://clarke.cecileplessis.com/api/v1`
 
 | Méthode | Endpoint | Description | Payload exemple |
 |---|---|---|---|
@@ -495,8 +495,8 @@ Authentification : token JWT (émis par le hub Activepieces après authentificat
 
 | # | Nom du flow | Déclencheur | Étapes | Fréquence |
 |---|---|---|---|---|
-| F1 | `demande-site-to-kpi` | Webhook site WordPress (MCP) | 1. Recevoir payload demande → 2. Créer/MAJ client dans cœur via API → 3. Créer demande avec statut « reçue » → 4. Appeler agent IA pour brouillon réponse → 5. Créer brouillon dans Fotostudio | À chaque demande |
-| F2 | `facture-to-compta` | Webhook Fotostudio (paiement reçu) | 1. Recevoir facture Fotostudio → 2. POST `/factures` cœur → 3. PATCH `/factures/{id}/payer` → 3. Écritures auto générées → 4. MAJ KPI | À chaque paiement |
+| F1 | `demande-site-to-kpi` | Webhook site WordPress (MCP) | 1. Recevoir payload demande → 2. Créer/MAJ client dans clarke via API → 3. Créer demande avec statut « reçue » → 4. Appeler agent IA pour brouillon réponse → 5. Créer brouillon dans Fotostudio | À chaque demande |
+| F2 | `facture-to-compta` | Webhook Fotostudio (paiement reçu) | 1. Recevoir facture Fotostudio → 2. POST `/factures` clarke → 3. PATCH `/factures/{id}/payer` → 3. Écritures auto générées → 4. MAJ KPI | À chaque paiement |
 | F3 | `planning-hebdo` | Cron dimanche 20h | 1. GET RDV Fotostudio semaine suivante → 2. GET tâches récurrentes → 3. Générer planning → 4. Notifier Cécile (appli + mail récap) | Hebdomadaire |
 | F4 | `relance-1an` | Cron quotidien 9h | 1. Chercher clients avec date_naissance = aujourd'hui - 1 an → 2. Appeler agent IA (prompt F4) pour mail personnalisé → 3. Envoyer via Fotostudio/Gmail | Quotidien |
 | F5 | `alerte-rdv` | Cron toutes les 15 min | 1. GET prochains RDV < 1h → 2. Notifier iPhone (push) | Toutes les 15 min |
@@ -542,7 +542,7 @@ sortie: mail structuré (3 sections max)
 ## A.6 📁 Arborescence du code
 
 ```
-coeur-metier/
+clarke/
 ├── app/
 │   ├── __init__.py
 │   ├── main.py              # point d'entrée FastAPI/Flask
@@ -578,7 +578,7 @@ coeur-metier/
 ├── docs/
 │   └── ...                  # documentation technique
 ├── Dockerfile
-├── docker-compose.yml       # cœur + hub + BDD
+├── docker-compose.yml       # clarke + hub + BDD
 └── README.md
 ```
 
@@ -588,7 +588,7 @@ coeur-metier/
 |---|---|---|---|
 | 🧪 **Dev** | `http://localhost:8000` | Mac Studio (Cécile) ou poste Jérémy | BDD de test (fixtures) |
 | 🧪 **Recette** | `https://recette.cecileplessis.com` | VPS dédié recette | Copie anonymisée de la prod |
-| 🟢 **Prod** | `https://coeur.cecileplessis.com` | VPS prod ou serveur dédié domicile | Données réelles |
+| 🟢 **Prod** | `https://clarke.cecileplessis.com` | VPS prod ou serveur dédié domicile | Données réelles |
 
 Déploiement : `docker-compose up -d` (build CI sur push `main`). Rollback : `docker-compose down && git checkout <tag-precedent> && docker-compose up -d`.
 
@@ -603,17 +603,17 @@ sequenceDiagram
     participant Site as 🌐 Site WordPress
     participant Hub as ⚙️ Activepieces
     participant IA as 🤖 Agent IA
-    participant Coeur as 🏢 Cœur métier
+    participant Clarke as 🏢 Clarke
     participant Foto as 📋 Fotostudio
     Site->>Hub: POST webhook (nouvelle demande)
-    Hub->>Coeur: POST /api/v1/clients (créer/MAJ client)
-    Coeur-->>Hub: client_id
-    Hub->>Coeur: POST /api/v1/demandes {client_id, canal: formulaire, ...}
-    Coeur-->>Hub: demande_id, statut=reçue
+    Hub->>Clarke: POST /api/v1/clients (créer/MAJ client)
+    Clarke-->>Hub: client_id
+    Hub->>Clarke: POST /api/v1/demandes {client_id, canal: formulaire, ...}
+    Clarke-->>Hub: demande_id, statut=reçue
     Hub->>IA: prompt demande-réponse (client + type séance)
     IA-->>Hub: brouillon de réponse
     Hub->>Foto: créer brouillon mail (MCP)
-    Hub->>Coeur: PATCH /demandes/{id} statut=qualifiee
+    Hub->>Clarke: PATCH /demandes/{id} statut=qualifiee
 ```
 
 ### Séquence 2 : paiement → compta (flow F2)
@@ -622,16 +622,16 @@ sequenceDiagram
 sequenceDiagram
     participant Foto as 📋 Fotostudio
     participant Hub as ⚙️ Activepieces
-    participant Coeur as 🏢 Cœur métier
+    participant Clarke as 🏢 Clarke
     participant BDD as 💽 SQLite
     Foto->>Hub: webhook "paiement reçu" (facture_id, montant, date)
-    Hub->>Coeur: POST /api/v1/factures {fotostudio_id, montant_ht, ...}
-    Coeur->>BDD: INSERT facture (statut=emise)
-    Hub->>Coeur: PATCH /factures/{id}/payer {date, moyen}
-    Coeur->>BDD: UPDATE facture statut=payee
-    Coeur->>BDD: INSERT écritures (débit banque, crédit produit)
-    Coeur->>BDD: UPDATE kpi (CA du mois)
-    Coeur-->>Hub: facture_id, écritures générées
+    Hub->>Clarke: POST /api/v1/factures {fotostudio_id, montant_ht, ...}
+    Clarke->>BDD: INSERT facture (statut=emise)
+    Hub->>Clarke: PATCH /factures/{id}/payer {date, moyen}
+    Clarke->>BDD: UPDATE facture statut=payee
+    Clarke->>BDD: INSERT écritures (débit banque, crédit produit)
+    Clarke->>BDD: UPDATE kpi (CA du mois)
+    Clarke-->>Hub: facture_id, écritures générées
 ```
 
 

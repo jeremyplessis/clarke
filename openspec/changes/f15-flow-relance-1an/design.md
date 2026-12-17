@@ -2,7 +2,7 @@
 
 ## Context
 
-La fiche I décrit le processus actuel : mails programmés dans Fotostudio, validés un par un par Cécile pour personnaliser prénom et civilité — avec des oublis. L'agent IA interchangeable est en place (F08, couche LiteLLM + `agent-ia/config.yaml`) et le flow F1 (F09) a déjà éprouvé la chaîne hub → cœur métier → agent IA → Fotostudio. Ce change ajoute le flow F4 de l'annexe A.4 et le prompt `relance-1an.md` de l'annexe A.5. Priorité W : opportunité commerciale, non bloquante.
+La fiche I décrit le processus actuel : mails programmés dans Fotostudio, validés un par un par Cécile pour personnaliser prénom et civilité — avec des oublis. L'agent IA interchangeable est en place (F08, couche LiteLLM + `agent-ia/config.yaml`) et le flow F1 (F09) a déjà éprouvé la chaîne hub → clarke → agent IA → Fotostudio. Ce change ajoute le flow F4 de l'annexe A.4 et le prompt `relance-1an.md` de l'annexe A.5. Priorité W : opportunité commerciale, non bloquante.
 
 ## Goals / Non-Goals
 
@@ -18,8 +18,8 @@ La fiche I décrit le processus actuel : mails programmés dans Fotostudio, vali
 
 ## Decisions
 
-### Sélection des clients par le cœur métier, pas par le flow
-Le flow appelle une API du cœur (clients dont `date_naissance` = date du jour − 1 an). Le cœur connaît la table `clients` (annexe A.1) et garantit un filtrage testable ; le flow reste de l'orchestration pure. **Alternative rejetée** : requête SQL embarquée dans Activepieces (non testable, logique métier hors dépôt versionné).
+### Sélection des clients par le clarke, pas par le flow
+Le flow appelle une API de clarke (clients dont `date_naissance` = date du jour − 1 an). Le clarke connaît la table `clients` (annexe A.1) et garantit un filtrage testable ; le flow reste de l'orchestration pure. **Alternative rejetée** : requête SQL embarquée dans Activepieces (non testable, logique métier hors dépôt versionné).
 
 ### Prompt `relance-1an.md` versionné, format annexe A.5
 Le prompt suit le canevas de l'annexe A.5 (rôle, tâche, personnalisation `{{client.prenom}}`, `{{bebe.prenom}}`, `{{bebe.sexe}}`, contenu, ton, sortie « objet + corps »). Il vit dans `agent-ia/prompts/` et passe par la couche d'abstraction F08 : changer de fournisseur IA = changer `config.yaml`. Le sexe du bébé (pour « il/elle ») est lu depuis les données client/séance disponibles (notes ou fiche Fotostudio) ; à défaut, formulation neutre. **Alternative rejetée** : texte de mail figé sans IA (supprime la personnalisation, raison d'être du besoin).
@@ -28,14 +28,14 @@ Le prompt suit le canevas de l'annexe A.5 (rôle, tâche, personnalisation `{{cl
 Le mail part par le connecteur MCP Fotostudio (cohérent avec le process actuel : mails déjà programmés dans Fotostudio) ; Gmail reste le secours en cas d'indisponibilité. **Alternative rejetée** : SMTP dédié (un compte de plus à gérer pour un gain nul).
 
 ### Idempotence par marqueur d'envoi
-Comme pour F14, un marqueur persistant côté cœur (client + date anniversaire déjà traitée) empêche tout double envoi si le cron rejoue ou redémarre. Le marqueur n'est posé qu'après envoi accepté, permettant une nouvelle tentative le lendemain en cas d'échec — la fenêtre d'opportunité de quelques jours reste acceptable pour une relance.
+Comme pour F14, un marqueur persistant côté clarke (client + date anniversaire déjà traitée) empêche tout double envoi si le cron rejoue ou redémarre. Le marqueur n'est posé qu'après envoi accepté, permettant une nouvelle tentative le lendemain en cas d'échec — la fenêtre d'opportunité de quelques jours reste acceptable pour une relance.
 
 ### Heure d'exécution 9h
 Conforme à l'annexe A.4 : assez tôt pour arriver le matin, après la fenêtre de sauvegardes nocturnes ; l'envoi automatique suppose relation établie et offre liée à la prestation passée (cadre RGPD des exigences transverses).
 
 ## Risks / Trade-offs
 
-- [Mail automatique qui partirait à une famille qui ne le souhaite pas] → Consentement/désinscription gérés via les réglages notifications du cœur et la conformité RGPD posée dès F01 ; Cécile reste alertée de chaque envoi (journal).
+- [Mail automatique qui partirait à une famille qui ne le souhaite pas] → Consentement/désinscription gérés via les réglages notifications de clarke et la conformité RGPD posée dès F01 ; Cécile reste alertée de chaque envoi (journal).
 - [Données de personnalisation incomplètes (sexe du bébé absent)] → Formulation neutre par défaut, jamais de prénom erroné ; les champs manquants sont signalés dans le journal du flow.
 - [Hallucination de l'agent IA sur l'offre] → Le prompt contraint strictement le contenu (offre tirage 3 mois, ton court) ; l'objet et le corps sont vérifiés par les cas de tests avant l'anniversaire réel.
 - [Famille fêtant l'anniversaire un autre jour (naissance à 23h55, prématurés, etc.)] → La règle stricte « date exacte − 1 an » est celle du calendrier ; tolérance de quelques jours possible en paramètre du flow sans changement de spec.

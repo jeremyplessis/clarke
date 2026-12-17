@@ -4,11 +4,11 @@
 
 ## Why
 
-Le SI actuel de Cécile Plessis disperse ses données entre une douzaine d'outils non reliés ([état des lieux](../../../documentation/etat-des-lieux.md)). La piste C retenue par le [cahier des charges](../../../documentation/cahier-des-charges.md) repose sur un cœur métier sur mesure qui n'existe pas encore : avant de construire les modules (clients, demandes, factures, compta, KPI), il faut un socle technique sain — base de données unique, API REST sécurisée, déploiement reproductible. C'est la première brique de la Phase 1, sans dépendance.
+Le SI actuel de Cécile Plessis disperse ses données entre une douzaine d'outils non reliés ([état des lieux](../../../documentation/etat-des-lieux.md)). La piste C retenue par le [cahier des charges](../../../documentation/cahier-des-charges.md) repose sur un clarke sur mesure qui n'existe pas encore : avant de construire les modules (clients, demandes, factures, compta, KPI), il faut un socle technique sain — base de données unique, API REST sécurisée, déploiement reproductible. C'est la première brique de la Phase 1, sans dépendance.
 
 ## What Changes
 
-- Création du projet `coeur-metier/` en **Python 3.13** (réutilisation du socle KPI existant), selon l'arborescence du cahier des charges (annexe A.6).
+- Création du projet `clarke/` en **Python 3.13** (réutilisation du socle KPI existant), selon l'arborescence du cahier des charges (annexe A.6).
 - Création de la base **SQLite** avec les **8 tables** du schéma de référence (annexe A.1) : `clients`, `demandes`, `seances`, `factures`, `ecritures`, `comptes`, `oeuvres`, `kpis`.
 - Mise en place d'une **API REST** minimale avec endpoint de santé `GET /health`.
 - **Authentification JWT** sur l'API (token émis après authentification de Cécile).
@@ -19,7 +19,7 @@ Le SI actuel de Cécile Plessis disperse ses données entre une douzaine d'outil
 
 ### New Capabilities
 
-- `socle-technique` : fondations techniques du cœur métier — base de données SQLite de référence, healthcheck API, authentification JWT, conteneurisation/environnements et sauvegardes automatiques.
+- `socle-technique` : fondations techniques de clarke — base de données SQLite de référence, healthcheck API, authentification JWT, conteneurisation/environnements et sauvegardes automatiques.
 
 ### Modified Capabilities
 
@@ -27,7 +27,7 @@ Le SI actuel de Cécile Plessis disperse ses données entre une douzaine d'outil
 
 ## Impact
 
-- **Nouveau code** : dépôt `coeur-metier/` complet (structure, `db/schema.sql`, `app/models.py`, `Dockerfile`, `docker-compose.yml`).
+- **Nouveau code** : dépôt `clarke/` complet (structure, `db/schema.sql`, `app/models.py`, `Dockerfile`, `docker-compose.yml`).
 - **Impact aval** : toutes les fonctionnalités F02–F17 dépendent de ce socle (matrice de dépendances du calendrier).
 - **Infrastructure** : serveur distinct des machines de Cécile (VPS ~8 €/mois ou serveur dédié domicile sous Linux) ; aucune modification de Fotostudio ni du site WordPress.
 - **Sécurité** : HTTPS, mots de passe hashés, conformité RGPD posée dès le socle.

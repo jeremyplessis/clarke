@@ -24,21 +24,21 @@ Pour chaque fonctionnalité (F01, F02…) :
 
 ```mermaid
 flowchart LR
-    P1["Phase 1<br/>Cœur métier<br/>F01–F06"] --> P2["Phase 2<br/>Hub + IA<br/>F07–F12"]
+    P1["Phase 1<br/>Clarke<br/>F01–F06"] --> P2["Phase 2<br/>Hub + IA<br/>F07–F12"]
     P2 --> P3["Phase 3<br/>Tâches planifiées<br/>F13–F16"]
     P3 --> P4["Phase 4<br/>Rodage<br/>F17"]
 ```
 
 | Phase | Fonctionnalités | Durée | Cumul |
 |---|---|---|---|
-| Phase 1 — Cœur métier | F01 → F06 | 10 sem. | ~2,5 mois |
+| Phase 1 — Clarke | F01 → F06 | 10 sem. | ~2,5 mois |
 | Phase 2 — Hub + agent IA | F07 → F12 | 10 sem. | ~5 mois |
 | Phase 3 — Tâches planifiées | F13 → F16 | 6 sem. | ~6,5 mois |
 | Phase 4 — Rodage | F17 | 4 sem. | ~7,5 mois |
 
 ---
 
-## 🔨 Phase 1 — Cœur métier (F01–F06)
+## 🔨 Phase 1 — Clarke (F01–F06)
 
 ### F01 — Socle technique + base de données sécurisée
 
@@ -137,7 +137,7 @@ flowchart LR
 | Étape | Détail |
 |---|---|
 | Spécification | Flow Activepieces F1 (CdC A.4). Webhook site → créer/MAJ client → créer demande → agent IA génère brouillon réponse → brouillon dans Fotostudio |
-| Implémentation | Flow F1 dans Activepieces, appel API cœur métier, prompt `demande-reponse.md` |
+| Implémentation | Flow F1 dans Activepieces, appel API clarke, prompt `demande-reponse.md` |
 | Cas de tests | 1. Envoyer 5 demandes fictives via formulaire site 2. Vérifier : client créé, demande statut « reçue », brouillon dans Fotostudio 3. Demande sans email → gérée gracieusement |
 | Validation | CdC critère recette Phase 2 : 5 demandes fictives passent de bout en bout sans intervention |
 | Priorité | S (fiche C) |
@@ -147,9 +147,9 @@ flowchart LR
 
 | Étape | Détail |
 |---|---|
-| Spécification | Flow Activepieces F2 (CdC A.4). Webhook paiement Fotostudio → POST facture cœur → PATCH payer → écritures auto + MAJ KPI |
+| Spécification | Flow Activepieces F2 (CdC A.4). Webhook paiement Fotostudio → POST facture clarke → PATCH payer → écritures auto + MAJ KPI |
 | Implémentation | Flow F2, séquence CdC A.8 |
-| Cas de tests | 1. Simuler 3 paiements Fotostudio (acompte, solde, produit) 2. Vérifier écritures générées dans cœur 3. KPI MAJ 4. Paiement en double → ignoré sans erreur |
+| Cas de tests | 1. Simuler 3 paiements Fotostudio (acompte, solde, produit) 2. Vérifier écritures générées dans clarke 3. KPI MAJ 4. Paiement en double → ignoré sans erreur |
 | Validation | Cécile vérifie que sa compta se met à jour toute seule |
 | Priorité | S (fiche D) |
 | Dépendances | F04, F07 |
@@ -158,7 +158,7 @@ flowchart LR
 
 | Étape | Détail |
 |---|---|
-| Spécification | Écran `/` du cœur métier affichant : KPI du mois (F06), alertes du jour, prochains RDV Fotostudio, demandes en attente de réponse |
+| Spécification | Écran `/` de clarke affichant : KPI du mois (F06), alertes du jour, prochains RDV Fotostudio, demandes en attente de réponse |
 | Implémentation | Template dashboard, appels API internes + MCP Fotostudio pour les RDV |
 | Cas de tests | 1. KPI du mois affichés 2. Alertes cliquables → détail 3. Prochains RDV Fotostudio affichés 4. Demandes en attente visibles |
 | Validation | Cécile ouvre le dashboard et retrouve toutes ses infos au même endroit |

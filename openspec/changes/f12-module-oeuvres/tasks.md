@@ -22,7 +22,7 @@
 ## 4. Recette et documentation
 
 - [ ] 4.1 Réaliser la recette de vente fictive de bout en bout — vérification : créer une œuvre → la marquer vendue → facture « oeuvre » générée → la payer → écritures compta visibles
-- [ ] 4.2 Rédiger la documentation du module (`docs/` : gestion du catalogue, procédure de vente, convention cœur/Fotostudio pour les ventes artiste) — vérification : une vente est réalisable en suivant uniquement la documentation
+- [ ] 4.2 Rédiger la documentation du module (`docs/` : gestion du catalogue, procédure de vente, convention clarke/Fotostudio pour les ventes artiste) — vérification : une vente est réalisable en suivant uniquement la documentation
 
 ## Workflow follow-up
 

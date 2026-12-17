@@ -2,7 +2,7 @@
 
 ## 1. Structure du dépôt
 
-- [ ] 1.1 Créer l'arborescence `coeur-metier/` conforme à l'annexe A.6 du cahier des charges (`app/`, `routes/`, `services/`, `db/`, `tests/`, `Dockerfile`, `docker-compose.yml`) — vérification : `tree coeur-metier` correspond à A.6
+- [ ] 1.1 Créer l'arborescence `clarke/` conforme à l'annexe A.6 du cahier des charges (`app/`, `routes/`, `services/`, `db/`, `tests/`, `Dockerfile`, `docker-compose.yml`) — vérification : `tree clarke` correspond à A.6
 - [ ] 1.2 Initialiser le projet Python 3.13 avec dépendances verrouillées (fastapi, sqlalchemy, pydantic, jwt, bcrypt) — vérification : installation des dépendances reproductible
 
 ## 2. Base de données
@@ -20,7 +20,7 @@
 
 ## 4. Conteneurisation et environnements
 
-- [ ] 4.1 Écrire `Dockerfile` et `docker-compose.yml` (cœur + BDD) avec configuration par variables d'environnement — vérification : `docker-compose up -d` démarre et `GET /health` répond
+- [ ] 4.1 Écrire `Dockerfile` et `docker-compose.yml` (clarke + BDD) avec configuration par variables d'environnement — vérification : `docker-compose up -d` démarre et `GET /health` répond
 - [ ] 4.2 Définir les 3 environnements dev/recette/prod (annexe A.7) et documenter le rollback — vérification : procédure de rollback exécutée avec succès sur l'environnement de dev
 - [ ] 4.3 Configurer HTTPS + redirection HTTP→HTTPS sur la recette — vérification : accès en HTTP redirigé, certificat valide
 

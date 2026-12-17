@@ -20,7 +20,7 @@ Le hub Activepieces est déployé (F07). Les flows à venir (F09, F15, F16) ont 
 ## Decisions
 
 ### Couche d'abstraction type LiteLLM
-LiteLLM fournit un format d'appel unifié (compatible OpenAI) vers Claude, Mistral et la plupart des fournisseurs, en Python comme le cœur. **Alternatives rejetées** : SDK natif par fournisseur (code à modifier à chaque changement, contraire à l'exigence) ; proxy SaaS type OpenRouter (dépendance externe payante) ; héberger un modèle local (qualité insuffisante, complexité).
+LiteLLM fournit un format d'appel unifié (compatible OpenAI) vers Claude, Mistral et la plupart des fournisseurs, en Python comme clarke. **Alternatives rejetées** : SDK natif par fournisseur (code à modifier à chaque changement, contraire à l'exigence) ; proxy SaaS type OpenRouter (dépendance externe payante) ; héberger un modèle local (qualité insuffisante, complexité).
 
 ### Configuration déclarative versionnée
 `agent-ia/config.yaml` contient : fournisseur actif, modèle, paramètres (température, longueur max), fournisseur de secours éventuel. Les clés d'API restent en variables d'environnement, référencées par nom dans la config. Le changement de fournisseur se fait par édition du seul `config.yaml` (c'est le critère de recette Phase 2). **Alternative rejetée** : choisir le fournisseur par appel dans chaque flow (risque de dispersion, dépendance fournisseur dans les flows).

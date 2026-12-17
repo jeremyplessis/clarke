@@ -4,7 +4,7 @@
 
 ## Why
 
-Pour savoir si ça va, Cécile ouvre son Excel de suivi, puis son outil KPI, puis Fotostudio — des chiffres éparpillés qu'elle ne sait pas toujours interpréter ([fiche K](../../../documentation/fiches-cas-utilisation/fiche-k.md)). Avec les demandes ([F03](../f03-module-demandes/)) et les paiements ([F04](../f04-module-factures-ecritures/)) désormais enregistrés dans le cœur, ce change regroupe tous les chiffres en un seul endroit et les compare automatiquement à l'année précédente — la question « est-ce que je fais plus de demandes qu'en 2025 ? » doit avoir une réponse immédiate. C'est aussi la brique qui alimentera le tableau de bord unifié (F11) et le récap hebdo IA (F16).
+Pour savoir si ça va, Cécile ouvre son Excel de suivi, puis son outil KPI, puis Fotostudio — des chiffres éparpillés qu'elle ne sait pas toujours interpréter ([fiche K](../../../documentation/fiches-cas-utilisation/fiche-k.md)). Avec les demandes ([F03](../f03-module-demandes/)) et les paiements ([F04](../f04-module-factures-ecritures/)) désormais enregistrés dans clarke, ce change regroupe tous les chiffres en un seul endroit et les compare automatiquement à l'année précédente — la question « est-ce que je fais plus de demandes qu'en 2025 ? » doit avoir une réponse immédiate. C'est aussi la brique qui alimentera le tableau de bord unifié (F11) et le récap hebdo IA (F16).
 
 ## What Changes
 
@@ -17,7 +17,7 @@ Pour savoir si ça va, Cécile ouvre son Excel de suivi, puis son outil KPI, pui
 
 ### New Capabilities
 
-- `kpi` : pilotage du cœur métier — indicateurs mensuels consolidés (CA, demandes, conversion, nouveaux clients) alimentés automatiquement depuis les factures et demandes, restitués avec comparaison N-1 sur l'écran `/kpi`.
+- `kpi` : pilotage de clarke — indicateurs mensuels consolidés (CA, demandes, conversion, nouveaux clients) alimentés automatiquement depuis les factures et demandes, restitués avec comparaison N-1 sur l'écran `/kpi`.
 
 ### Modified Capabilities
 

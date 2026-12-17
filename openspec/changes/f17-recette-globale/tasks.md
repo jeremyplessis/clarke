@@ -21,19 +21,19 @@
 
 ## 4. Manuel utilisateur
 
-- [ ] 4.1 Rédiger le manuel utilisateur en Markdown (`docs/manuel-utilisateur.md`) couvrant chaque écran et parcours quotidien (clients, demandes, factures, compta, URSSAF, KPI, œuvres, tableau de bord, planning, alertes) — vérification : chaque écran réel du cœur métier a sa section, à jour avec la version livrée
+- [ ] 4.1 Rédiger le manuel utilisateur en Markdown (`docs/manuel-utilisateur.md`) couvrant chaque écran et parcours quotidien (clients, demandes, factures, compta, URSSAF, KPI, œuvres, tableau de bord, planning, alertes) — vérification : chaque écran réel de clarke a sa section, à jour avec la version livrée
 - [ ] 4.2 Générer la version HTML du manuel et la rendre consultable sans outil technique — vérification : ouverture du HTML dans un navigateur affiche le manuel complet
 
 ## 5. Documentation technique
 
-- [ ] 5.1 Rédiger la documentation technique en Markdown (`docs/documentation-technique.md`) : architecture du SI (cœur, hub, agent, Fotostudio, site), schéma de la base, procédures de déploiement, de sauvegarde et de restauration, environnements (annexe A.7) — vérification : le schéma documenté correspond exactement aux tables/colonnes de la base de prod (comparaison automatique sans écart)
+- [ ] 5.1 Rédiger la documentation technique en Markdown (`docs/documentation-technique.md`) : architecture du SI (clarke, hub, agent, Fotostudio, site), schéma de la base, procédures de déploiement, de sauvegarde et de restauration, environnements (annexe A.7) — vérification : le schéma documenté correspond exactement aux tables/colonnes de la base de prod (comparaison automatique sans écart)
 - [ ] 5.2 Faire exécuter la procédure de restauration par une personne tierce (Jérémy) en suivant uniquement la documentation — vérification : base restaurée fonctionnelle, application démarre dessus, sans aide extérieure
 - [ ] 5.3 Générer la version HTML de la documentation technique — vérification : le HTML s'ouvre dans un navigateur et contient toutes les procédures
 
 ## 6. Documentation des prompts et outils de l'agent IA
 
 - [ ] 6.1 Rédiger la documentation des prompts (`agent-ia/prompts/` + `docs/`) : chaque prompt (réponse demande, récap KPI, planning hebdo, relance 1 an, brouillons de réponses, rappel chèque) avec son rôle, son flow d'origine et ses paramètres — vérification : l'inventaire couvre 100 % des prompts réellement utilisés par les flows F09–F16
-- [ ] 6.2 Rédiger la documentation des outils MCP exposés par le cœur métier (objet, entrées, sorties, erreurs possibles) et la procédure de remplacement du fournisseur IA par configuration seule — vérification : un changement de fournisseur testé (config uniquement) laisse les prompts et définitions d'outils inchangés et fonctionnels
+- [ ] 6.2 Rédiger la documentation des outils MCP exposés par le clarke (objet, entrées, sorties, erreurs possibles) et la procédure de remplacement du fournisseur IA par configuration seule — vérification : un changement de fournisseur testé (config uniquement) laisse les prompts et définitions d'outils inchangés et fonctionnels
 
 ## 7. Clôture de la recette
 

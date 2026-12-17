@@ -9,7 +9,7 @@ Aujourd'hui, Cécile dresse son planning chaque semaine à la main : agenda papi
 ## What Changes
 
 - Nouveau flow Activepieces **F3 `planning-hebdo`** : cron chaque **dimanche à 20h**, récupération des RDV Fotostudio de la semaine suivante (via connecteur MCP) + des tâches récurrentes → génération du planning de la semaine → notification de Cécile dans l'application **et** par mail récapitulatif.
-- Nouvel **écran `/planning`** dans le cœur métier : planning hebdomadaire auto-généré, tâches cochables/décochables, ajout de tâches manuelles (annexe A.3).
+- Nouvel **écran `/planning`** dans clarke : planning hebdomadaire auto-généré, tâches cochables/décochables, ajout de tâches manuelles (annexe A.3).
 - **Pré-cochage** dans le planning des actions parties seules (ex. mail de confirmation envoyé automatiquement).
 - Persistance du planning généré et de l'état (coché/décoché) des tâches, consultable depuis l'application sur Mac et iPhone.
 
@@ -25,7 +25,7 @@ Aujourd'hui, Cécile dresse son planning chaque semaine à la main : agenda papi
 
 ## Impact
 
-- **Nouveau code** : flow F3 exporté dans `hub/flows/`, routes/écran planning dans le cœur métier (`app/routes/planning.py`, `app/templates/planning.html`), extension du schéma SQLite pour les plannings et tâches.
+- **Nouveau code** : flow F3 exporté dans `hub/flows/`, routes/écran planning dans clarke (`app/routes/planning.py`, `app/templates/planning.html`), extension du schéma SQLite pour les plannings et tâches.
 - **Dépendances** : F07 (hub Activepieces + connecteur MCP Fotostudio) et F11 (tableau de bord unifié, prochains RDV Fotostudio) — voir la [matrice de dépendances](../../../documentation/calendrier-implementation.md).
 - **Systèmes externes** : Fotostudio en lecture seule (RDV de la semaine suivante) ; aucune modification de Fotostudio ni du site WordPress.
 - **Impact aval** : F14 (alertes RDV < 1h) s'appuie sur la même source de RDV et dépend de ce change.

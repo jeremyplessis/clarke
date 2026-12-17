@@ -34,7 +34,7 @@ Validé en entrée (`422` sinon) ; le trimestre est converti en bornes de dates 
 ## Risks / Trade-offs
 
 - [Taux URSSAF erroné = mauvaise déclaration] → Paramètre documenté, valeur vérifiée contre le calcul manuel de Cécile sur T3 2026 (critère de recette Phase 1) ; test automatisé avec un taux factice pour valider la mécanique.
-- [Écritures manquantes (paiement non enregistré dans le cœur) fausse le calcul] → Le montant reste un calcul à partir du référentiel écritures, source de vérité du cœur ; l'écran `/factures` (F04) permet de repérer les factures émises non payées.
+- [Écritures manquantes (paiement non enregistré dans clarke) fausse le calcul] → Le montant reste un calcul à partir du référentiel écritures, source de vérité de clarke ; l'écran `/factures` (F04) permet de repérer les factures émises non payées.
 - [Réforme du régime micro-entreprise] → Taux en configuration, recalcul immédiat sur toute période passée (calcul à la demande, rien n'est figé en base).
 
 ## Migration Plan

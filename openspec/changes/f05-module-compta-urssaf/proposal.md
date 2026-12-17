@@ -4,7 +4,7 @@
 
 ## Why
 
-Quatre fois par an, la déclaration URSSAF impose à Cécile de surligner des lignes dans son Excel de cotisations, refaire la somme à la main et reporter le montant dans un carnet — avec le risque de se tromper dans les montants déclarés ([fiche H](../../../documentation/fiches-cas-utilisation/fiche-h.md)). Dès que les écritures existent dans le cœur ([F04](../f04-module-factures-ecritures/)), ce montant peut se calculer tout seul depuis les données réelles : c'est le deuxième critère de recette Phase 1 du [cahier des charges](../../../documentation/cahier-des-charges.md) (comparaison avec le calcul manuel sur un trimestre passé). Ce change donne aussi à Cécile une vision continue de ses charges à mettre de côté, aujourd'hui dispersées dans Excel.
+Quatre fois par an, la déclaration URSSAF impose à Cécile de surligner des lignes dans son Excel de cotisations, refaire la somme à la main et reporter le montant dans un carnet — avec le risque de se tromper dans les montants déclarés ([fiche H](../../../documentation/fiches-cas-utilisation/fiche-h.md)). Dès que les écritures existent dans clarke ([F04](../f04-module-factures-ecritures/)), ce montant peut se calculer tout seul depuis les données réelles : c'est le deuxième critère de recette Phase 1 du [cahier des charges](../../../documentation/cahier-des-charges.md) (comparaison avec le calcul manuel sur un trimestre passé). Ce change donne aussi à Cécile une vision continue de ses charges à mettre de côté, aujourd'hui dispersées dans Excel.
 
 ## What Changes
 
@@ -19,7 +19,7 @@ Quatre fois par an, la déclaration URSSAF impose à Cécile de surligner des li
 
 ### New Capabilities
 
-- `comptabilite` : pilotage comptable du cœur métier — calcul du montant URSSAF trimestriel depuis les écritures, estimation des charges à mettre de côté, consultation filtrable des écritures avec solde de banque et export CSV depuis l'écran `/compta`.
+- `comptabilite` : pilotage comptable de clarke — calcul du montant URSSAF trimestriel depuis les écritures, estimation des charges à mettre de côté, consultation filtrable des écritures avec solde de banque et export CSV depuis l'écran `/compta`.
 
 ### Modified Capabilities
 

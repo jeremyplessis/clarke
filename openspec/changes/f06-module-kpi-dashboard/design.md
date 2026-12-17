@@ -2,7 +2,7 @@
 
 ## Context
 
-F03 enregistre les demandes (statuts `recue`→`acceptee`/`refusee`) et F04 les paiements (statut `payee`, `date_paiement`) : les deux sources des KPI existent dans le cœur. Ce change consolide ces données dans la table `kpis` (schéma A.1) et les restitue. Il remplace l'usage de l'outil KPI historique de Cécile pour la partie chiffres — l'outil existant reste la référence de comparaison pendant la recette. Références : annexe A.1 (table `kpis`), A.2 (`GET /kpi/dashboard`), A.3 (écran `/kpi`), A.6 (`kpi_service.py`).
+F03 enregistre les demandes (statuts `recue`→`acceptee`/`refusee`) et F04 les paiements (statut `payee`, `date_paiement`) : les deux sources des KPI existent dans clarke. Ce change consolide ces données dans la table `kpis` (schéma A.1) et les restitue. Il remplace l'usage de l'outil KPI historique de Cécile pour la partie chiffres — l'outil existant reste la référence de comparaison pendant la recette. Références : annexe A.1 (table `kpis`), A.2 (`GET /kpi/dashboard`), A.3 (écran `/kpi`), A.6 (`kpi_service.py`).
 
 ## Goals / Non-Goals
 
@@ -14,7 +14,7 @@ F03 enregistre les demandes (statuts `recue`→`acceptee`/`refusee`) et F04 les 
 
 **Non-Goals**
 - Pas d'alertes intelligentes ni de conseils (fiche K, partie « alertes » : traitée par le récap hebdo IA F16).
-- Pas d'import des KPI historiques depuis l'Excel existant (la comparaison N-1 portera sur les données du cœur dès qu'elles existent ; un import peut être fait plus tard).
+- Pas d'import des KPI historiques depuis l'Excel existant (la comparaison N-1 portera sur les données de clarke dès qu'elles existent ; un import peut être fait plus tard).
 - Pas de graphiques autres que CA / demandes / conversion (périmètre A.3).
 
 ## Decisions

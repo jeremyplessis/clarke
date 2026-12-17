@@ -2,7 +2,7 @@
 
 ## Context
 
-Ce change clôt la Phase 3 avec les deux derniers flows planifiés de l'annexe A.4. Le module KPI (F06) expose `GET /kpi/dashboard?periode=AAAA-MM` ; les écritures sont alimentées automatiquement par les paiements Fotostudio (F10) ; l'agent IA interchangeable (F08, `agent-ia/config.yaml`) est opérationnel avec les prompts versionnés de l'annexe A.5. La fiche K demande des « alertes intelligentes » et une action concrète chaque semaine ; la fiche D identifie l'oubli de dépôt de chèque comme un risque financier (priorité S). Aucun système externe n'est modifié : les deux flows ne lisent que le cœur métier et envoient des mails via le connecteur existant.
+Ce change clôt la Phase 3 avec les deux derniers flows planifiés de l'annexe A.4. Le module KPI (F06) expose `GET /kpi/dashboard?periode=AAAA-MM` ; les écritures sont alimentées automatiquement par les paiements Fotostudio (F10) ; l'agent IA interchangeable (F08, `agent-ia/config.yaml`) est opérationnel avec les prompts versionnés de l'annexe A.5. La fiche K demande des « alertes intelligentes » et une action concrète chaque semaine ; la fiche D identifie l'oubli de dépôt de chèque comme un risque financier (priorité S). Aucun système externe n'est modifié : les deux flows ne lisent que le clarke et envoient des mails via le connecteur existant.
 
 ## Goals / Non-Goals
 
@@ -18,7 +18,7 @@ Ce change clôt la Phase 3 avec les deux derniers flows planifiés de l'annexe A
 
 ## Decisions
 
-### Flow F6 : les chiffres viennent du cœur, le texte de l'IA
+### Flow F6 : les chiffres viennent de clarke, le texte de l'IA
 Le flow lit `GET /kpi/dashboard` du mois en cours puis appelle l'agent IA avec le prompt `recap-kpi.md` (canevas annexe A.5 : données `{{kpi.*}}`, consigne d'alerte prioritaire si baisse > 20 %, 1 action concrète, sortie mail 3 sections max). La règle des 20 % est aussi vérifiée côté flow (données déterministes) : l'alerte prioritaire est insérée en tête du mail même si l'IA la formule à sa façon — les chiffres restent ceux du dashboard, jamais recalculés. **Alternative rejetée** : laisser l'IA décider seule de l'alerte (risque d'incohérence sur un seuil métier chiffré).
 
 ### Prompt `recap-kpi.md` versionné, fournisseur interchangeable
@@ -27,8 +27,8 @@ Même mécanisme que F15 : prompt dans `agent-ia/prompts/`, passage par la couch
 ### Comparaison au même stade du mois
 La baisse de CA se compare à rythme comparable (cumul à date du mois en cours vs cumul au même jour du mois précédent), pour éviter les fausses alertes en début de mois. Le seuil (> 20 % de baisse) et la comparaison sont ceux du calendrier et du prompt v1.0.
 
-### Flow F7 : sélection par le cœur, marqueur de dépôt sur la facture
-La sélection des chèques en retard est un endpoint du cœur (factures `statut=payee`, `moyen_paiement=cheque`, `date_paiement` < aujourd'hui − 7 jours, non déposées) : logique métier testable, le flow reste de l'orchestration. Le dépôt est marqué par un champ dédié (date de dépôt en banque) posé depuis l'écran des factures — aucun état de statut existant n'est détourné. **Alternative rejetée** : marquer le chèque via un libellé d'écriture (fragile, dépend de la saisie) ; rapprochement bancaire automatique (hors périmètre v1, aucun flux bancaire branché).
+### Flow F7 : sélection par clarke, marqueur de dépôt sur la facture
+La sélection des chèques en retard est un endpoint de clarke (factures `statut=payee`, `moyen_paiement=cheque`, `date_paiement` < aujourd'hui − 7 jours, non déposées) : logique métier testable, le flow reste de l'orchestration. Le dépôt est marqué par un champ dédié (date de dépôt en banque) posé depuis l'écran des factures — aucun état de statut existant n'est détourné. **Alternative rejetée** : marquer le chèque via un libellé d'écriture (fragile, dépend de la saisie) ; rapprochement bancaire automatique (hors périmètre v1, aucun flux bancaire branché).
 
 ### Notifications réutilisées
 Rappel chèque : notification appli (zone alertes du tableau de bord, même mécanisme que F13/F15) + mail. Récap KPI : mail uniquement (c'est déjà une consultation hebdo, pas une alerte à traiter dans l'instant) — la notification appli n'est posée qu'en cas d'échec d'envoi.

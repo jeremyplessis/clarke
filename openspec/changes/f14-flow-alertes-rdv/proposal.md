@@ -25,7 +25,7 @@ Le risque n°1 du moment métier « Tâches récurrentes et planifiées » est l
 
 ## Impact
 
-- **Nouveau code** : flow F5 exporté dans `hub/flows/`, mécanisme de déduplication des notifications dans le cœur métier, configuration du service push (variables d'environnement).
+- **Nouveau code** : flow F5 exporté dans `hub/flows/`, mécanisme de déduplication des notifications dans clarke, configuration du service push (variables d'environnement).
 - **Dépendances** : F07 (hub + connecteur MCP Fotostudio), F11 (prochains RDV) et F13 (même source de RDV, planifié juste avant — matrice de dépendances du calendrier).
 - **Systèmes externes** : Fotostudio en lecture seule ; nouveau service de push (auto-hébergé, écosystème Apple conservé — aucune application native iOS à développer).
 - **Impact aval** : F17 (recette globale) rejouera les cas d'alertes RDV.

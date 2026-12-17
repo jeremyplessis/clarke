@@ -4,7 +4,7 @@
 
 ## Why
 
-Aujourd'hui, les coordonnées clients de Cécile sont éparpillées entre Fotostudio, Gmail et l'outil KPI, sans référentiel unique ([fiche B](../../../documentation/fiches-cas-utilisation/fiche-b.md), [fiche C](../../../documentation/fiches-cas-utilisation/fiche-c.md)). Le cœur métier posé par [F01](../f01-socle-technique-bdd/) fournit la base SQLite et l'API sécurisée mais aucune donnée métier : le référentiel clients est la première brique indispensable, car les demandes (F03), factures (F04) et relances fidélisation (F15) s'y rattachent toutes. Sans lui, impossible de tracer l'historique d'un client ni d'honorer le droit RGPD à l'effacement.
+Aujourd'hui, les coordonnées clients de Cécile sont éparpillées entre Fotostudio, Gmail et l'outil KPI, sans référentiel unique ([fiche B](../../../documentation/fiches-cas-utilisation/fiche-b.md), [fiche C](../../../documentation/fiches-cas-utilisation/fiche-c.md)). Le clarke posé par [F01](../f01-socle-technique-bdd/) fournit la base SQLite et l'API sécurisée mais aucune donnée métier : le référentiel clients est la première brique indispensable, car les demandes (F03), factures (F04) et relances fidélisation (F15) s'y rattachent toutes. Sans lui, impossible de tracer l'historique d'un client ni d'honorer le droit RGPD à l'effacement.
 
 ## What Changes
 
@@ -18,7 +18,7 @@ Aujourd'hui, les coordonnées clients de Cécile sont éparpillées entre Fotost
 
 ### New Capabilities
 
-- `clients` : référentiel clients du cœur métier — CRUD sur la table `clients`, recherche et filtres, fiche détaillée avec historique, validation des données et droit RGPD à l'effacement.
+- `clients` : référentiel clients de clarke — CRUD sur la table `clients`, recherche et filtres, fiche détaillée avec historique, validation des données et droit RGPD à l'effacement.
 
 ### Modified Capabilities
 

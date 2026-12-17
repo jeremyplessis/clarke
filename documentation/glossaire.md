@@ -8,6 +8,7 @@
 | 🤖 <a id="agent-ia"></a>**Agent IA** | Un assistant informatique capable de réaliser des tâches (rédiger, classer, automatiser) en suivant des consignes. |
 | 🔌 <a id="api"></a>**API** | La « prise » par laquelle deux logiciels se parlent et échangent des données, sans intervention humaine. |
 | 🏠 <a id="auto-hebergement"></a>**Auto-hébergé / auto-hébergement** | Un logiciel installé sur son propre serveur (à domicile par exemple) au lieu d'un service loué en ligne. |
+| 🏢 <a id="clarke"></a>**Clarke** | Le nom de l'outil à réaliser dans ce projet : le cœur de métier développé sur mesure pour Cécile Plessis Photographe (compta, charges, KPI, demandes), hébergé sur `clarke.cecileplessis.com`. Les premiers documents le désignaient sous le nom de « cœur métier ». |
 | 🗂️ <a id="crm"></a>**CRM** | *Customer Relationship Management* — le carnet d'adresses enrichi de l'entreprise : coordonnées, demandes, séances et achats de chaque client·e. |
 | 📄 <a id="csv"></a>**CSV** | Format de fichier tableur universel (une ligne par enregistrement, colonnes séparées par des virgules) que presque tous les outils savent exporter et importer. |
 | 📊 <a id="ga4"></a>**GA4** | *Google Analytics 4* — l'outil de Google qui mesure la fréquentation d'un site web. |
