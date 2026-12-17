@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌿 Clarke — Clarke</title>
+<!-- Typographies officielles : Laviossa (titres) et Roundo (textes).
+     Substitutions web conformes à la charte : Recoleta (titres) et Red Hat Display (textes). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Palette — Charte Graphique Cécile Plessis =====
+     01. Jaune      #ECD981
+     02. Bleu       #C1D3CE
+     03. Vert clair #D1CF95
+     04. Vert       #879675
+     05. Beige      #F4F2ED
+     06. Sapin      #353F38
+  ======================================================== */
+  :root {
+    --jaune: #ECD981;
+    --bleu: #C1D3CE;
+    --vert-clair: #D1CF95;
+    --vert: #879675;
+    --beige: #F4F2ED;
+    --sapin: #353F38;
+    --blanc: #FFFFFF;
+  }
+  html { font-size: 17px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Roundo', 'Red Hat Display', 'Segoe UI', sans-serif;
+    color: var(--sapin);
+    background-color: var(--beige);
+    background-image:
+      linear-gradient(rgba(53, 63, 56, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(53, 63, 56, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    line-height: 1.65;
+  }
+  h1, h2 { font-family: 'Laviossa', 'Recoleta', 'Red Hat Display', Georgia, serif; line-height: 1.25; }
+  .wrap { width: 85%; min-width: 0; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  header.hero {
+    background: var(--sapin);
+    color: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+  header.hero .sur-titre {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.8rem;
+    color: var(--jaune);
+    margin: 0 0 0.75rem;
+  }
+  header.hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  header.hero p { margin: 0; max-width: 42rem; color: var(--bleu); }
+
+  section {
+    background: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 2rem 2.5rem;
+    margin-top: 2rem;
+    box-shadow: 0 1px 3px rgba(53,63,56,0.08);
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+  th {
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    color: var(--blanc);
+    background: var(--vert);
+    padding: 0.7rem 0.9rem;
+  }
+  td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--bleu); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--beige); }
+  td:first-child { white-space: nowrap; font-weight: 700; }
+  em { color: var(--vert); }
+
+  tr[id] { scroll-margin-top: 1.5rem; }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--vert);
+  }
+  footer .sep { color: var(--jaune); margin: 0 0.5rem; }
+
+  @media (max-width: 40rem) {
+    section { padding: 1.25rem; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+
+<style>
+  .wrap { width: max(85%, min(100%, 900px)); }
+  pre { background: #FBFBF9; border: 1px solid #D0D3C5; border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; }
+  code { font-size: .92em; }
+  details { background: #FBFBF9; border: 1px solid #D0D3C5; border-radius: 10px; padding: .6rem 1rem; margin: 1rem 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  table { border-collapse: collapse; margin: 1rem 0; }
+  th, td { border: 1px solid #D0D3C5; padding: .4rem .7rem; text-align: left; vertical-align: top; }
+  th { background: #E3E8E3; }
+  .mermaid { background: #FBFBF9; border-radius: 10px; padding: .5rem; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="sur-titre">Clarke · Cécile Plessis Photographe</p>
+    <h1>🌿 Clarke</h1>
+  </header>
+  <section>
+<p>L'outil sur mesure de <strong>Cécile Plessis Photographe</strong> : compta, charges, <a href="documentation/glossaire.html#kpi">KPI</a> et demandes, au même endroit. Il est construit étape par étape (F01 → F17) selon le <a href="documentation/cahier-des-charges.html">cahier des charges</a> et le <a href="documentation/calendrier-implementation.html">calendrier d'implémentation</a>.</p>
+<blockquote>
+<p>📖 Un mot technique qui coince ? Direction le <a href="documentation/glossaire.html">glossaire</a>. Pour l'usage au quotidien : le <a href="documentation/manuel-utilisateur.html">manuel utilisateur</a>.</p>
+</blockquote>
+<h2>🗺️ Où en est-on ?</h2>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Contenu</th>
+<th>État</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>Socle technique : base de données, connexion sécurisée, sauvegardes</td>
+<td>🟡 en recette</td>
+</tr>
+<tr>
+<td>F02 → F17</td>
+<td>Clients, demandes, factures, compta, KPI, hub, agent IA…</td>
+<td>⏳ à venir</td>
+</tr>
+</tbody>
+</table>
+<h2>🚀 Lancer Clarke sur le Mac de Cécile</h2>
+<p>Double-clic sur <strong><code>Clarke.command</code></strong> dans le Finder : Clarke se met à jour, démarre, et le navigateur s'ouvre tout seul sur <a href="http://127.0.0.1:8420">http://127.0.0.1:8420</a>. À la toute première visite, Cécile choisit son mot de passe.</p>
+<div class="mermaid">
+flowchart LR
+    A[&quot;🖱️ Double-clic&lt;br/&gt;Clarke.command&quot;] --&gt; B[&quot;🔄 Mise à jour&lt;br/&gt;du code&quot;] --&gt; C[&quot;💾 Sauvegarde&lt;br/&gt;si &amp;gt; 24 h&quot;] --&gt; D[&quot;🌐 Navigateur ouvert&lt;br/&gt;sur Clarke&quot;]
+</div>
+
+<details>
+<summary>🔎 Pour les curieux · développement, tests et commandes utiles</summary>
+
+Prérequis : [uv](https://docs.astral.sh/uv/) (installé automatiquement par `Clarke.command`).
+
+
+<pre><code class="language-bash">uv sync --extra dev                 # environnement + dépendances verrouillées (uv.lock)
+.venv/bin/python -m pytest          # suite de tests automatisés
+.venv/bin/python -m app.main        # lancer Clarke (port 8000 par défaut, CLARKE_PORT pour changer)
+.venv/bin/python -m outils.sauvegarde            # une sauvegarde maintenant
+.venv/bin/python -m outils.restaurer             # lister les sauvegardes
+.venv/bin/python -m outils.restaurer &lt;fichier&gt;   # restaurer (Clarke arrêté)
+.venv/bin/python -m outils.generer_html &lt;fichier.md&gt;…   # versions HTML de la doc
+</code></pre>
+
+
+**Arborescence** (annexe A.6 du cahier des charges) :
+
+| Dossier | Contenu |
+|---|---|
+| `app/` | application FastAPI : `main.py`, `models.py`, `schemas.py`, `routes/`, `services/`, `templates/`, `static/` |
+| `db/` | `schema.sql` (schéma de référence, annexe A.1) et `migrations/` |
+| `tests/` | tests automatisés (pytest) |
+| `outils/` | sauvegarde, restauration, génération HTML |
+| `env/` | modèles de variables par environnement (`*.env.example`) |
+| `deploiement/` | `Caddyfile` (HTTPS) |
+| `hub/`, `agent-ia/` | hub Activepieces (F07) et agent IA interchangeable (F08) |
+| `reprise-kpi/` | code de l'outil KPI d'origine, repris tel quel et fusionné module par module |
+
+**API** : `GET /health` (libre), `POST /api/v1/auth/jeton` (formulaire `username`/`password` → jeton JWT), puis en-tête `Authorization: Bearer <jeton>` sur tous les autres endpoints (`GET /api/v1/moi` pour vérifier). Documentation interactive : `/api/docs`.
+
+</details>
+
+<h2>🧪 Les trois environnements</h2>
+<table>
+<thead>
+<tr>
+<th>Environnement</th>
+<th>Où</th>
+<th>Données</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧪 <strong>Dev</strong></td>
+<td>Mac de Cécile, <code>Clarke.command</code> (sans Docker)</td>
+<td>base <code>donnees/clarke-dev.sqlite3</code></td>
+</tr>
+<tr>
+<td>🧪 <strong>Recette</strong></td>
+<td>serveur, <code>https://recette.cecileplessis.com</code></td>
+<td>copie anonymisée</td>
+</tr>
+<tr>
+<td>🟢 <strong>Prod</strong></td>
+<td>serveur, <code>https://clarke.cecileplessis.com</code></td>
+<td>données réelles</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>🔎 Pour les curieux · déploiement Docker (recette et prod)</summary>
+
+
+<pre><code class="language-bash">cp env/recette.env.example env/recette.env     # compléter CLARKE_CLE_SECRETE (longue chaîne aléatoire)
+CLARKE_ENV_FICHIER=env/recette.env CLARKE_VERSION=$(git describe --tags) docker compose up -d --build
+curl -fs https://recette.cecileplessis.com/health
+</code></pre>
+
+
+- `clarke` : l'application ; `sauvegarde` : copie chaque nuit à 02:00 ; `proxy` : Caddy, certificat HTTPS automatique et redirection HTTP → HTTPS.
+- Secrets : uniquement dans `env/*.env` (jamais versionnés). En recette/prod, Clarke refuse de démarrer sans `CLARKE_CLE_SECRETE`.
+- **Rollback** vers la version précédente :
+
+
+<pre><code class="language-bash">docker compose down
+git checkout v&lt;tag-precedent&gt;
+CLARKE_ENV_FICHIER=env/prod.env CLARKE_VERSION=v&lt;tag-precedent&gt; docker compose up -d --build
+</code></pre>
+
+
+La base (volume `donnees`) n'est pas touchée par un rollback ; si un schéma plus récent a été appliqué, restaurer la sauvegarde d'avant la mise à jour (ci-dessous).
+
+</details>
+
+<h2>💾 Sauvegardes</h2>
+<ul>
+<li><strong>Quand ?</strong> Chaque nuit à 02:00 sur le serveur ; sur le Mac (éteint la nuit), au démarrage de Clarke si la dernière copie a plus de 24 h ; et à la demande avec le bouton « Sauvegarder maintenant ».</li>
+<li><strong>Combien de temps ?</strong> Toutes les copies des 30 derniers jours, plus une copie par mois conservée sans limite.</li>
+<li><strong>Où ?</strong> Dans <code>donnees/sauvegardes/</code>, plus une copie externe (disque, NAS…) dès que <code>CLARKE_RCLONE_DESTINATION</code> est renseignée.</li>
+</ul>
+<details>
+<summary>🔎 Pour les curieux · restaurer une sauvegarde</summary>
+
+1. Arrêter Clarke (fermer la fenêtre de `Clarke.command`, ou `docker compose stop clarke`).
+2. `python -m outils.restaurer` pour lister les copies, puis `python -m outils.restaurer clarke-AAAAMMJJTHHMMSS.sqlite3`.
+3. Relancer Clarke. La base remplacée est conservée à côté (`….avant-restauration-…`), rien n'est perdu.
+
+La copie est faite avec l'API de sauvegarde de SQLite : cohérente même pendant une écriture, sans arrêter le service. Une copie corrompue est refusée (`PRAGMA integrity_check`).
+
+</details>
+
+<h2>🔒 Sécurité</h2>
+<ul>
+<li>Mots de passe : seul un hash <strong>bcrypt</strong> est enregistré.</li>
+<li>Connexion : jeton <strong>JWT</strong> signé, valable 12 h par défaut (<code>CLARKE_DUREE_JETON_MINUTES</code>).</li>
+<li>En production : <strong>HTTPS obligatoire</strong>, toute requête HTTP est redirigée.</li>
+<li><a href="documentation/glossaire.html#rgpd">RGPD</a> : les données clients restent sur l'infrastructure de Cécile ; l'effacement d'un client arrive avec le module clients (F02).</li>
+</ul>
+  </section>
+  <footer>Cécile Plessis Photographe <span class="sep">•</span> Clarke</footer>
+</div>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+</script>
+
+</body>
+</html>

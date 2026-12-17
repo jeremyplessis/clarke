@@ -223,3 +223,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Clarke : données locales et secrets
+donnees/
+env/*.env
+.venv/

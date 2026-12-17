@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titre %}Clarke{% endblock %}
+{% block entete_droite %}
+<div class="droite">
+  <span class="pastille">{{ environnement }}</span>
+  <form method="post" action="/deconnexion"><button class="discret" type="submit">Se déconnecter</button></form>
+</div>
+{% endblock %}
+{% block contenu %}
+{% if message == "sauvegarde" %}<div class="bandeau succes">✅ Sauvegarde faite.</div>{% endif %}
+<div class="carte">
+  <h2>Clarke est en marche 🌿</h2>
+  <p>Les fondations sont posées. Les modules (clients, demandes, factures, compta, indicateurs…) arriveront ici au fil des prochaines étapes.</p>
+</div>
+<div class="grille">
+  <div class="carte">
+    <h2>📦 Les classeurs de la base</h2>
+    <ul class="verifs">
+      {% for libelle, present in tables %}
+      <li>{{ libelle }} — {% if present %}<span class="ok">prêt</span>{% else %}<span class="ko">manquant</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="carte">
+    <h2>💾 Sauvegardes</h2>
+    {% if derniere_sauvegarde %}
+    <p>Dernière sauvegarde : <strong>{{ derniere_sauvegarde.strftime("%d/%m/%Y à %H:%M") }}</strong></p>
+    {% else %}
+    <p>Aucune sauvegarde pour l'instant.</p>
+    {% endif %}
+    <p class="aide">Une sauvegarde est faite automatiquement au démarrage si la dernière a plus de 24 h. Les copies sont rangées dans <code>{{ dossier_sauvegardes }}</code>.</p>
+    <form method="post" action="/sauvegarder"><button class="primaire" type="submit">Sauvegarder maintenant</button></form>
+  </div>
+</div>
+{% endblock %}
