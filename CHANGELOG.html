@@ -142,6 +142,47 @@
   </header>
 
   <article class="entree">
+    <h2><span class="pastille"></span>v20261217T1631 — Le 17/12/2026</h2>
+    <p class="resume">🚀 <strong>Début de la construction de clarke : F01 (socle technique + base de données sécurisée) livré et validé par Cécile.</strong> Clarke tourne sur le Mac de Cécile en attendant le serveur, avec sa base de données, sa connexion par mot de passe et ses sauvegardes automatiques.</p>
+    <ul class="resume">
+<li>🗄️ <strong>Base de données de référence</strong> : les 8 tables du cahier des charges (clients, demandes, séances, factures, écritures, comptes, œuvres, KPI) avec leurs contraintes, plus un mécanisme de migrations versionnées.</li>
+<li>🔐 <strong>Connexion sécurisée</strong> : mot de passe choisi par Cécile à la première visite (hash bcrypt), jeton JWT pour l'API, <code>GET /health</code> libre ; HTTPS obligatoire en production.</li>
+<li>💾 <strong>Sauvegardes</strong> : copie horodatée chaque nuit (serveur) ou au démarrage si &gt; 24 h (Mac), rotation 30 jours + une copie par mois, copie externe rclone, restauration testée.</li>
+<li>🍎 <strong>Lanceur macOS <code>Clarke.command</code></strong> repris de l'outil KPI (mise à jour automatique, navigateur ouvert tout seul) ; code de l'outil KPI copié dans <code>reprise-kpi/</code>.</li>
+<li>🐳 <strong>Docker Compose</strong> recette/prod (Clarke + sauvegarde nocturne + Caddy HTTPS) ; HTTPS de la recette reporté à l'arrivée du serveur.</li>
+<li>📘 <strong>Documentation</strong> : <code>README.md</code> et <strong>manuel utilisateur</strong> (md + HTML).</li>
+</ul>
+    <details>
+      <summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+      <h3>⏱️ 15:05 · Prise de connaissance et questions de cadrage</h3>
+<ul>
+<li>Relecture de toute la documentation (état des lieux, étude technique, cahier des charges, calendrier, fiches, changes F01–F17) et du dépôt <code>kpi</code>.</li>
+<li>Décisions de Cécile : Clarke tourne sur son Mac (« macsoline ») en attendant le serveur ; code de l'outil KPI copié dans clarke ; fusion des données KPI + Fotostudio à partir de F11, au cas par cas ; connexion MCP Fotostudio à envisager via un agent IA type Claude ; intégration de l'app « Mes actions » au tableau de bord unifié (option a : actions exécutées par l'agent IA de clarke), avec mise à jour du change F11 le moment venu ; recettes non techniques pour Cécile, partie technique validée par Jérémy ; tags <code>vAAAAMMJJTHHMM</code>, une version par fonctionnalité ; code à la racine du dépôt.</li>
+</ul>
+<h3>⏱️ 15:25 · F01 — implémentation (<code>feat/F01-socle-technique-bdd</code>)</h3>
+<ul>
+<li><code>db/schema.sql</code> (8 tables A.1, contraintes CHECK, clés étrangères, table technique <code>utilisateurs</code>), <code>app/database.py</code> (initialisation + migrations <code>db/migrations/NNNN_*.sql</code>), <code>app/models.py</code> (SQLAlchemy).</li>
+<li>API FastAPI : <code>GET /health</code>, <code>POST /api/v1/auth/jeton</code>, <code>GET /api/v1/moi</code> ; pages <code>/premiere-connexion</code>, <code>/connexion</code>, <code>/</code> (accueil minimal), <code>/sauvegarder</code> ; redirection HTTPS en prod.</li>
+<li><code>app/services/sauvegarde.py</code>, <code>outils/sauvegarde.py</code> (<code>--boucle</code> à 02:00), <code>outils/restaurer.py</code>, <code>outils/generer_html.py</code>.</li>
+<li><code>Dockerfile</code>, <code>docker-compose.yml</code>, <code>deploiement/Caddyfile</code>, <code>env/{dev,recette,prod}.env.example</code>, <code>Clarke.command</code> (port 8420).</li>
+<li>25 tests automatisés (pytest) au vert. Construction de l'image Docker non vérifiable depuis l'environnement de développement (registres inaccessibles) : à vérifier sur le serveur.</li>
+</ul>
+<h3>⏱️ 15:30 · Installation sur le Mac de Cécile</h3>
+<ul>
+<li>Paquet <code>clarke.bundle</code> + <code>Installer Clarke.command</code> déposés dans <code>Bureau/Clarke - installation</code> ; Clarke installé dans <code>~/Clarke</code>.</li>
+</ul>
+<h3>⏱️ 16:29 · Recette F01 validée par Cécile</h3>
+<ul>
+<li>6 tests métiers passés : installation et ouverture, choix du mot de passe (contrôles de longueur et de confirmation), 8 tables prêtes, connexion/déconnexion et mauvais mot de passe, sauvegarde manuelle, fermeture et relance.</li>
+</ul>
+<h3>⏱️ 16:30 · Archivage du change F01</h3>
+<ul>
+<li><code>openspec archive</code> → <code>openspec/changes/archive/2026-12-17-f01-socle-technique-bdd</code>, spec <code>openspec/specs/socle-technique</code> créée ; <code>openspec validate --specs --strict</code> OK. Tâche 4.3 (HTTPS de la recette) reportée à la mise en place du serveur.</li>
+</ul>
+    </details>
+  </article>
+
+  <article class="entree">
     <h2><span class="pastille"></span>v20261217T1313 — Le 17/12/2026</h2>
     <p class="resume">L'<strong>outil à réaliser est nommé « clarke »</strong> : toutes les références à l'ancien nom « cœur / cœur-métier » dans la documentation et les spécifications OpenSpec sont remplacées par « clarke » (domaine <code>clarke.cecileplessis.com</code>, arborescence <code>clarke/</code>, libellés, tableaux et diagrammes). Le nom est désormais noté dans <code>AGENTS.md</code> et dans le glossaire.</p>
     <ul class="resume">

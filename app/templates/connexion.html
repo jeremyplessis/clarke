@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titre %}Connexion · Clarke{% endblock %}
+{% block contenu %}
+<div class="carte etroite">
+  <h2>Connexion</h2>
+  {% if erreur %}<div class="bandeau erreur">{{ erreur }}</div>{% endif %}
+  <form method="post" action="/connexion">
+    <label for="mot_de_passe">Ton mot de passe</label>
+    <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password" required autofocus>
+    <button class="primaire" type="submit">Entrer</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,5 +1,46 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## v20261217T1631 — Le 17/12/2026
+
+🚀 **Début de la construction de clarke : F01 (socle technique + base de données sécurisée) livré et validé par Cécile.** Clarke tourne sur le Mac de Cécile en attendant le serveur, avec sa base de données, sa connexion par mot de passe et ses sauvegardes automatiques.
+
+- 🗄️ **Base de données de référence** : les 8 tables du cahier des charges (clients, demandes, séances, factures, écritures, comptes, œuvres, KPI) avec leurs contraintes, plus un mécanisme de migrations versionnées.
+- 🔐 **Connexion sécurisée** : mot de passe choisi par Cécile à la première visite (hash bcrypt), jeton JWT pour l'API, `GET /health` libre ; HTTPS obligatoire en production.
+- 💾 **Sauvegardes** : copie horodatée chaque nuit (serveur) ou au démarrage si > 24 h (Mac), rotation 30 jours + une copie par mois, copie externe rclone, restauration testée.
+- 🍎 **Lanceur macOS `Clarke.command`** repris de l'outil KPI (mise à jour automatique, navigateur ouvert tout seul) ; code de l'outil KPI copié dans `reprise-kpi/`.
+- 🐳 **Docker Compose** recette/prod (Clarke + sauvegarde nocturne + Caddy HTTPS) ; HTTPS de la recette reporté à l'arrivée du serveur.
+- 📘 **Documentation** : `README.md` et **manuel utilisateur** (md + HTML).
+
+<details>
+<summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 15:05 · Prise de connaissance et questions de cadrage
+
+- Relecture de toute la documentation (état des lieux, étude technique, cahier des charges, calendrier, fiches, changes F01–F17) et du dépôt `kpi`.
+- Décisions de Cécile : Clarke tourne sur son Mac (« macsoline ») en attendant le serveur ; code de l'outil KPI copié dans clarke ; fusion des données KPI + Fotostudio à partir de F11, au cas par cas ; connexion MCP Fotostudio à envisager via un agent IA type Claude ; intégration de l'app « Mes actions » au tableau de bord unifié (option a : actions exécutées par l'agent IA de clarke), avec mise à jour du change F11 le moment venu ; recettes non techniques pour Cécile, partie technique validée par Jérémy ; tags `vAAAAMMJJTHHMM`, une version par fonctionnalité ; code à la racine du dépôt.
+
+### 15:25 · F01 — implémentation (`feat/F01-socle-technique-bdd`)
+
+- `db/schema.sql` (8 tables A.1, contraintes CHECK, clés étrangères, table technique `utilisateurs`), `app/database.py` (initialisation + migrations `db/migrations/NNNN_*.sql`), `app/models.py` (SQLAlchemy).
+- API FastAPI : `GET /health`, `POST /api/v1/auth/jeton`, `GET /api/v1/moi` ; pages `/premiere-connexion`, `/connexion`, `/` (accueil minimal), `/sauvegarder` ; redirection HTTPS en prod.
+- `app/services/sauvegarde.py`, `outils/sauvegarde.py` (`--boucle` à 02:00), `outils/restaurer.py`, `outils/generer_html.py`.
+- `Dockerfile`, `docker-compose.yml`, `deploiement/Caddyfile`, `env/{dev,recette,prod}.env.example`, `Clarke.command` (port 8420).
+- 25 tests automatisés (pytest) au vert. Construction de l'image Docker non vérifiable depuis l'environnement de développement (registres inaccessibles) : à vérifier sur le serveur.
+
+### 15:30 · Installation sur le Mac de Cécile
+
+- Paquet `clarke.bundle` + `Installer Clarke.command` déposés dans `Bureau/Clarke - installation` ; Clarke installé dans `~/Clarke`.
+
+### 16:29 · Recette F01 validée par Cécile
+
+- 6 tests métiers passés : installation et ouverture, choix du mot de passe (contrôles de longueur et de confirmation), 8 tables prêtes, connexion/déconnexion et mauvais mot de passe, sauvegarde manuelle, fermeture et relance.
+
+### 16:30 · Archivage du change F01
+
+- `openspec archive` → `openspec/changes/archive/2026-12-17-f01-socle-technique-bdd`, spec `openspec/specs/socle-technique` créée ; `openspec validate --specs --strict` OK. Tâche 4.3 (HTTPS de la recette) reportée à la mise en place du serveur.
+
+</details>
+
 ## v20261217T1313 — Le 17/12/2026
 
 L'**outil à réaliser est nommé « clarke »** : toutes les références à l'ancien nom « cœur / cœur-métier » dans la documentation et les spécifications OpenSpec sont remplacées par « clarke » (domaine `clarke.cecileplessis.com`, arborescence `clarke/`, libellés, tableaux et diagrammes). Le nom est désormais noté dans `AGENTS.md` et dans le glossaire.

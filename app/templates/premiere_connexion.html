@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titre %}Bienvenue dans Clarke{% endblock %}
+{% block contenu %}
+<div class="carte etroite">
+  <h2>Bienvenue dans Clarke 👋</h2>
+  <p>Première visite : choisis ton mot de passe. Il te sera demandé à chaque connexion.</p>
+  {% if erreur %}<div class="bandeau erreur">{{ erreur }}</div>{% endif %}
+  <form method="post" action="/premiere-connexion">
+    <label for="mot_de_passe">Mot de passe</label>
+    <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="new-password" required minlength="{{ minimum }}">
+    <p class="aide">Au moins {{ minimum }} caractères.</p>
+    <label for="confirmation">Retape-le pour vérifier</label>
+    <input id="confirmation" name="confirmation" type="password" autocomplete="new-password" required>
+    <button class="primaire" type="submit">Créer mon accès</button>
+  </form>
+</div>
+{% endblock %}

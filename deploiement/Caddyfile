@@ -1,0 +1,8 @@
+# Reverse proxy HTTPS devant Clarke.
+# CLARKE_DOMAINE : clarke.cecileplessis.com (prod), recette.cecileplessis.com
+# (recette) ou localhost (essai local, certificat auto-signé).
+# Caddy obtient et renouvelle seul le certificat, et redirige HTTP → HTTPS.
+{$CLARKE_DOMAINE} {
+	encode gzip
+	reverse_proxy clarke:8000
+}
