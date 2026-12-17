@@ -1,6 +1,6 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
-## Le 17/12/2026
+## v20261217T1313 — Le 17/12/2026
 
 L'**outil à réaliser est nommé « clarke »** : toutes les références à l'ancien nom « cœur / cœur-métier » dans la documentation et les spécifications OpenSpec sont remplacées par « clarke » (domaine `clarke.cecileplessis.com`, arborescence `clarke/`, libellés, tableaux et diagrammes). Le nom est désormais noté dans `AGENTS.md` et dans le glossaire.
 
