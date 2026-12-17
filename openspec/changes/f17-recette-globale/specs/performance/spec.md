@@ -1,12 +1,12 @@
 # Spec Delta — `performance`
 
 ## Purpose
-Garanties mesurables de performance et de non-régression du SI de Cécile Plessis Photographe en conditions de recette : le cœur métier doit rester rapide (API, tableau de bord) et ne doit dégrader aucun des outils existants (Fotostudio, site WordPress) pendant les 4 semaines de rodage.
+Garanties mesurables de performance et de non-régression du SI de Cécile Plessis Photographe en conditions de recette : le clarke doit rester rapide (API, tableau de bord) et ne doit dégrader aucun des outils existants (Fotostudio, site WordPress) pendant les 4 semaines de rodage.
 
 ## ADDED Requirements
 
 ### Requirement: Temps de réponse de l'API
-Le système SHALL répondre à toute requête API usuelle du cœur métier (consultation et écriture sur clients, demandes, séances, factures, écritures, KPI, œuvres) en moins de 500 ms, mesuré sur l'environnement de recette avec une volumétrie de données représentative de l'activité réelle.
+Le système SHALL répondre à toute requête API usuelle de clarke (consultation et écriture sur clients, demandes, séances, factures, écritures, KPI, œuvres) en moins de 500 ms, mesuré sur l'environnement de recette avec une volumétrie de données représentative de l'activité réelle.
 
 #### Scenario: Requêtes de consultation usuelles
 - **GIVEN** l'environnement de recette chargé avec une volumétrie de données représentative

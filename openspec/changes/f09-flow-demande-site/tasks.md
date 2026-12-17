@@ -8,14 +8,14 @@
 ## 2. Création du client et de la demande
 
 - [ ] 2.1 Implémenter l'étape « rattachement client » : recherche par email puis création (`POST /clients`, source « site ») — vérification : une demande fictive d'un email inconnu crée le client ; le même email ne crée jamais de doublon
-- [ ] 2.2 Implémenter l'étape « création demande » (`POST /demandes`, statut `recue`, canal `formulaire`, type de séance et contenu transmis) — vérification : la demande apparaît au statut « recue » dans le pipeline `/demandes` du cœur
+- [ ] 2.2 Implémenter l'étape « création demande » (`POST /demandes`, statut `recue`, canal `formulaire`, type de séance et contenu transmis) — vérification : la demande apparaît au statut « recue » dans le pipeline `/demandes` de clarke
 - [ ] 2.3 Tester le traitement de plusieurs demandes rapprochées — vérification : chaque demande est traitée intégralement, aucune n'en bloque une autre
 
 ## 3. Brouillon IA et dépôt Fotostudio
 
 - [ ] 3.1 Implémenter l'appel à la couche agent-ia avec les données client + demande, et récupérer le brouillon — vérification : le brouillon intègre les données (nom, type de séance) et respecte le format de sortie du prompt
 - [ ] 3.2 Implémenter le dépôt du brouillon dans Fotostudio via le connecteur MCP, rattaché à la demande, sans envoi au prospect — vérification : le brouillon est visible dans Fotostudio en statut « brouillon »
-- [ ] 3.3 Implémenter le passage de statut `recue` → `qualifiee` après dépôt (`PATCH /demandes/{id}`) — vérification : la demande affiche « qualifiee » dans le cœur après dépôt du brouillon
+- [ ] 3.3 Implémenter le passage de statut `recue` → `qualifiee` après dépôt (`PATCH /demandes/{id}`) — vérification : la demande affiche « qualifiee » dans clarke après dépôt du brouillon
 
 ## 4. Gestion des cas d'erreur
 

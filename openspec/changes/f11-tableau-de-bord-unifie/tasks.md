@@ -13,7 +13,7 @@
 
 ## 3. Zone prochains RDV Fotostudio
 
-- [ ] 3.1 Implémenter la récupération des prochains RDV Fotostudio via le hub (connecteur MCP) avec cache court côté cœur — vérification : des RDV fictifs planifiés s'affichent avec date, heure et type
+- [ ] 3.1 Implémenter la récupération des prochains RDV Fotostudio via le hub (connecteur MCP) avec cache court côté clarke — vérification : des RDV fictifs planifiés s'affichent avec date, heure et type
 - [ ] 3.2 Gérer l'indisponibilité de Fotostudio — vérification : service coupé → zone affichant un message d'indisponibilité, reste de la page intact
 
 ## 4. Zone demandes en attente et assemblage

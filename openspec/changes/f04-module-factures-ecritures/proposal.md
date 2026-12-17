@@ -18,7 +18,7 @@ Chaque paiement reçu déclenche aujourd'hui une chaîne entièrement manuelle :
 
 ### New Capabilities
 
-- `factures` : facturation du cœur métier — création numérotée sans trou, marquage payée générant les écritures comptables débit banque / crédit produit, refus du double paiement, écran de suivi.
+- `factures` : facturation de clarke — création numérotée sans trou, marquage payée générant les écritures comptables débit banque / crédit produit, refus du double paiement, écran de suivi.
 
 ### Modified Capabilities
 
@@ -29,4 +29,4 @@ Chaque paiement reçu déclenche aujourd'hui une chaîne entièrement manuelle :
 - **Nouveau code** : `app/routes/factures.py`, `app/services/compta_service.py` (génération des écritures), `app/services/facture_service.py` (numérotation), écran `/factures`, tests.
 - **API** : endpoints `/factures` et `/factures/{id}/payer` (annexe A.2) ; le flow Fotostudio → compta (F10) les appellera.
 - **Dépendances** : F02 (le `client_id` référence le référentiel clients) ; conditionne F05 (URSSAF et charges calculées depuis les écritures), F06 (KPI alimentés par les paiements) et F12 (factures type `oeuvre`).
-- **Non impacté** : Fotostudio reste l'outil de facturation client (PDF, encaissement) ; le cœur en est le miroitier comptable.
+- **Non impacté** : Fotostudio reste l'outil de facturation client (PDF, encaissement) ; clarke en est le miroitier comptable.

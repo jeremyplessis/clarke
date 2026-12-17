@@ -4,7 +4,7 @@
 
 ## Why
 
-Deux irritants du quotidien subsistent à ce stade du projet. D'une part, le pilotage : les chiffres sont désormais fiables dans le cœur métier (F06) et alimentés tout seuls (F10), mais Cécile doit aller les chercher ; la fiche K demande qu'« on lui dise ce qui ne va pas et comment améliorer les choses », chaque semaine. D'autre part, un risque financier documenté dans la fiche D : « oublier de déposer un chèque » — sans rappel, un chèque encaissé mais non déposé en banque peut se perdre ou périmé. Le hub (F07/F10), l'agent IA interchangeable (F08) et le module KPI (F06) sont en place : il ne reste qu'à brancher les flows F6 et F7 du cahier des charges ([annexe A.4](../../../documentation/cahier-des-charges.md)).
+Deux irritants du quotidien subsistent à ce stade du projet. D'une part, le pilotage : les chiffres sont désormais fiables dans clarke (F06) et alimentés tout seuls (F10), mais Cécile doit aller les chercher ; la fiche K demande qu'« on lui dise ce qui ne va pas et comment améliorer les choses », chaque semaine. D'autre part, un risque financier documenté dans la fiche D : « oublier de déposer un chèque » — sans rappel, un chèque encaissé mais non déposé en banque peut se perdre ou périmé. Le hub (F07/F10), l'agent IA interchangeable (F08) et le module KPI (F06) sont en place : il ne reste qu'à brancher les flows F6 et F7 du cahier des charges ([annexe A.4](../../../documentation/cahier-des-charges.md)).
 
 ## What Changes
 
@@ -26,7 +26,7 @@ Deux irritants du quotidien subsistent à ce stade du projet. D'une part, le pil
 
 ## Impact
 
-- **Nouveau code** : flows F6 et F7 exportés dans `hub/flows/`, prompt `agent-ia/prompts/recap-kpi.md` versionné, endpoint de sélection des chèques non déposés + marqueur de dépôt dans le cœur métier.
+- **Nouveau code** : flows F6 et F7 exportés dans `hub/flows/`, prompt `agent-ia/prompts/recap-kpi.md` versionné, endpoint de sélection des chèques non déposés + marqueur de dépôt dans clarke.
 - **Dépendances** : F06 (module KPI et `GET /kpi/dashboard`), F10 (écritures alimentées automatiquement par les paiements Fotostudio) et F08 (agent IA interchangeable) — matrice de dépendances du calendrier.
-- **Systèmes externes** : aucun — les deux flows ne lisent que le cœur métier et envoient des mails via le connecteur existant ; Fotostudio et le site WordPress ne sont pas modifiés.
+- **Systèmes externes** : aucun — les deux flows ne lisent que le clarke et envoient des mails via le connecteur existant ; Fotostudio et le site WordPress ne sont pas modifiés.
 - **Impact aval** : F17 (recette globale) rejouera les cas de tests des deux flows ; le récap hebdo est aussi un livrable de pilotage attendu par Cécile chaque lundi.

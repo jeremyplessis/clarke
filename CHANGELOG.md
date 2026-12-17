@@ -1,5 +1,25 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## Le 17/12/2026
+
+L'**outil à réaliser est nommé « clarke »** : toutes les références à l'ancien nom « cœur / cœur-métier » dans la documentation et les spécifications OpenSpec sont remplacées par « clarke » (domaine `clarke.cecileplessis.com`, arborescence `clarke/`, libellés, tableaux et diagrammes). Le nom est désormais noté dans `AGENTS.md` et dans le glossaire.
+
+- 🏷️ **Nom de l'outil fixé à « clarke »** : `documentation/` (md + HTML) et `openspec/changes/` mis à jour — environ 290 références renommées ; l'historique du CHANGELOG est conservé tel quel.
+- 🧭 **Emplois génériques du mot « cœur » conservés** : « cœur du système », « cœur du métier » (métier de photographe), « briques cœur », « cœur de cette chaîne » désignent des concepts, pas l'outil.
+
+<details>
+<summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 13:10 · Renommage « cœur / cœur-métier » → « clarke » dans toute la documentation
+
+- Recensement : 294 occurrences de « cœur / coeur » dans ~60 fichiers (`documentation/` md + HTML, `openspec/changes/` F01–F17, CHANGELOG).
+- Remplacement des références à l'outil : « cœur métier » → « clarke », `coeur.cecileplessis.com` → `clarke.cecileplessis.com`, `coeur-metier/` → `clarke/`, identifiants Mermaid `coeur`/`Coeur`/`coeurB`/`coeurC` → `clarke`/`Clarke`/`clarkeB`/`clarkeC`, et tous les « cœur » isolés désignant l'outil (53 + 41 fichiers modifiés, puis polissage « du clarke » → « de clarke »).
+- Conservés tels quels : « cœur du système », « cœur du métier » (fiche F, sens photographique), « briques cœur libres », « cœur de cette chaîne » — emplois génériques ne désignant pas l'outil.
+- Historique du CHANGELOG (entrées des 14–16/12) non réécrit : une entrée est un journal, on y ajoute celle-ci plutôt que de réécrire le passé.
+- Nom « clarke » enregistré dans `AGENTS.md` (objectif du projet) et dans le glossaire (entrée `#clarke`, md + HTML).
+
+</details>
+
 ## v20261216T2305 — Le 16/12/2026
 
 Intégration des règles de gestion des skills `traiter-demande` et `publier-version` dans l'**AGENTS.md** : la section « Gestion des branches et workflow git » est réécrite en trois volets — workflow d'une demande de développement, publication d'une version et règles de sécurité git.

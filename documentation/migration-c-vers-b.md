@@ -6,7 +6,7 @@
 
 ## 🎯 Pourquoi ce document ?
 
-L'[étude technique](etude-technique.md) recommande la **piste C** comme premier chantier : cœur métier sur mesure (compta, charges, [KPI](glossaire.md#kpi), demandes) + Fotostudio conservé + hub et [agent IA](glossaire.md#agent-ia) pour relier le tout. Mais la **piste B** (outil unique) reste la cible à long terme : une seule [source de vérité unique](glossaire.md#source-verite), zéro dépendance aux [SaaS](glossaire.md#saas) tiers.
+L'[étude technique](etude-technique.md) recommande la **piste C** comme premier chantier : clarke sur mesure (compta, charges, [KPI](glossaire.md#kpi), demandes) + Fotostudio conservé + hub et [agent IA](glossaire.md#agent-ia) pour relier le tout. Mais la **piste B** (outil unique) reste la cible à long terme : une seule [source de vérité unique](glossaire.md#source-verite), zéro dépendance aux [SaaS](glossaire.md#saas) tiers.
 
 Ce document répond à la question : **« Si on a déjà la piste C, combien ça coûte et combien de temps pour aller jusqu'à la piste B ? »** 🤔
 
@@ -15,17 +15,17 @@ Ce document répond à la question : **« Si on a déjà la piste C, combien ça
 ```mermaid
 flowchart LR
     subgraph C["🌿 Piste C — point de départ"]
-        coeurC["🏢 Cœur métier<br/>compta · charges · KPI · demandes"]
+        clarkeC["🏢 Clarke<br/>compta · charges · KPI · demandes"]
         hubC(("🤖 Hub + agent IA"))
         fotoC["📋 Fotostudio"]
         metrC["🗓️ Metricool"]
     end
     subgraph B["🏗️ Piste B — arrivée"]
-        coeurB["🏢 Outil unique<br/>CRM · agenda · galeries · contrats · facturation<br/>compta · charges · KPI · demandes<br/>+ 🤖 agent IA intégré"]
+        clarkeB["🏢 Outil unique<br/>CRM · agenda · galeries · contrats · facturation<br/>compta · charges · KPI · demandes<br/>+ 🤖 agent IA intégré"]
     end
     C -->|"migration"| B
-    fotoC -.->|"remplacé par"| coeurB
-    metrC -.->|"remplacé par"| coeurB
+    fotoC -.->|"remplacé par"| clarkeB
+    metrC -.->|"remplacé par"| clarkeB
 ```
 
 **Ce qui est déjà en place avec C et qu'on conserve** ✅ : compta, charges, KPI, suivi des demandes, hub Activepieces, agent IA interchangeable, site WordPress.
@@ -38,14 +38,14 @@ flowchart LR
 |---|---|---|---|
 | 🗂️ **CRM clients** | Fotostudio (CRM) | 🔴 Haute | Centraliser l'historique client dans l'outil unique |
 | 🗓️ **Agenda & réservations** | Fotostudio (calendrier) | 🔴 Haute | Planifier les séances sans quitter l'outil |
-| 📝 **Contrats & facturation** | Fotostudio (facturation) | 🔴 Haute | Générer contrats et factures depuis le cœur métier |
+| 📝 **Contrats & facturation** | Fotostudio (facturation) | 🔴 Haute | Générer contrats et factures depuis le clarke |
 | 🖼️ **Galeries clients** | Fotostudio (galeries) | 🟡 Moyenne | Livrer les photos via l'outil unique (stockage à prévoir) |
 | 📣 **Publications réseaux sociaux** | Metricool | 🟢 Basse | Limite des [API](glossaire.md#api) — Metricool peut rester en appoint |
 
 <details>
 <summary>🔎 Pour les curieux · ce qui est réutilisé tel quel du chantier C</summary>
 
-- Le **socle technique** (Python / [SQLite](glossaire.md#sqlite)) du cœur métier est la fondation — on ajoute des tables et des écrans, on ne repart pas de zéro.
+- Le **socle technique** (Python / [SQLite](glossaire.md#sqlite)) de clarke est la fondation — on ajoute des tables et des écrans, on ne repart pas de zéro.
 - Le **hub Activepieces** et l'**agent IA interchangeable** restent : ils continuent de faire le lien avec le site WordPress, Gmail et les tâches planifiées.
 - La **logique compta / KPI / demandes** développée en C est conservée intégralement.
 - L'**hébergement** (VPS ou serveur à domicile) est le même — seul le stockage des galeries peut demander plus d'espace.

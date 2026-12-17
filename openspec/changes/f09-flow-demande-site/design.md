@@ -2,12 +2,12 @@
 
 ## Context
 
-Le cœur métier expose les endpoints `/clients` et `/demandes` (F02/F03), le hub est déployé avec ses connecteurs MCP Fotostudio et WordPress (F07), la couche agent IA est interchangeable et testée (F08). Ce change construit le flow F1 `demande-site-to-kpi` décrit en annexe A.4 et séquence A.8.1. Aucune modification du cœur, de Fotostudio ni du site : le flow orchestre des appels existants.
+Le clarke expose les endpoints `/clients` et `/demandes` (F02/F03), le hub est déployé avec ses connecteurs MCP Fotostudio et WordPress (F07), la couche agent IA est interchangeable et testée (F08). Ce change construit le flow F1 `demande-site-to-kpi` décrit en annexe A.4 et séquence A.8.1. Aucune modification de clarke, de Fotostudio ni du site : le flow orchestre des appels existants.
 
 ## Goals / Non-Goals
 
 **Goals**
-- Une demande du formulaire devient, sans intervention : client à jour + demande « recue » dans le cœur + brouillon IA déposé dans Fotostudio + statut « qualifiee ».
+- Une demande du formulaire devient, sans intervention : client à jour + demande « recue » dans clarke + brouillon IA déposé dans Fotostudio + statut « qualifiee ».
 - Le flow est versionné (export dans `hub/flows/`) et rejouable.
 - Les échecs (sans email, Fotostudio injoignable) sont tracés et non bloquants.
 
@@ -18,8 +18,8 @@ Le cœur métier expose les endpoints `/clients` et `/demandes` (F02/F03), le hu
 
 ## Decisions
 
-### Orchestration dans Activepieces (flow F1), logique métier dans le cœur
-Activepieces enchaîne : webhook → `POST /clients` (créer/MAJ) → `POST /demandes` (statut `recue`, canal `formulaire`) → appel couche agent-ia (prompt `demande-reponse.md`) → dépôt brouillon Fotostudio via MCP → `PATCH /demandes/{id}` statut `qualifiee` (séquence A.8.1). Le hub n'embarque aucune règle métier : validation et statuts restent dans le cœur. **Alternative rejetée** : déplacer l'orchestration dans le cœur (perd la visibilité/modifiabilité des flows par Cécile dans Activepieces, et le cron/webhook natif du hub).
+### Orchestration dans Activepieces (flow F1), logique métier dans clarke
+Activepieces enchaîne : webhook → `POST /clients` (créer/MAJ) → `POST /demandes` (statut `recue`, canal `formulaire`) → appel couche agent-ia (prompt `demande-reponse.md`) → dépôt brouillon Fotostudio via MCP → `PATCH /demandes/{id}` statut `qualifiee` (séquence A.8.1). Le hub n'embarque aucune règle métier : validation et statuts restent dans clarke. **Alternative rejetée** : déplacer l'orchestration dans clarke (perd la visibilité/modifiabilité des flows par Cécile dans Activepieces, et le cron/webhook natif du hub).
 
 ### Rattachement client par email
 La clé de rapprochement est l'email : le flow cherche d'abord le client par email (`GET /clients` filtré) et ne crée une fiche que si aucun résultat. C'est le seul identifiant stable fourni par le formulaire. **Alternative rejetée** : rapprochement par nom/prénom (homonymies, saisies variables).
@@ -38,7 +38,7 @@ Chaque étape du flow vérifie le résultat de la précédente : payload sans em
 - [Payload du formulaire qui évolue (nouveau champ, renommage)] → Le flow valide les champs attendus et trace un incident lisible si le payload est incomplet ; contrat de payload documenté dans `hub/flows/`.
 - [Brouillon IA de mauvaise qualité ou hors ton] → Prompt versionné itérable sans redéploiement de code (F08) ; Cécile relit avant envoi ; consignes strictes (max 5 phrases, pas de prix).
 - [Doublons clients si deux emails pour une même personne] → Rattachement email uniquement en v1 ; fusion manuelle possible via l'écran `/clients` de F02 ; amélioration documentée pour plus tard.
-- [Fotostudio indisponible au moment du dépôt] → Demande conservée « recue » dans le cœur (rien n'est perdu), incident tracé, rejeu manuel du flow possible.
+- [Fotostudio indisponible au moment du dépôt] → Demande conservée « recue » dans clarke (rien n'est perdu), incident tracé, rejeu manuel du flow possible.
 
 ## Migration Plan
 

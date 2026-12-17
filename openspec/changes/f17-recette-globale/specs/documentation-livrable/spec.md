@@ -6,14 +6,14 @@ Documentation finale du SI de Cécile Plessis Photographe, livrée et versionné
 ## ADDED Requirements
 
 ### Requirement: Manuel utilisateur
-Le système de documentation SHALL fournir un manuel utilisateur pour Cécile décrivant l'usage quotidien du cœur métier, disponible en Markdown et en HTML, couvrant tous les écrans et parcours du cahier des charges (annexe A.3).
+Le système de documentation SHALL fournir un manuel utilisateur pour Cécile décrivant l'usage quotidien de clarke, disponible en Markdown et en HTML, couvrant tous les écrans et parcours du cahier des charges (annexe A.3).
 
 #### Scenario: Manuel consultable sans outil technique
 - **WHEN** Cécile ouvre le manuel utilisateur
 - **THEN** la version HTML est consultable dans un navigateur sans aucun outil technique, et la version Markdown est versionnée dans le dépôt
 
 #### Scenario: Couverture des usages quotidiens
-- **WHEN** le manuel est comparé aux écrans réels du cœur métier (clients, demandes, factures, compta, KPI, œuvres, tableau de bord, planning)
+- **WHEN** le manuel est comparé aux écrans réels de clarke (clients, demandes, factures, compta, KPI, œuvres, tableau de bord, planning)
 - **THEN** chaque écran et chaque parcours quotidien y est décrit, à jour avec la version livrée
 
 ### Requirement: Documentation technique
@@ -59,4 +59,4 @@ Le système de documentation SHALL fournir, versionnées dans le dépôt, la doc
 
 #### Scenario: Outils MCP documentés
 - **WHEN** un nouvel agent IA est branché sur le SI
-- **THEN** chaque outil MCP exposé par le cœur métier est documenté (objet, entrées, sorties, erreurs possibles) de sorte que l'agent puisse l'utiliser sans accès au code
+- **THEN** chaque outil MCP exposé par le clarke est documenté (objet, entrées, sorties, erreurs possibles) de sorte que l'agent puisse l'utiliser sans accès au code

@@ -4,6 +4,8 @@
 
 Réaliser l'étude technique du projet de refonte complète du système d'information de l'entreprise **Cécile Plessis Photographe** et aboutir à un **cahier des charges** permettant sa réalisation.
 
+L'**outil à réaliser** dans ce projet s'appelle **clarke** (le cœur métier sur mesure : compta, charges, KPI, demandes). Ne plus désigner cet outil par « cœur » ou « cœur métier » dans les documents — ces termes restent réservés aux emplois génériques (« cœur du système », « cœur du métier » au sens photographique). Voir l'entrée `#clarke` du glossaire.
+
 ## Suivi des changements
 
 Le suivi des changements est fait dans le fichier `CHANGELOG.md` :

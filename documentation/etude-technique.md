@@ -12,7 +12,7 @@ Objectif : transformer le petit bazar d'outils décrit dans l'état des lieux en
 |---|---|
 | 🧩 **A — Interconnexion** | On garde tous les outils actuels, on les branche entre eux avec un [hub d'automatisation](glossaire.md#hub-automatisation) et un [agent IA](glossaire.md#agent-ia) |
 | 🏗️ **B — Outil unique sur mesure** | On développe une application qui remplace Fotostudio, Excel/KPI et Metricool, avec l'agent IA intégré |
-| 🌿 **C — Mixte** | On développe le cœur métier (compta, charges, [KPI](glossaire.md#kpi), demandes), on garde Fotostudio et le site, et on relie tout avec un hub + agent IA |
+| 🌿 **C — Mixte** | On développe le clarke (compta, charges, [KPI](glossaire.md#kpi), demandes), on garde Fotostudio et le site, et on relie tout avec un hub + agent IA |
 
 ### 🔄 Une exigence commune aux trois pistes : un agent IA interchangeable
 
@@ -47,7 +47,7 @@ Les estimations reposent sur des hypothèses explicites, à affiner dans le cahi
 - **Prix des abonnements** : tarifs constatés en décembre 2026 (TTC) — Fotostudio dès 29 €/mois, Metricool offre gratuite pour 1 marque (payant au-delà, ~20 $/mois), Activepieces **gratuit en auto-hébergé** (licence MIT, sur [VPS](glossaire.md#vps) ~8 €/mois), Claude Pro ~21 €/mois, Canva ~13 €/mois (~120 €/an).
 - **Marge d'incertitude** : les durées et coûts sont donnés à **±30 %** ; les coûts annuels dépendent de l'usage réel (galerie, volume IA).
 - **Écosystème matériel** : Cécile travaille **uniquement sous Apple** (iPhone 16 Pro, Mac Studio M2) — les machines de Cécile sont des **clients** ; la solution doit être **pleinement compatible macOS / iOS**, sans dépendance à Windows.
-- **Hébergement** : le service sera rendu par un **serveur** distinct des machines de Cécile — soit un **serveur dédié à domicile** (auto-hébergé, probablement **sous Linux**) 🏠, soit des VPS. L'auto-hébergement peut remplacer les VPS (Activepieces, cœur métier, stockage des galeries) et faire économiser ~100 à 300 €/an de location ; il ne reste que l'électricité (~30 à 60 €/an), contre une maintenance, des sauvegardes et un accès distant à sécuriser soi-même.
+- **Hébergement** : le service sera rendu par un **serveur** distinct des machines de Cécile — soit un **serveur dédié à domicile** (auto-hébergé, probablement **sous Linux**) 🏠, soit des VPS. L'auto-hébergement peut remplacer les VPS (Activepieces, clarke, stockage des galeries) et faire économiser ~100 à 300 €/an de location ; il ne reste que l'électricité (~30 à 60 €/an), contre une maintenance, des sauvegardes et un accès distant à sécuriser soi-même.
 - **Site web existant** : le site WordPress est hébergé chez **OVH sur un serveur [mutualisé](glossaire.md#hebergement-mutualise)** et mis en page avec [Thrive Architect](glossaire.md#thrive-architect). Ce serveur mutualisé **ne peut pas héberger le hub ni l'outil sur mesure** (on ne contrôle ni la machine ni ses réglages) : ceux-ci auront leur propre serveur (VPS ou serveur dédié à domicile, voir ci-dessus) — d'où le poste « hébergement » des estimations. Le site, lui, reste un simple interlocuteur : il participe via son connecteur MCP, on ne touche ni à son hébergement ni à ses réglages.
 
 </details>
@@ -127,9 +127,9 @@ On développe une application qui prend **tout** en charge : [CRM](glossaire.md#
 
 ```mermaid
 flowchart LR
-    coeur["🏢 Outil unique<br/>CRM · agenda · galeries · compta · KPI<br/>+ 🤖 agent IA intégré"]
-    site["🌐 Site WordPress"] <--> coeur
-    rs["🤳👍📌 Réseaux sociaux"] <--> coeur
+    clarke["🏢 Outil unique<br/>CRM · agenda · galeries · compta · KPI<br/>+ 🤖 agent IA intégré"]
+    site["🌐 Site WordPress"] <--> clarke
+    rs["🤳👍📌 Réseaux sociaux"] <--> clarke
 ```
 
 ### 👍 Points forts
@@ -192,21 +192,21 @@ Pour une activité en **micro-entreprise** (régime de Cécile), la facturation 
 
 **Concrètement pour Cécile** : l'outil rêvé à terme… mais il faudra patienter près d'un an avant de tout avoir, et en attendant le quotidien ne change pas.
 
-## 🌿 Piste C — Mixte : cœur sur mesure + interconnexion ciblée + agent IA
+## 🌿 Piste C — Mixte : clarke sur mesure + interconnexion ciblée + agent IA
 
 ### 💡 Le principe
 
-On développe **uniquement ce que les [SaaS](glossaire.md#saas) couvrent mal** : comptabilité micro-fiscale, gestion des charges, KPI et suivi des demandes — en étendant l'outil KPI existant. Fotostudio reste pour ce qu'il fait très bien (réservations, contrats, facturation, galeries), le site WordPress reste comme vitrine. Un hub (Activepieces) et un agent IA **interchangeable** (voir l'exigence transverse 🔄) relient le tout — en s'appuyant sur les connecteurs MCP de Fotostudio et du site WordPress, et sur le flux déjà automatique Gmail → Fotostudio (chaque message client est rattaché au dossier) : les demandes du site nourrissent Fotostudio et le cœur métier, la facturation alimente la compta, les publications passent par Metricool, l'IA génère récapitulatifs, relances et contenus. Les **tâches planifiées** (envois de mails, relances, planning de travail) sont confiées au hub ⏰.
+On développe **uniquement ce que les [SaaS](glossaire.md#saas) couvrent mal** : comptabilité micro-fiscale, gestion des charges, KPI et suivi des demandes — en étendant l'outil KPI existant. Fotostudio reste pour ce qu'il fait très bien (réservations, contrats, facturation, galeries), le site WordPress reste comme vitrine. Un hub (Activepieces) et un agent IA **interchangeable** (voir l'exigence transverse 🔄) relient le tout — en s'appuyant sur les connecteurs MCP de Fotostudio et du site WordPress, et sur le flux déjà automatique Gmail → Fotostudio (chaque message client est rattaché au dossier) : les demandes du site nourrissent Fotostudio et le clarke, la facturation alimente la compta, les publications passent par Metricool, l'IA génère récapitulatifs, relances et contenus. Les **tâches planifiées** (envois de mails, relances, planning de travail) sont confiées au hub ⏰.
 
 ```mermaid
 flowchart LR
-    coeur["🏢 Cœur métier sur mesure<br/>compta · charges · KPI · demandes<br/>(socle KPI existant)"]
+    clarke["🏢 Clarke sur mesure<br/>compta · charges · KPI · demandes<br/>(socle KPI existant)"]
     hub(("🤖 Hub + agent IA"))
     site["🌐 Site"] --> hub
     hub --> foto["📋 Fotostudio<br/>RDV · contrats · factures · galeries"]
     foto --> hub
-    hub --> coeur
-    coeur --> metr["🗓️ Metricool"] --> rs["🤳👍📌 Réseaux"]
+    hub --> clarke
+    clarke --> metr["🗓️ Metricool"] --> rs["🤳👍📌 Réseaux"]
     hub --> ia["🤖 Claude"]
 ```
 
@@ -216,14 +216,14 @@ flowchart LR
 - ♻️ **Tire parti de l'existant** : socle KPI déjà développé, Fotostudio, site WordPress — les investissements sont préservés.
 - 🧱 **Livrable par étapes** : chaque étape apporte un bénéfice immédiat, pas besoin d'attendre la fin pour gagner du temps.
 - 🤖 **Automatisation forte sans dépendre d'API fragiles** : les flux critiques (compta, KPI) sont internes à l'outil.
-- 🚪 **Porte ouverte vers la piste B** : si Fotostudio ou Metricool ne conviennent plus, leurs modules peuvent être ajoutés au cœur métier plus tard.
+- 🚪 **Porte ouverte vers la piste B** : si Fotostudio ou Metricool ne conviennent plus, leurs modules peuvent être ajoutés dans clarke plus tard.
 
 ### 👎 Points faibles
 
 - 🔗 **Dépendance maintenue** envers Fotostudio et Metricool (abonnements conservés, tarifs subis).
-- 🏗️ **Architecture en trois briques** (cœur, hub, IA) plus complexe à maintenir qu'un outil unique.
-- 🔌 **Connecteurs à maintenir** : les échanges Fotostudio ↔ cœur métier s'appuieront en priorité sur le connecteur MCP de Fotostudio (à défaut : exports [CSV](glossaire.md#csv), [webhooks](glossaire.md#webhook)) — ces connecteurs doivent suivre les évolutions des outils.
-- 🔄 **Cohérence des données** à surveiller entre le cœur et Fotostudio.
+- 🏗️ **Architecture en trois briques** (clarke, hub, IA) plus complexe à maintenir qu'un outil unique.
+- 🔌 **Connecteurs à maintenir** : les échanges Fotostudio ↔ clarke s'appuieront en priorité sur le connecteur MCP de Fotostudio (à défaut : exports [CSV](glossaire.md#csv), [webhooks](glossaire.md#webhook)) — ces connecteurs doivent suivre les évolutions des outils.
+- 🔄 **Cohérence des données** à surveiller entre clarke et Fotostudio.
 
 ### 💶 Estimations
 
@@ -245,7 +245,7 @@ flowchart LR
 | Metricool (gratuit pour 1 marque, ~20 $/mois au-delà) | 0 – 250 € |
 | Activepieces auto-hébergé (gratuit, licence MIT) | 0 € |
 | API IA (selon modèle et usage — voir repli ci-dessous) | ≈ 20 – 400 € |
-| Hébergement du cœur métier (VPS) | ~100 € |
+| Hébergement de clarke (VPS) | ~100 € |
 | Canva (conservé) | ~120 € |
 | Domaine | ~15 € |
 | **Total** | **≈ 750 – 1 400 €/an** |
@@ -303,7 +303,7 @@ xychart-beta
 
 💡 **Option serveur à domicile** 🏠 : si l'hébergement se fait sur un **serveur dédié à domicile** (auto-hébergé, probablement sous Linux), retrancher ~100 à 300 €/an de location VPS sur les trois pistes (seule l'électricité ~30-60 €/an reste), en échange d'une maintenance et de sauvegardes à assumer soi-même.
 | 🤖 Automatisation du workflow | Bonne sur les flux métier (MCP), limitée réseaux sociaux | Maximale | Forte sur les flux critiques |
-| 🎯 [Source de vérité unique](glossaire.md#source-verite) | Non | Oui | Partielle (cœur + Fotostudio) |
+| 🎯 [Source de vérité unique](glossaire.md#source-verite) | Non | Oui | Partielle (clarke + Fotostudio) |
 | ⚠️ Risque de réalisation | Faible | Élevé (périmètre) | Moyen |
 | ↩️ Réversibilité / progressivité | Très bonne | Faible (tout ou rien) | Bonne (par étapes) |
 | 🔗 Dépendance aux SaaS tiers | Forte | Faible | Moyenne |

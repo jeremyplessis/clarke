@@ -2,7 +2,7 @@
 
 ## Context
 
-F01 a livré le socle : dépôt `coeur-metier/`, base SQLite conforme au schéma A.1 (table `clients` déjà créée et vide), API FastAPI sécurisée par JWT, environnements dev/recette/prod. Ce change ajoute le premier module métier : le référentiel clients, dont dépendront F03 (demandes), F04 (factures) et F15 (relance 1 an bébé, qui utilise `date_naissance`). Références : annexe A.1 (schéma `clients`), A.2 (endpoints `/clients`), A.3 (écran `/clients`), A.6 (arborescence — `app/routes/clients.py`, `app/schemas.py`, templates).
+F01 a livré le socle : dépôt `clarke/`, base SQLite conforme au schéma A.1 (table `clients` déjà créée et vide), API FastAPI sécurisée par JWT, environnements dev/recette/prod. Ce change ajoute le premier module métier : le référentiel clients, dont dépendront F03 (demandes), F04 (factures) et F15 (relance 1 an bébé, qui utilise `date_naissance`). Références : annexe A.1 (schéma `clients`), A.2 (endpoints `/clients`), A.3 (écran `/clients`), A.6 (arborescence — `app/routes/clients.py`, `app/schemas.py`, templates).
 
 ## Goals / Non-Goals
 
@@ -13,7 +13,7 @@ F01 a livré le socle : dépôt `coeur-metier/`, base SQLite conforme au schéma
 - Recherche/filtres utilisables sur un volume croissant (saisonnalité forte, pics estivaux).
 
 **Non-Goals**
-- Aucune migration de l'historique Fotostudio vers le cœur (hors périmètre v1, feuille de route migration C→B).
+- Aucune migration de l'historique Fotostudio vers clarke (hors périmètre v1, feuille de route migration C→B).
 - Pas de dédoublonnage automatique des fiches (une recherche préalable suffit au volume d'une micro-entreprise).
 - Pas d'authentification spécifique : JWT de F01 réutilisé tel quel.
 
@@ -31,13 +31,13 @@ La suppression directe d'un client ayant des demandes/factures violerait la clé
 ### Recherche par `LIKE` insensible à la casse
 Le volume d'une micro-entreprise rend superflu un index full-text. La recherche sur nom/prénom se fait en `LIKE` insensible à la casse (SQLite `COLLATE NOCASE`). **Alternative rejetée** : FTS5 SQLite (complexité injustifiée à ce stade, réversible plus tard sans changer les specs).
 
-### Écran `/clients` en HTML servi par le cœur
+### Écran `/clients` en HTML servi par clarke
 Liste + filtres + recherche + modales de création/modification, conformes à l'annexe A.3, en web responsive (Mac + iPhone). Un seul template réutilise les mêmes endpoints API que le hub — pas de logique dupliquée.
 
 ## Risks / Trade-offs
 
 - [Fiche supprimée par erreur alors que des demandes actives sont en cours] → Confirmation explicite avant suppression, message indiquant le nombre de données rattachées.
-- [Désyncronisation cœur ↔ Fotostudio (fiche modifiée d'un côté)] → Le cœur est la source de vérité pour le référentiel client ; les flows du hub (F09) mettront à jour via l'API — jamais de double référence.
+- [Désyncronisation clarke ↔ Fotostudio (fiche modifiée d'un côté)] → Le clarke est la source de vérité pour le référentiel client ; les flows du hub (F09) mettront à jour via l'API — jamais de double référence.
 - [Recherche lente quand le fichier clients dépasse quelques milliers de lignes] → Index SQLite sur `nom`, `prenom`, `type`, `source` ; FTS5 documenté comme évolution possible.
 
 ## Migration Plan

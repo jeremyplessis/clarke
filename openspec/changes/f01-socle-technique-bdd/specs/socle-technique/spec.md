@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Fondations du cœur métier de Cécile Plessis Photographe : base de données SQLite unique et sécurisée (source de vérité pour compta, charges, KPI et demandes), API REST de base avec healthcheck, authentification JWT, conteneurisation Docker avec environnements séparés et sauvegardes automatiques.
+Fondations de clarke de Cécile Plessis Photographe : base de données SQLite unique et sécurisée (source de vérité pour compta, charges, KPI et demandes), API REST de base avec healthcheck, authentification JWT, conteneurisation Docker avec environnements séparés et sauvegardes automatiques.
 
 ## ADDED Requirements
 

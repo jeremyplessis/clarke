@@ -1,6 +1,6 @@
 # Tasks — F16 : Flows F6 + F7, récap KPI hebdo et rappel chèque
 
-## 1. Cœur métier : chèques non déposés
+## 1. Clarke : chèques non déposés
 
 - [ ] 1.1 Écrire la migration ajoutant la date de dépôt en banque sur les factures (absente = non déposé) — vérification : migration appliquée en dev, valeur absente bien interprétée comme « non déposé »
 - [ ] 1.2 Implémenter la sélection des chèques en retard : factures payées par `cheque`, paiement enregistré depuis plus de 7 jours, non déposées — vérification : jeu de test (chèque J−8, chèque J−2, virement J−15, chèque déposé J−10) → seul le chèque J−8 est retourné
@@ -9,7 +9,7 @@
 
 ## 2. Flow F7 : rappel chèque
 
-- [ ] 2.1 Créer le flow `rappel-cheque` (cron quotidien 10h) : appel de la sélection du cœur → notification appli (zone alertes du tableau de bord) + mail détaillé (facture, montant, date d'encaissement, ancienneté) — vérification : avec un chèque fictif à J−8, alerte appli + mail reçus avec les bonnes informations
+- [ ] 2.1 Créer le flow `rappel-cheque` (cron quotidien 10h) : appel de la sélection de clarke → notification appli (zone alertes du tableau de bord) + mail détaillé (facture, montant, date d'encaissement, ancienneté) — vérification : avec un chèque fictif à J−8, alerte appli + mail reçus avec les bonnes informations
 - [ ] 2.2 Gérer les cas limites : aucun chèque en retard (exécution silencieuse), plusieurs chèques (tous listés) — vérification : test avec 3 chèques en retard → les 3 figurent dans l'alerte
 - [ ] 2.3 Vérifier la cessation : chèque marqué déposé → plus aucune alerte au cron suivant ; non déposé → rappel renvoyé le lendemain — vérification : deux exécutions consécutives avant/après marquage
 - [ ] 2.4 Exporter le flow dans `hub/flows/` — vérification : l'export versionné reflète le flow déployé en recette

@@ -17,18 +17,18 @@ Le système SHALL déclencher le traitement automatique à réception du webhook
 - **THEN** chacune est traitée intégralement, sans qu'aucune ne bloque les autres
 
 ### Requirement: Création ou mise à jour du client
-Le système SHALL rattacher la demande à un client du cœur métier : créer le client s'il n'existe pas, ou mettre à jour ses coordonnées s'il est déjà connu (rattachement par email).
+Le système SHALL rattacher la demande à un client de clarke : créer le client s'il n'existe pas, ou mettre à jour ses coordonnées s'il est déjà connu (rattachement par email).
 
 #### Scenario: Client inconnu
-- **WHEN** une demande provient d'un email absent du cœur métier
+- **WHEN** une demande provient d'un email absent de clarke
 - **THEN** un client est créé avec les coordonnées transmises (nom, prénom, email, téléphone si fourni, source « site »)
 
 #### Scenario: Client déjà connu
-- **WHEN** une demande provient d'un email déjà enregistré dans le cœur métier
+- **WHEN** une demande provient d'un email déjà enregistré dans clarke
 - **THEN** aucune fiche client en double n'est créée et la demande est rattachée au client existant
 
 ### Requirement: Enregistrement de la demande au statut « recue »
-Le système SHALL créer dans le cœur métier une demande liée au client, avec le canal « formulaire », le type de séance transmis et le contenu du message, au statut « recue ».
+Le système SHALL créer dans clarke une demande liée au client, avec le canal « formulaire », le type de séance transmis et le contenu du message, au statut « recue ».
 
 #### Scenario: Demande créée
 - **GIVEN** un client créé ou mis à jour à l'étape précédente
@@ -36,7 +36,7 @@ Le système SHALL créer dans le cœur métier une demande liée au client, avec
 - **THEN** la demande existe dans le suivi avec le statut « recue », le canal « formulaire », le type de séance et le contenu du message transmis
 
 #### Scenario: Demande visible dans le pipeline
-- **WHEN** Cécile ouvre l'écran `/demandes` du cœur métier après l'arrivée d'une demande du site
+- **WHEN** Cécile ouvre l'écran `/demandes` de clarke après l'arrivée d'une demande du site
 - **THEN** la nouvelle demande apparaît dans la colonne « reçue » du pipeline
 
 ### Requirement: Brouillon de réponse généré par l'agent IA
@@ -56,7 +56,7 @@ Le système SHALL faire passer la demande du statut « recue » au statut « qua
 #### Scenario: Statut mis à jour
 - **GIVEN** une demande au statut « recue » dont le brouillon vient d'être déposé dans Fotostudio
 - **WHEN** la mise à jour du statut est traitée
-- **THEN** la demande affiche le statut « qualifiee » dans le suivi du cœur métier
+- **THEN** la demande affiche le statut « qualifiee » dans le suivi de clarke
 
 ### Requirement: Demandes incomplètes gérées gracieusement
 Une demande sans email (ou avec des données insuffisantes) MUST être gérée sans interrompre le flow ni créer de données incohérentes : l'incident est tracé et signalé, et les demandes suivantes continuent d'être traitées.

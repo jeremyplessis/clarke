@@ -28,6 +28,6 @@ L'exigence transverse « agent IA interchangeable » du cahier des charges impos
 
 - **Nouveau code** : `agent-ia/` (couche d'abstraction, `config.yaml`, `prompts/`, `tools/` selon l'arborescence A.6).
 - **Hub** : les flows Activepieces appelleront cette couche (d'abord pour tester, puis réellement en F09, F15, F16).
-- **API cœur** : aucune modification — la couche consomme des données déjà exposées par les flows.
+- **API clarke** : aucune modification — la couche consomme des données déjà exposées par les flows.
 - **Dépendances FXX** : dépend de F07 ; débloque F09 (flow F1) et les flows F15/F16.
 - **Coût** : clés d'API des fournisseurs en variables d'environnement ; abonnement chat + API au token déjà budgétés (cahier des charges).

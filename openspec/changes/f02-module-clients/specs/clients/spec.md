@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Référentiel unique des clients du cœur métier : création, consultation détaillée avec historique, modification et effacement RGPD des fiches clients, avec recherche et filtres depuis l'écran `/clients`.
+Référentiel unique des clients de clarke : création, consultation détaillée avec historique, modification et effacement RGPD des fiches clients, avec recherche et filtres depuis l'écran `/clients`.
 
 ## ADDED Requirements
 

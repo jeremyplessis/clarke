@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Facturation du cœur métier : enregistrement des factures Fotostudio avec numérotation séquentielle sans trou, marquage des paiements générant automatiquement les écritures comptables (débit banque / crédit produit), et suivi depuis l'écran `/factures`.
+Facturation de clarke : enregistrement des factures Fotostudio avec numérotation séquentielle sans trou, marquage des paiements générant automatiquement les écritures comptables (débit banque / crédit produit), et suivi depuis l'écran `/factures`.
 
 ## ADDED Requirements
 

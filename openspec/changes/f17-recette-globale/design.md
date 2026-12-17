@@ -2,7 +2,7 @@
 
 ## Context
 
-F01–F16 sont implémentés et recettés individuellement : cœur métier complet (base SQLite, API REST, modules clients/demandes/factures/compta/KPI/œuvres), hub Activepieces, agent IA interchangeable, 7 flows (demande site, facture→compta, planning hebdo, alertes RDV, relance 1 an, récap KPI, rappel chèque) et tableau de bord unifié. Le SI n'a jamais été éprouvé comme un tout sur une durée longue. Références : [calendrier d'implémentation](../../../documentation/calendrier-implementation.md) (section F17), [cahier des charges](../../../documentation/cahier-des-charges.md) (critères d'acceptation Phase 4, « Documentation livrable », annexes A.1, A.5, A.6, A.7).
+F01–F16 sont implémentés et recettés individuellement : clarke complet (base SQLite, API REST, modules clients/demandes/factures/compta/KPI/œuvres), hub Activepieces, agent IA interchangeable, 7 flows (demande site, facture→compta, planning hebdo, alertes RDV, relance 1 an, récap KPI, rappel chèque) et tableau de bord unifié. Le SI n'a jamais été éprouvé comme un tout sur une durée longue. Références : [calendrier d'implémentation](../../../documentation/calendrier-implementation.md) (section F17), [cahier des charges](../../../documentation/cahier-des-charges.md) (critères d'acceptation Phase 4, « Documentation livrable », annexes A.1, A.5, A.6, A.7).
 
 ## Goals / Non-Goals
 

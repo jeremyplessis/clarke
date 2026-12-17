@@ -6,7 +6,7 @@
 - [ ] 1.2 Installer l'app iOS correspondante sur l'iPhone de Cécile et l'abonner au sujet des RDV — vérification : les pushes de test sont reçus sur l'iPhone
 - [ ] 1.3 Surveiller le service push via le healthcheck du hub — vérification : arrêt du conteneur → incident signalé
 
-## 2. Déduplication dans le cœur métier
+## 2. Déduplication dans clarke
 
 - [ ] 2.1 Écrire la migration SQLite du marqueur « RDV déjà notifié » (identifiant RDV Fotostudio unique + horodatage d'envoi effectif) — vérification : insertion d'un même identifiant deux fois → rejet par la contrainte d'unicité
 - [ ] 2.2 Implémenter l'API de notification des RDV : vérifie le marqueur, enregistre « à notifier » avant envoi, ne confirme qu'après délivrance acceptée — vérification : test automatisé — même RDV présenté deux fois → une seule notification
@@ -14,7 +14,7 @@
 
 ## 3. Flow F5 dans Activepieces
 
-- [ ] 3.1 Créer le flow `alerte-rdv` (cron toutes les 15 minutes) : lecture des RDV Fotostudio via le connecteur MCP, filtrage « commence dans moins de 60 minutes » et « statut planifié », appel de l'API du cœur — vérification : avec un RDV fictif à 30 min, la détection le retourne ; avec un RDV à 2 h, elle ne le retourne pas
+- [ ] 3.1 Créer le flow `alerte-rdv` (cron toutes les 15 minutes) : lecture des RDV Fotostudio via le connecteur MCP, filtrage « commence dans moins de 60 minutes » et « statut planifié », appel de l'API de clarke — vérification : avec un RDV fictif à 30 min, la détection le retourne ; avec un RDV à 2 h, elle ne le retourne pas
 - [ ] 3.2 Envoyer le push avec type de séance, heure, lieu et client — vérification : notification reçue sur l'iPhone avec les quatre informations
 - [ ] 3.3 Gérer proprement l'absence de RDV imminent (exécution silencieuse sans erreur) et l'indisponibilité de Fotostudio (journalisation, pas de crash) — vérification : exécution sans RDV → aucun push, aucune erreur
 - [ ] 3.4 Exporter le flow dans `hub/flows/` — vérification : l'export versionné reflète le flow déployé en recette

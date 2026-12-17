@@ -2,7 +2,7 @@
 
 ## Context
 
-F02 a livré le référentiel clients et la mécanique CRUD/validation du cœur. Ce change ajoute la table `demandes` (schéma A.1) et son pipeline. Le statut initial d'une demande entrante est `recue` ; le flow F1 (CdC A.4, séquence A.8-1) la fera passer à `qualifiee` après génération du brouillon de réponse — ce change expose donc le changement de statut comme opération API première classe, sans imposer d'ordre strict entre statuts (les demandes Instagram se qualifient avant tout devis). Références : annexe A.1 (table `demandes`), A.2 (`POST /demandes`, `PATCH /demandes/{id}`), A.3 (écran `/demandes`), A.8 (séquence 1).
+F02 a livré le référentiel clients et la mécanique CRUD/validation de clarke. Ce change ajoute la table `demandes` (schéma A.1) et son pipeline. Le statut initial d'une demande entrante est `recue` ; le flow F1 (CdC A.4, séquence A.8-1) la fera passer à `qualifiee` après génération du brouillon de réponse — ce change expose donc le changement de statut comme opération API première classe, sans imposer d'ordre strict entre statuts (les demandes Instagram se qualifient avant tout devis). Références : annexe A.1 (table `demandes`), A.2 (`POST /demandes`, `PATCH /demandes/{id}`), A.3 (écran `/demandes`), A.8 (séquence 1).
 
 ## Goals / Non-Goals
 

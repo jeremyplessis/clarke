@@ -1,7 +1,7 @@
 # Spec Delta — `hub-automatisation`
 
 ## Purpose
-Le hub d'automatisation est la brique qui relie le site WordPress, Fotostudio, le cœur métier et l'agent IA. Ce change déploie Activepieces auto-hébergé en Docker sur le serveur du projet, l'expose en HTTPS authentifié, et connecte les connecteurs MCP de Fotostudio et du site, avec des secrets exclusivement en variables d'environnement.
+Le hub d'automatisation est la brique qui relie le site WordPress, Fotostudio, le clarke et l'agent IA. Ce change déploie Activepieces auto-hébergé en Docker sur le serveur du projet, l'expose en HTTPS authentifié, et connecte les connecteurs MCP de Fotostudio et du site, avec des secrets exclusivement en variables d'environnement.
 
 ## ADDED Requirements
 
@@ -35,15 +35,15 @@ Le hub SHALL disposer d'un connecteur MCP site WordPress configuré permettant d
 - **THEN** le connecteur répond et le site reste inchangé (aucune publication effectée par le test)
 
 ### Requirement: Secrets en variables d'environnement
-Tous les secrets du hub (clés d'API des connecteurs, jeton JWT d'appel au cœur métier, identifiants) MUST être stockés en variables d'environnement et ne MUST jamais figurer en clair dans le dépôt git.
+Tous les secrets du hub (clés d'API des connecteurs, jeton JWT d'appel dans clarke, identifiants) MUST être stockés en variables d'environnement et ne MUST jamais figurer en clair dans le dépôt git.
 
 #### Scenario: Aucun secret dans le dépôt
 - **WHEN** le dépôt est inspecté après configuration du hub
 - **THEN** aucun secret n'est présent en clair ; seul un fichier d'exemple documente les variables attendues
 
-#### Scenario: Jeton JWT du cœur disponible
+#### Scenario: Jeton JWT de clarke disponible
 - **WHEN** le hub est démarré avec sa configuration complète
-- **THEN** il peut s'authentifier auprès de l'API du cœur métier grâce au jeton fourni par variable d'environnement
+- **THEN** il peut s'authentifier auprès de l'API de clarke grâce au jeton fourni par variable d'environnement
 
 ### Requirement: Erreurs de connexion traitées proprement
 Lorsqu'une authentification ou une connexion à un connecteur échoue (mauvais token, service indisponible), le hub MUST renvoyer une erreur explicite et tracer l'échec, sans s'interrompre ni corrompre sa configuration.

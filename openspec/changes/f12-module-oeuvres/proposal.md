@@ -17,7 +17,7 @@ La comptabilité artiste de Cécile repose sur un vieux fichier Excel « avec de
 
 ### New Capabilities
 
-- `oeuvres` : gestion du catalogue d'œuvres artistiques dans le cœur métier — création/modification/suppression, suivi du statut de chaque œuvre, écran dédié, et automatisation de la vente (facture de type « oeuvre » et écritures comptables générées automatiquement).
+- `oeuvres` : gestion du catalogue d'œuvres artistiques dans clarke — création/modification/suppression, suivi du statut de chaque œuvre, écran dédié, et automatisation de la vente (facture de type « oeuvre » et écritures comptables générées automatiquement).
 
 ### Modified Capabilities
 
@@ -26,7 +26,7 @@ La comptabilité artiste de Cécile repose sur un vieux fichier Excel « avec de
 ## Impact
 
 - **Nouveau code** : `app/routes/oeuvres.py`, écran `/oeuvres`, réutilisation du service factures de F04.
-- **Cœur métier** : la table `oeuvres` (créée vide en F01) devient fonctionnelle ; aucune modification des modules F02–F06.
+- **Clarke** : la table `oeuvres` (créée vide en F01) devient fonctionnelle ; aucune modification des modules F02–F06.
 - **Compta** : les ventes d'œuvres entrent dans la base unique (remplace l'Excel artiste pour le suivi des ventes) et alimentent le calcul URSSAF (F05) et les KPI (F06) au titre des factures payées.
-- **Fotostudio** : inchangé — la facturation par Fotostudio peut continuer en parallèle ; le cœur trace la vente pour la compta artiste.
+- **Fotostudio** : inchangé — la facturation par Fotostudio peut continuer en parallèle ; clarke trace la vente pour la compta artiste.
 - **Hors périmètre** : la veille automatique des opportunités d'exposition (v1 du cahier des charges, plus tard).
