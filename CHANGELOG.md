@@ -1,6 +1,6 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
-## Le 17/12/2026
+## v20261217T1631 — Le 17/12/2026
 
 🚀 **Début de la construction de clarke : F01 (socle technique + base de données sécurisée) livré et validé par Cécile.** Clarke tourne sur le Mac de Cécile en attendant le serveur, avec sa base de données, sa connexion par mot de passe et ses sauvegardes automatiques.
 
