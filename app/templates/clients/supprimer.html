@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titre %}Effacer {{ client.nom }} · Clarke{% endblock %}
+{% block contenu %}
+<div class="carte etroite" style="max-width:560px">
+  <h2>🗑️ Effacer {{ client.nom }}{% if client.prenom %} {{ client.prenom }}{% endif %} ?</h2>
+  {% set total = rattachees.demandes + rattachees.seances + rattachees.factures %}
+  {% if total %}
+  <p>Cette fiche est reliée à :</p>
+  <ul>
+    {% if rattachees.demandes %}<li>{{ rattachees.demandes }} demande(s)</li>{% endif %}
+    {% if rattachees.seances %}<li>{{ rattachees.seances }} séance(s)</li>{% endif %}
+    {% if rattachees.factures %}<li>{{ rattachees.factures }} facture(s)</li>{% endif %}
+  </ul>
+  <p>Ses coordonnées et ses messages seront effacés. Les factures et la comptabilité sont <strong>conservées</strong> (c'est une obligation légale), mais rattachées à une fiche anonyme.</p>
+  {% else %}
+  <p>Cette fiche n'est reliée à aucune demande, séance ni facture.</p>
+  {% endif %}
+  <p><strong>C'est définitif</strong> : la fiche ne pourra pas être récupérée (sauf en restaurant une sauvegarde).</p>
+  <form method="post" action="/clients/{{ client.id }}/supprimer" class="entete-page">
+    <button class="danger" type="submit">Oui, effacer définitivement</button>
+    <a class="discret" href="/clients/{{ client.id }}">Non, garder la fiche</a>
+  </form>
+</div>
+{% endblock %}

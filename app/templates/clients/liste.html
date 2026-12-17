@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titre %}Clients · Clarke{% endblock %}
+{% block contenu %}
+{% if message == "supprime" %}<div class="bandeau succes">✅ Le client a été effacé.</div>{% endif %}
+<div class="carte">
+  <div class="entete-page">
+    <h2>👥 Clients <span class="aide">({{ total }})</span></h2>
+    <div class="actions"><a class="bouton primaire" href="/clients/nouveau">+ Nouveau client</a></div>
+  </div>
+  <form class="barre" method="get" action="/clients">
+    <div class="champ">
+      <label for="q">Rechercher un nom</label>
+      <input id="q" name="q" type="search" value="{{ q }}" placeholder="Nom ou prénom…">
+    </div>
+    <div class="champ">
+      <label for="type">Type</label>
+      <select id="type" name="type">
+        <option value="">Tous les types</option>
+        {% for code, libelle in types.items() %}<option value="{{ code }}" {% if type_filtre == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="champ">
+      <label for="source">Provenance</label>
+      <select id="source" name="source">
+        <option value="">Toutes les provenances</option>
+        {% for code, libelle in sources.items() %}<option value="{{ code }}" {% if source_filtre == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+      </select>
+    </div>
+    <div><button class="secondaire" type="submit">Filtrer</button></div>
+    {% if filtres_actifs %}<div><a class="discret" href="/clients">Tout afficher</a></div>{% endif %}
+  </form>
+
+  {% if clients %}
+  <table class="liste">
+    <thead><tr><th>Nom</th><th>Type</th><th>Provenance</th><th>E-mail</th><th>Téléphone</th></tr></thead>
+    <tbody>
+      {% for c in clients %}
+      <tr>
+        <td data-titre="Nom"><a href="/clients/{{ c.id }}">{{ c.nom }}{% if c.prenom %} {{ c.prenom }}{% endif %}</a></td>
+        <td data-titre="Type">{{ types.get(c.type, c.type) }}</td>
+        <td data-titre="Provenance">{{ sources.get(c.source, "—") if c.source else "—" }}</td>
+        <td data-titre="E-mail">{{ c.email or "—" }}</td>
+        <td data-titre="Téléphone">{{ c.telephone or "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if pages > 1 %}
+  <div class="pagination">
+    {% if page > 1 %}<a class="bouton" href="/clients?{{ query_filtres }}{% if query_filtres %}&{% endif %}page={{ page - 1 }}">← Précédents</a>{% endif %}
+    <span class="aide">Page {{ page }} sur {{ pages }}</span>
+    {% if page < pages %}<a class="bouton" href="/clients?{{ query_filtres }}{% if query_filtres %}&{% endif %}page={{ page + 1 }}">Suivants →</a>{% endif %}
+  </div>
+  {% endif %}
+  {% elif filtres_actifs %}
+  <p class="vide">Aucun client ne correspond à ta recherche. <a href="/clients">Tout afficher</a></p>
+  {% else %}
+  <p class="vide">Pas encore de client. Commence par <a href="/clients/nouveau">en créer un</a> ✨</p>
+  {% endif %}
+</div>
+{% endblock %}

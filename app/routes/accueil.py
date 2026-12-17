@@ -50,7 +50,7 @@ def accueil(request: Request, reglages: Parametres = Depends(parametres), sessio
     if utilisatrice_web(request, session) is None:
         return RedirectResponse("/connexion", status_code=303)
     return request.app.state.gabarits.TemplateResponse(
-        request, "accueil.html", {**_etat(session, reglages), "message": request.query_params.get("message")}
+        request, "accueil.html", {**_etat(session, reglages), "message": request.query_params.get("message"), "onglet": "accueil"}
     )
 
 

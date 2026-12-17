@@ -1,11 +1,5 @@
 {% extends "base.html" %}
 {% block titre %}Clarke{% endblock %}
-{% block entete_droite %}
-<div class="droite">
-  <span class="pastille">{{ environnement }}</span>
-  <form method="post" action="/deconnexion"><button class="discret" type="submit">Se déconnecter</button></form>
-</div>
-{% endblock %}
 {% block contenu %}
 {% if message == "sauvegarde" %}<div class="bandeau succes">✅ Sauvegarde faite.</div>{% endif %}
 <div class="carte">
