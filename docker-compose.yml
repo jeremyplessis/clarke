@@ -1,0 +1,49 @@
+# Clarke — déploiement Docker Compose (recette et prod).
+#
+#   cp env/recette.env.example env/recette.env   # puis compléter les secrets
+#   CLARKE_ENV_FICHIER=env/recette.env docker compose up -d --build
+#
+# Services :
+#   clarke      l'application (port interne 8000)
+#   sauvegarde  copie nocturne de la base (02:00, rotation 30 j + mensuelle, rclone)
+#   proxy       Caddy : HTTPS automatique (Let's Encrypt) + redirection HTTP→HTTPS
+#
+# Le hub Activepieces (F07) aura son propre fichier : hub/docker-compose.yml.
+
+x-commun: &commun
+  build:
+    context: .
+    args:
+      CLARKE_VERSION: ${CLARKE_VERSION:-dev}
+  image: clarke:${CLARKE_VERSION:-dev}
+  env_file: ${CLARKE_ENV_FICHIER:-env/dev.env.example}
+  volumes:
+    - donnees:/donnees
+  restart: unless-stopped
+
+services:
+  clarke:
+    <<: *commun
+
+  sauvegarde:
+    <<: *commun
+    command: ["python", "-m", "outils.sauvegarde", "--boucle"]
+    depends_on: [clarke]
+    healthcheck:
+      disable: true
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    env_file: ${CLARKE_ENV_FICHIER:-env/dev.env.example}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploiement/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_donnees:/data
+    depends_on: [clarke]
+
+volumes:
+  donnees:
+  caddy_donnees:

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📘 Manuel utilisateur de Clarke — Clarke</title>
+<!-- Typographies officielles : Laviossa (titres) et Roundo (textes).
+     Substitutions web conformes à la charte : Recoleta (titres) et Red Hat Display (textes). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Palette — Charte Graphique Cécile Plessis =====
+     01. Jaune      #ECD981
+     02. Bleu       #C1D3CE
+     03. Vert clair #D1CF95
+     04. Vert       #879675
+     05. Beige      #F4F2ED
+     06. Sapin      #353F38
+  ======================================================== */
+  :root {
+    --jaune: #ECD981;
+    --bleu: #C1D3CE;
+    --vert-clair: #D1CF95;
+    --vert: #879675;
+    --beige: #F4F2ED;
+    --sapin: #353F38;
+    --blanc: #FFFFFF;
+  }
+  html { font-size: 17px; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Roundo', 'Red Hat Display', 'Segoe UI', sans-serif;
+    color: var(--sapin);
+    background-color: var(--beige);
+    background-image:
+      linear-gradient(rgba(53, 63, 56, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(53, 63, 56, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    line-height: 1.65;
+  }
+  h1, h2 { font-family: 'Laviossa', 'Recoleta', 'Red Hat Display', Georgia, serif; line-height: 1.25; }
+  .wrap { width: 85%; min-width: 0; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  header.hero {
+    background: var(--sapin);
+    color: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+  header.hero .sur-titre {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.8rem;
+    color: var(--jaune);
+    margin: 0 0 0.75rem;
+  }
+  header.hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  header.hero p { margin: 0; max-width: 42rem; color: var(--bleu); }
+
+  section {
+    background: var(--blanc);
+    border-radius: 1.25rem;
+    padding: 2rem 2.5rem;
+    margin-top: 2rem;
+    box-shadow: 0 1px 3px rgba(53,63,56,0.08);
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+  th {
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    color: var(--blanc);
+    background: var(--vert);
+    padding: 0.7rem 0.9rem;
+  }
+  td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--bleu); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--beige); }
+  td:first-child { white-space: nowrap; font-weight: 700; }
+  em { color: var(--vert); }
+
+  tr[id] { scroll-margin-top: 1.5rem; }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--vert);
+  }
+  footer .sep { color: var(--jaune); margin: 0 0.5rem; }
+
+  @media (max-width: 40rem) {
+    section { padding: 1.25rem; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+
+<style>
+  .wrap { width: max(85%, min(100%, 900px)); }
+  pre { background: #FBFBF9; border: 1px solid #D0D3C5; border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; }
+  code { font-size: .92em; }
+  details { background: #FBFBF9; border: 1px solid #D0D3C5; border-radius: 10px; padding: .6rem 1rem; margin: 1rem 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  table { border-collapse: collapse; margin: 1rem 0; }
+  th, td { border: 1px solid #D0D3C5; padding: .4rem .7rem; text-align: left; vertical-align: top; }
+  th { background: #E3E8E3; }
+  .mermaid { background: #FBFBF9; border-radius: 10px; padding: .5rem; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="sur-titre">Clarke · Cécile Plessis Photographe</p>
+    <h1>📘 Manuel utilisateur de Clarke</h1>
+  </header>
+  <section>
+<blockquote>
+<p>Le mode d'emploi de Clarke au quotidien, écrit pour Cécile. Il grandit à chaque nouvelle étape.
+📖 Un mot un peu technique qui coince ? Direction le <a href="glossaire.html">glossaire</a>.</p>
+</blockquote>
+<h2>🚀 Ouvrir Clarke</h2>
+<ol>
+<li>Dans le Finder, ouvre le dossier <strong>Clarke</strong>.</li>
+<li>Double-clique sur <strong><code>Clarke.command</code></strong>. Une fenêtre noire (le Terminal) s'ouvre : c'est normal, c'est le moteur de Clarke. <strong>Laisse-la ouverte</strong> tant que tu utilises Clarke.</li>
+<li>Après quelques secondes, ton navigateur s'ouvre tout seul sur Clarke.</li>
+</ol>
+<blockquote>
+<p>💡 La toute première fois, l'ouverture peut prendre une minute : Clarke s'installe.
+🍎 Si macOS te dit qu'il ne peut pas vérifier le développeur : fais un <strong>clic droit</strong> sur <code>Clarke.command</code> → <strong>Ouvrir</strong> → <strong>Ouvrir</strong>. Il ne le redemandera plus.</p>
+</blockquote>
+<h2>🔑 Ton mot de passe</h2>
+<ul>
+<li><strong>Première visite</strong> : Clarke te demande de choisir ton mot de passe (au moins 10 caractères), puis de le retaper.</li>
+<li><strong>Les fois suivantes</strong> : tu tapes simplement ton mot de passe.</li>
+<li>Tu restes connectée 12 heures. Le lien <strong>Se déconnecter</strong> (en haut à droite) ferme ta session.</li>
+</ul>
+<h2>🏠 La page d'accueil</h2>
+<p>Pour l'instant, elle montre que les fondations sont prêtes :</p>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Ce que tu y vois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📦 Les classeurs de la base</td>
+<td>Les 8 « classeurs » où Clarke rangera tes données (clients, demandes, factures…), chacun marqué <strong>prêt</strong></td>
+</tr>
+<tr>
+<td>💾 Sauvegardes</td>
+<td>La date de la dernière sauvegarde, et un bouton pour en faire une tout de suite</td>
+</tr>
+</tbody>
+</table>
+<h2>💾 Les sauvegardes</h2>
+<p>Tu n'as rien à faire : Clarke se sauvegarde <strong>tout seul</strong> à chaque ouverture si la dernière copie a plus d'un jour. Il garde un mois complet de copies, plus une copie par mois pour toujours. Le bouton <strong>Sauvegarder maintenant</strong> est là si tu veux être tranquille avant une grosse journée.</p>
+<h2>🛑 Fermer Clarke</h2>
+<p>Ferme la fenêtre noire du Terminal (ou appuie sur <strong>Ctrl + C</strong> dedans). Tes données restent bien au chaud.</p>
+  </section>
+  <footer>Cécile Plessis Photographe <span class="sep">•</span> Clarke</footer>
+</div>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+</script>
+
+</body>
+</html>
