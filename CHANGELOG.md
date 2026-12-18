@@ -1,5 +1,30 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
+## v20261218T0911 — Le 18/12/2026
+
+👥 **F02 (module clients) livré et validé par Cécile.** Clarke gère désormais les fiches clients : création, recherche, filtres, modification et effacement conforme au RGPD, sur ordinateur comme sur petit écran.
+
+- 📇 **Fiches clients** : nom, prénom, coordonnées, type (particulier, galerie, collectivité…), provenance, date de naissance et notes ; contrôle des champs avec messages en français (e-mail invalide, nom obligatoire).
+- 🔎 **Recherche et filtres** : recherche par nom ou prénom sans tenir compte des majuscules, filtres par type et par provenance, pagination par 25.
+- 🗂️ **Fiche détaillée** avec l'historique du client (demandes, séances, factures), prêt pour les modules suivants.
+- 🗑️ **Effacement RGPD** : confirmation obligatoire ; les données comptables (factures, écritures) sont conservées et rattachées à un client anonyme « Client effacé (RGPD) ».
+- 🔌 **API `/api/v1/clients`** protégée par jeton (liste, création, détail, modification, suppression) documentée dans `documentation/technique/api.md`.
+- 📱 **Affichage en cartes** sur écran étroit (iPhone) ; section « 👥 Tes clients » ajoutée au manuel utilisateur.
+
+<details>
+<summary>🔎 Le détail des changements de la journée (horodaté)</summary>
+
+### 09:08 · Recette F02 validée par Cécile
+
+- 7 tests métiers passés : création de 5 clients fictifs, recherche (« gar », « GAR », « zzz »), filtres type/provenance, modification d'une fiche, e-mail invalide à la création et à la modification, effacement avec annulation puis confirmation, affichage en cartes sur fenêtre étroite.
+- Implémentation réalisée la veille sur `feat/F02-module-clients` (commit `51ee44b`) : migration `0001_index_clients.sql`, `app/schemas.py`, `app/services/client_service.py`, `app/routes/clients.py`, gabarits `app/templates/clients/`, 21 tests ajoutés (46 au total, au vert).
+
+### 09:10 · Archivage du change F02
+
+- `openspec archive` → `openspec/changes/archive/2026-12-18-f02-module-clients`, spec `openspec/specs/clients` créée ; `openspec validate --specs --strict` OK (2 specs).
+
+</details>
+
 ## v20261217T1631 — Le 17/12/2026
 
 🚀 **Début de la construction de clarke : F01 (socle technique + base de données sécurisée) livré et validé par Cécile.** Clarke tourne sur le Mac de Cécile en attendant le serveur, avec sa base de données, sa connexion par mot de passe et ses sauvegardes automatiques.

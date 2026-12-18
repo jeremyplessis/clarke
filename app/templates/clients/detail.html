@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titre %}{{ client.nom }} · Clarke{% endblock %}
+{% block contenu %}
+{% if message == "cree" %}<div class="bandeau succes">✅ Client créé.</div>{% elif message == "modifie" %}<div class="bandeau succes">✅ Modifications enregistrées.</div>{% endif %}
+<p><a class="discret" href="/clients">← Tous les clients</a></p>
+<div class="carte">
+  <div class="entete-page">
+    <h2>{{ client.nom }}{% if client.prenom %} {{ client.prenom }}{% endif %}</h2>
+    <span class="pastille">{{ types.get(client.type, client.type) }}</span>
+    <div class="actions">
+      <a class="bouton" href="/clients/{{ client.id }}/modifier">✏️ Modifier</a>
+      <a class="bouton" href="/clients/{{ client.id }}/supprimer">🗑️ Effacer</a>
+    </div>
+  </div>
+  <dl class="fiche">
+    <dt>E-mail</dt><dd>{% if client.email %}<a href="mailto:{{ client.email }}">{{ client.email }}</a>{% else %}—{% endif %}</dd>
+    <dt>Téléphone</dt><dd>{% if client.telephone %}<a href="tel:{{ client.telephone }}">{{ client.telephone }}</a>{% else %}—{% endif %}</dd>
+    <dt>Provenance</dt><dd>{{ sources.get(client.source, "—") if client.source else "—" }}</dd>
+    <dt>Date de naissance</dt><dd>{% if client.date_naissance %}{{ client.date_naissance[8:10] }}/{{ client.date_naissance[5:7] }}/{{ client.date_naissance[:4] }}{% else %}—{% endif %}</dd>
+    <dt>Notes</dt><dd style="white-space: pre-line">{{ client.notes or "—" }}</dd>
+  </dl>
+</div>
+<div class="grille">
+  <div class="carte">
+    <h2>📥 Demandes</h2>
+    {% if demandes %}<ul class="verifs">{% for d in demandes %}<li>{{ d.date_demande[:10] }} · {{ d.type_seance or "type non précisé" }} · {{ d.statut }}</li>{% endfor %}</ul>
+    {% else %}<p class="aide">Aucune demande pour l'instant.</p>{% endif %}
+  </div>
+  <div class="carte">
+    <h2>📸 Séances</h2>
+    {% if seances %}<ul class="verifs">{% for s in seances %}<li>{{ (s.date_seance or "")[:10] or "date à fixer" }} · {{ s.type }} · {{ s.statut }}</li>{% endfor %}</ul>
+    {% else %}<p class="aide">Aucune séance pour l'instant.</p>{% endif %}
+  </div>
+  <div class="carte">
+    <h2>🧾 Factures</h2>
+    {% if factures %}<ul class="verifs">{% for f in factures %}<li>{{ f.numero }} · {{ "%.2f"|format(f.montant_ttc / 100) }} € · {{ f.statut }}</li>{% endfor %}</ul>
+    {% else %}<p class="aide">Aucune facture pour l'instant.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

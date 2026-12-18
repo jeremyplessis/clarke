@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titre %}{% if client %}Modifier {{ client.nom }}{% else %}Nouveau client{% endif %} · Clarke{% endblock %}
+{% macro champ(nom, libelle, type="text", obligatoire=False, aide=None, autocomplete=None) %}
+<div class="{% if erreurs.get(nom) %}erreur-champ{% endif %}">
+  <label for="{{ nom }}">{{ libelle }}{% if obligatoire %} <span class="obligatoire">*</span>{% endif %}</label>
+  <input id="{{ nom }}" name="{{ nom }}" type="{{ type }}" value="{{ valeurs.get(nom) or '' }}"{% if obligatoire %} required{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}>
+  {% if erreurs.get(nom) %}<div class="message-erreur">{{ erreurs[nom] }}</div>{% elif aide %}<div class="aide">{{ aide }}</div>{% endif %}
+</div>
+{% endmacro %}
+{% block contenu %}
+<div class="carte formulaire">
+  <div class="entete-page">
+    <h2>{% if client %}✏️ Modifier la fiche{% else %}➕ Nouveau client{% endif %}</h2>
+  </div>
+  {% if erreurs %}<div class="bandeau erreur">Quelque chose cloche dans le formulaire : regarde les champs en rouge.</div>{% endif %}
+  <form method="post" action="{% if client %}/clients/{{ client.id }}/modifier{% else %}/clients/nouveau{% endif %}" novalidate>
+    <div class="grille-champs">
+      {{ champ("nom", "Nom", obligatoire=True, autocomplete="off") }}
+      {{ champ("prenom", "Prénom", autocomplete="off") }}
+      {{ champ("email", "E-mail", type="email", autocomplete="off") }}
+      {{ champ("telephone", "Téléphone", type="tel", autocomplete="off") }}
+      <div class="{% if erreurs.get('type') %}erreur-champ{% endif %}">
+        <label for="type">Type</label>
+        <select id="type" name="type">
+          {% for code, libelle in types.items() %}<option value="{{ code }}" {% if valeurs.get('type') == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+        </select>
+        {% if erreurs.get('type') %}<div class="message-erreur">{{ erreurs.type }}</div>{% endif %}
+      </div>
+      <div class="{% if erreurs.get('source') %}erreur-champ{% endif %}">
+        <label for="source">Provenance</label>
+        <select id="source" name="source">
+          <option value="">— Je ne sais pas —</option>
+          {% for code, libelle in sources.items() %}<option value="{{ code }}" {% if valeurs.get('source') == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+        </select>
+        {% if erreurs.get('source') %}<div class="message-erreur">{{ erreurs.source }}</div>{% endif %}
+      </div>
+      {{ champ("date_naissance", "Date de naissance", type="date", aide="Par exemple celle du bébé pour une séance naissance (sert à la relance des 1 an).") }}
+    </div>
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes">{{ valeurs.get('notes') or '' }}</textarea>
+    <div class="entete-page" style="margin-top:1rem">
+      <button class="primaire" type="submit" style="margin-top:0">{% if client %}Enregistrer les modifications{% else %}Créer le client{% endif %}</button>
+      <a class="discret" href="{% if client %}/clients/{{ client.id }}{% else %}/clients{% endif %}">Annuler</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
