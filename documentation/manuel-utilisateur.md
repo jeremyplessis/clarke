@@ -27,6 +27,25 @@ Pour l'instant, elle montre que les fondations sont prêtes :
 | 📦 Les classeurs de la base | Les 8 « classeurs » où Clarke rangera tes données (clients, demandes, factures…), chacun marqué **prêt** |
 | 💾 Sauvegardes | La date de la dernière sauvegarde, et un bouton pour en faire une tout de suite |
 
+## 👥 Tes clients
+
+Clique sur **Clients** en haut de la page.
+
+| Je veux… | Comment |
+|---|---|
+| ➕ Ajouter un client | Bouton **+ Nouveau client**, remplis la fiche (seul le nom est obligatoire), puis **Créer le client** |
+| 🔎 Retrouver quelqu'un | Tape un bout du nom ou du prénom dans **Rechercher un nom**, puis **Filtrer** (majuscules ou minuscules, peu importe) |
+| 🎯 Trier par type ou provenance | Choisis un **Type** et/ou une **Provenance**, puis **Filtrer** ; **Tout afficher** remet la liste complète |
+| 👀 Voir une fiche | Clique sur le nom : coordonnées, notes, et l'historique (demandes, séances, factures) |
+| ✏️ Modifier | Sur la fiche, bouton **Modifier**, puis **Enregistrer les modifications** |
+| 🗑️ Effacer | Sur la fiche, bouton **Effacer** : Clarke te dit à quoi la fiche est reliée et te demande de confirmer |
+
+> 💡 Si une adresse e-mail est mal tapée (il manque le @, par exemple), Clarke la signale en rouge et n'enregistre rien tant que ce n'est pas corrigé.
+
+> 🔒 **Effacer, c'est pour de vrai** (c'est le « droit à l'oubli » du [RGPD](glossaire.md#rgpd)) : les coordonnées et les messages disparaissent. Les factures et la compta, elles, sont gardées sans le nom du client, parce que la loi l'impose.
+
+Sur iPhone, la liste se transforme en petites cartes faciles à lire 📱.
+
 ## 💾 Les sauvegardes
 
 Tu n'as rien à faire : Clarke se sauvegarde **tout seul** à chaque ouverture si la dernière copie a plus d'un jour. Il garde un mois complet de copies, plus une copie par mois pour toujours. Le bouton **Sauvegarder maintenant** est là si tu veux être tranquille avant une grosse journée.

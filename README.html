@@ -136,11 +136,16 @@
 <tr>
 <td>F01</td>
 <td>Socle technique : base de données, connexion sécurisée, sauvegardes</td>
-<td>🟡 en recette</td>
+<td>✅ v20261217T1631</td>
 </tr>
 <tr>
-<td>F02 → F17</td>
-<td>Clients, demandes, factures, compta, KPI, hub, agent IA…</td>
+<td>F02</td>
+<td>Module clients : fiches, recherche, filtres, effacement RGPD</td>
+<td>✅ validé</td>
+</tr>
+<tr>
+<td>F03 → F17</td>
+<td>Demandes, factures, compta, KPI, hub, agent IA…</td>
 <td>⏳ à venir</td>
 </tr>
 </tbody>
@@ -181,7 +186,7 @@ Prérequis : [uv](https://docs.astral.sh/uv/) (installé automatiquement par `Cl
 | `hub/`, `agent-ia/` | hub Activepieces (F07) et agent IA interchangeable (F08) |
 | `reprise-kpi/` | code de l'outil KPI d'origine, repris tel quel et fusionné module par module |
 
-**API** : `GET /health` (libre), `POST /api/v1/auth/jeton` (formulaire `username`/`password` → jeton JWT), puis en-tête `Authorization: Bearer <jeton>` sur tous les autres endpoints (`GET /api/v1/moi` pour vérifier). Documentation interactive : `/api/docs`.
+**API** : `GET /health` (libre), `POST /api/v1/auth/jeton` (formulaire `username`/`password` → jeton JWT), puis en-tête `Authorization: Bearer <jeton>` sur tous les autres endpoints. Détails et exemples : [documentation de l'API](documentation/technique/api.html) ; documentation interactive : `/api/docs`.
 
 </details>
 
@@ -259,7 +264,7 @@ La copie est faite avec l'API de sauvegarde de SQLite : cohérente même pendant
 <li>Mots de passe : seul un hash <strong>bcrypt</strong> est enregistré.</li>
 <li>Connexion : jeton <strong>JWT</strong> signé, valable 12 h par défaut (<code>CLARKE_DUREE_JETON_MINUTES</code>).</li>
 <li>En production : <strong>HTTPS obligatoire</strong>, toute requête HTTP est redirigée.</li>
-<li><a href="documentation/glossaire.html#rgpd">RGPD</a> : les données clients restent sur l'infrastructure de Cécile ; l'effacement d'un client arrive avec le module clients (F02).</li>
+<li><a href="documentation/glossaire.html#rgpd">RGPD</a> : les données clients restent sur l'infrastructure de Cécile ; droit à l'effacement assuré par le module clients (fiche supprimée, factures conservées sans le nom du client).</li>
 </ul>
   </section>
   <footer>Cécile Plessis Photographe <span class="sep">•</span> Clarke</footer>

@@ -15,7 +15,17 @@
     <header class="entete">
       <img src="/static/favicon.png" alt="" aria-hidden="true">
       <h1>Clarke</h1>
-      {% block entete_droite %}{% endblock %}
+      {% block navigation %}
+      {% if onglet is defined %}
+      <nav class="navigation">
+        <a href="/" {% if onglet == "accueil" %}class="actif"{% endif %}>Accueil</a>
+        <a href="/clients" {% if onglet == "clients" %}class="actif"{% endif %}>Clients</a>
+      </nav>
+      <div class="droite">
+        <form method="post" action="/deconnexion"><button class="discret" type="submit">Se déconnecter</button></form>
+      </div>
+      {% endif %}
+      {% endblock %}
     </header>
     {% block contenu %}{% endblock %}
     <footer>Clarke · version {{ version }}{% if environnement != "prod" %} · environnement {{ environnement }}{% endif %}</footer>

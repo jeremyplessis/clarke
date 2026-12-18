@@ -10,7 +10,7 @@ from fastapi.templating import Jinja2Templates
 
 from app import config
 from app.database import creer_moteur, fabrique_sessions, initialiser_base
-from app.routes import accueil, auth, sante
+from app.routes import accueil, auth, clients, sante
 from app.services import sauvegarde
 from app.version import version
 
@@ -52,6 +52,8 @@ def creer_application(reglages: config.Parametres | None = None) -> FastAPI:
     application.include_router(auth.routeur_api)
     application.include_router(auth.routeur_web)
     application.include_router(accueil.routeur)
+    application.include_router(clients.routeur_api)
+    application.include_router(clients.routeur_web)
     return application
 
 
