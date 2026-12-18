@@ -1,6 +1,6 @@
 # CHANGELOG — Projet de refonte du SI de Cécile Plessis Photographe
 
-## Le 18/12/2026
+## v20261218T0911 — Le 18/12/2026
 
 👥 **F02 (module clients) livré et validé par Cécile.** Clarke gère désormais les fiches clients : création, recherche, filtres, modification et effacement conforme au RGPD, sur ordinateur comme sur petit écran.
 
