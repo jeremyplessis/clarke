@@ -19,6 +19,7 @@
       {% if onglet is defined %}
       <nav class="navigation">
         <a href="/" {% if onglet == "accueil" %}class="actif"{% endif %}>Accueil</a>
+        <a href="/demandes" {% if onglet == "demandes" %}class="actif"{% endif %}>Demandes</a>
         <a href="/clients" {% if onglet == "clients" %}class="actif"{% endif %}>Clients</a>
       </nav>
       <div class="droite">

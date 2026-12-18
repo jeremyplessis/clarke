@@ -46,6 +46,30 @@ Clique sur **Clients** en haut de la page.
 
 Sur iPhone, la liste se transforme en petites cartes faciles à lire 📱.
 
+## 📥 Tes demandes
+
+Clique sur **Demandes** en haut de la page. Tes demandes sont rangées en **5 colonnes**, comme des post-it sur un tableau :
+
+```mermaid
+flowchart LR
+  A[📨 Reçue] --> B[🔍 Qualifiée] --> C[📄 Devis envoyé] --> D[✅ Acceptée]
+  C --> E[❌ Refusée]
+```
+
+| Je veux… | Comment |
+|---|---|
+| ➕ Noter une nouvelle demande | Bouton **+ Nouvelle demande** : choisis le client, par où c'est arrivé, le type de séance si tu le connais, colle le message, puis **Créer la demande**. Depuis la fiche d'un client, le bouton **+ Nouvelle demande** le choisit pour toi |
+| 🔀 Changer d'étape | Sur ordinateur, **fais glisser la carte** dans une autre colonne. Sur iPhone, utilise les flèches **◀ ▶** de la carte |
+| 🎯 Ne voir que certaines demandes | Choisis **Arrivée par** et/ou **Type de séance**, puis **Filtrer** ; **Tout afficher** remet tout |
+| 👀 Voir le détail | Clique sur le nom : message reçu, ta réponse, dates |
+| ✏️ Modifier ou 🗑️ supprimer | Depuis le détail, boutons **Modifier** et **Supprimer** |
+
+> 💡 Tu peux sauter des étapes : une demande peut passer directement de « Reçue » à « Refusée ».
+
+> 📅 Quand une demande passe à **Devis envoyé**, Clarke note tout seul la date de réponse.
+
+> 🧹 Pour garder le tableau léger, les demandes acceptées ou refusées depuis plus de 6 mois sont rangées. Un lien en bas de page permet de les revoir.
+
 ## 💾 Les sauvegardes
 
 Tu n'as rien à faire : Clarke se sauvegarde **tout seul** à chaque ouverture si la dernière copie a plus d'un jour. Il garde un mois complet de copies, plus une copie par mois pour toujours. Le bouton **Sauvegarder maintenant** est là si tu veux être tranquille avant une grosse journée.

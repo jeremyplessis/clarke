@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titre %}Demande de {{ d.client_nom }} · Clarke{% endblock %}
+{% block contenu %}
+{% if message == "creee" %}<div class="bandeau succes">✅ Demande créée : elle est dans la colonne « {{ statuts[d.statut] }} ».</div>{% elif message == "modifiee" %}<div class="bandeau succes">✅ Modifications enregistrées.</div>{% endif %}
+<p><a class="discret" href="/demandes">← Toutes les demandes</a></p>
+<div class="carte">
+  <div class="entete-page">
+    <h2>Demande de <a href="/clients/{{ d.client_id }}">{{ d.client_nom }}</a></h2>
+    <span class="pastille">{{ statuts.get(d.statut, d.statut) }}</span>
+    <div class="actions">
+      <a class="bouton" href="/demandes/{{ d.id }}/modifier">✏️ Modifier</a>
+      <a class="bouton" href="/demandes/{{ d.id }}/supprimer">🗑️ Supprimer</a>
+    </div>
+  </div>
+  <dl class="fiche">
+    <dt>Arrivée par</dt><dd>{{ canaux.get(d.canal, d.canal) }}</dd>
+    <dt>Type de séance</dt><dd>{{ types_seance.get(d.type_seance, "—") if d.type_seance else "—" }}</dd>
+    <dt>Reçue le</dt><dd>{{ d.date_demande|date_fr }}</dd>
+    <dt>Répondu le</dt><dd>{{ d.date_reponse|date_fr }}</dd>
+    <dt>Message reçu</dt><dd style="white-space: pre-line">{{ d.contenu_message or "—" }}</dd>
+    <dt>Ta réponse</dt><dd style="white-space: pre-line">{{ d.reponse_envoyee or "—" }}</dd>
+  </dl>
+</div>
+<div class="carte">
+  <h2>🔀 Changer d'étape</h2>
+  <form method="post" action="/demandes/{{ d.id }}/statut" class="barre">
+    <input type="hidden" name="retour" value="/demandes/{{ d.id }}">
+    <div class="champ">
+      <label for="statut">Étape</label>
+      <select id="statut" name="statut">
+        {% for code, libelle in statuts.items() %}<option value="{{ code }}" {% if d.statut == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="secondaire" type="submit">Changer</button>
+  </form>
+</div>
+{% endblock %}

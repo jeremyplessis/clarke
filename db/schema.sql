@@ -146,6 +146,11 @@ CREATE INDEX IF NOT EXISTS idx_clients_prenom ON clients(prenom COLLATE NOCASE);
 CREATE INDEX IF NOT EXISTS idx_clients_type ON clients(type);
 CREATE INDEX IF NOT EXISTS idx_clients_source ON clients(source);
 CREATE INDEX IF NOT EXISTS idx_demandes_client ON demandes(client_id);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_demandes_metier
+    ON demandes(client_id, canal, date_demande, COALESCE(contenu_message, ''));
+CREATE INDEX IF NOT EXISTS idx_demandes_statut ON demandes(statut);
+CREATE INDEX IF NOT EXISTS idx_demandes_canal ON demandes(canal);
+CREATE INDEX IF NOT EXISTS idx_demandes_type ON demandes(type_seance);
 CREATE INDEX IF NOT EXISTS idx_seances_client ON seances(client_id);
 CREATE INDEX IF NOT EXISTS idx_factures_client ON factures(client_id);
 CREATE INDEX IF NOT EXISTS idx_ecritures_facture ON ecritures(facture_id);

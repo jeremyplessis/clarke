@@ -79,3 +79,57 @@ curl -s -X DELETE -H "Authorization: Bearer $JETON" http://127.0.0.1:8420/api/v1
 - La fiche anonyme n'apparaît jamais dans la liste des clients.
 
 </details>
+
+## 📥 Demandes (F03)
+
+| Méthode | Adresse | Rôle | Réponses |
+|---|---|---|---|
+| `GET` | `/demandes?canal=&type_seance=&statut=&client_id=&page=&par_page=` | Liste paginée (50 par page), plus récentes d'abord, filtres combinables | `200`, `422` |
+| `POST` | `/demandes` | Créer une demande (statut initial `recue`) | `201`, `409`, `422` |
+| `GET` | `/demandes/{id}` | Détail d'une demande | `200`, `404` |
+| `PATCH` | `/demandes/{id}` | Modifier (statut, réponse, dates…) ; seuls les champs envoyés changent | `200`, `404`, `409`, `422` |
+| `DELETE` | `/demandes/{id}` | Supprimer | `204`, `404` |
+
+Valeurs autorisées : `canal` ∈ `formulaire`, `instagram`, `whatsapp`, `telephone` · `type_seance` ∈ `famille`, `naissance`, `grossesse`, `mariage`, `identite`, `oeuvre` · `statut` ∈ `recue`, `qualifiee`, `devis_envoye`, `acceptee`, `refusee` (ordre libre) · dates `AAAA-MM-JJ` ou `AAAA-MM-JJTHH:MM:SS`.
+
+Règles :
+- `client_id` est **obligatoire** et doit désigner un client existant, sinon `422`.
+- `date_demande` absente → horodatage du serveur.
+- Passage à `devis_envoye` sans `date_reponse` → `date_reponse` horodatée par le serveur.
+- **Anti-doublon** (pour le hub, flow F09) : une demande identique (même client, canal, `date_demande` et message) répond `409` avec l'identifiant de la demande existante, sans rien créer. Un webhook rejoué est donc sans danger : il suffit de traiter `409` comme un succès.
+
+```bash
+# Créer une demande venue du formulaire du site
+curl -s -H "Authorization: Bearer $JETON" -H "Content-Type: application/json" \
+     -d '{"client_id":1,"canal":"formulaire","type_seance":"naissance","date_demande":"2026-12-18T09:30:00","contenu_message":"Bonjour, bébé prévu en mars"}' \
+     http://127.0.0.1:8420/api/v1/demandes
+# {"id":1,"client_id":1,"client_nom":"Emma Garcia","canal":"formulaire","type_seance":"naissance","statut":"recue",...}
+
+# Même appel rejoué → 409
+# {"detail":"Cette demande est déjà enregistrée.","demande_id":1}
+
+# Faire avancer dans le pipeline
+curl -s -X PATCH -H "Authorization: Bearer $JETON" -H "Content-Type: application/json" \
+     -d '{"statut":"devis_envoye"}' http://127.0.0.1:8420/api/v1/demandes/1
+# {...,"statut":"devis_envoye","date_reponse":"2026-12-18T09:45:12",...}
+
+# Les demandes Instagram de type mariage
+curl -s -H "Authorization: Bearer $JETON" "http://127.0.0.1:8420/api/v1/demandes?canal=instagram&type_seance=mariage"
+
+# Client inexistant → 422
+curl -s -H "Authorization: Bearer $JETON" -H "Content-Type: application/json" \
+     -d '{"client_id":999,"canal":"formulaire"}' http://127.0.0.1:8420/api/v1/demandes
+# {"detail":[{"loc":["body","client_id"],"msg":"Le client indiqué n'existe pas.","type":"client_inexistant"}]}
+```
+
+<details>
+<summary>🔎 Pour les curieux · l'écran pipeline</summary>
+
+- L'écran `/demandes` (connexion par cookie) range les demandes en 5 colonnes, une par statut.
+- Le glisser-déposer appelle `POST /demandes/{id}/statut` en JSON (`{"statut": "..."}`) ; si le serveur refuse, la carte revient à sa place et un message s'affiche.
+- Sur iPhone, des boutons ◀ ▶ envoient le même changement par formulaire classique.
+- Les demandes acceptées ou refusées depuis plus de 6 mois sont masquées par défaut (`?tout=1` pour les voir).
+- L'unicité est aussi garantie par la base : index unique `ux_demandes_metier` (migration `0002_demandes_unicite.sql`).
+
+</details>
+

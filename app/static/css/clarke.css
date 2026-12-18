@@ -107,6 +107,33 @@ dl.fiche dd { margin: 0; }
 .message-erreur { color: #8A3B2E; font-size: .85rem; margin-top: .25rem; }
 .obligatoire { color: #8A3B2E; }
 
+/* --- Pipeline des demandes (F03) --- */
+.pipeline { display: grid; grid-template-columns: repeat(5, minmax(190px, 1fr)); gap: .8rem; overflow-x: auto; padding-bottom: .5rem; }
+.colonne { background: #EFE7C4; border-radius: 12px; padding: .6rem; min-height: 12rem; border: 2px dashed transparent; transition: border-color .15s, background .15s; }
+.colonne.survol { border-color: var(--sapin); background: #E6DCB0; }
+.colonne h3 { font-family: "Fraunces", Georgia, serif; font-size: 1rem; margin: .2rem .2rem .6rem; display: flex; justify-content: space-between; align-items: center; }
+.colonne .compteur { font-family: "Red Hat Display", sans-serif; font-size: .8rem; background: var(--carte); border-radius: 99px; padding: 0 .5rem; }
+.carte-demande { background: #fff; border: 1px solid var(--bord-clair); border-radius: 10px; padding: .55rem .65rem; margin-bottom: .55rem; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.carte-demande.en-deplacement { opacity: .45; }
+.carte-demande .titre { display: block; font-weight: 700; color: var(--sapin); text-decoration: none; margin-bottom: .3rem; }
+.carte-demande .titre:hover { text-decoration: underline; }
+.carte-demande .infos { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .25rem; }
+.carte-demande .pastille.type { background: #F3E3A2; }
+.carte-demande .fleches { display: none; gap: .4rem; justify-content: flex-end; margin-top: .4rem; }
+.carte-demande .fleches form { margin: 0; }
+button.secondaire.petit { padding: .3rem .8rem; }
+.vide-colonne { color: var(--sapin-doux); font-size: .85rem; text-align: center; margin: 1.5rem 0; }
+.astuce-mobile { display: none; }
+@media (hover: none), (max-width: 900px) {
+  .carte-demande .fleches { display: flex; }
+  .astuce-mobile { display: block; }
+  .astuce-ordi { display: none; }
+}
+@media (max-width: 900px) {
+  .pipeline { grid-template-columns: 1fr; overflow-x: visible; }
+  .colonne { min-height: 0; }
+}
+
 /* --- iPhone : la table devient une liste de cartes --- */
 @media (max-width: 640px) {
   nav.navigation { margin-left: 0; order: 3; width: 100%; }

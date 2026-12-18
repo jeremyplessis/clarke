@@ -34,7 +34,7 @@ clarke = "app.main:lancer"
 packages = ["app", "app.routes", "app.services", "outils"]
 
 [tool.setuptools.package-data]
-app = ["templates/*.html", "templates/*/*.html", "static/*.png", "static/css/*.css"]
+app = ["templates/*.html", "templates/*/*.html", "static/*.png", "static/css/*.css", "static/js/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

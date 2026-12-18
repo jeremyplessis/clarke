@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session
 from app.dependances import session_bdd, utilisatrice_api, utilisatrice_web
 from app.schemas import (
     LIBELLES_SOURCE,
+    LIBELLES_STATUT,
+    LIBELLES_TYPE_SEANCE,
     LIBELLES_TYPE,
     Client,
     ClientCreation,
@@ -94,7 +96,8 @@ def _erreurs_par_champ(erreur: ValidationError) -> dict[str, str]:
 
 
 def _contexte_commun() -> dict:
-    return {"types": LIBELLES_TYPE, "sources": LIBELLES_SOURCE, "onglet": "clients"}
+    return {"types": LIBELLES_TYPE, "sources": LIBELLES_SOURCE, "onglet": "clients",
+            "types_seance": LIBELLES_TYPE_SEANCE, "statuts": LIBELLES_STATUT}
 
 
 def _page(request: Request, gabarit: str, contexte: dict, status_code: int = 200):

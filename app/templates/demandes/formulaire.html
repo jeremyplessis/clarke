@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block titre %}{% if demande %}Modifier la demande{% else %}Nouvelle demande{% endif %} · Clarke{% endblock %}
+{% macro liste(nom, libelle, options, vide=None, obligatoire=False) %}
+<div class="{% if erreurs.get(nom) %}erreur-champ{% endif %}">
+  <label for="{{ nom }}">{{ libelle }}{% if obligatoire %} <span class="obligatoire">*</span>{% endif %}</label>
+  <select id="{{ nom }}" name="{{ nom }}">
+    {% if vide %}<option value="">{{ vide }}</option>{% endif %}
+    {% for code, texte in options %}<option value="{{ code }}" {% if valeurs.get(nom)|string == code|string %}selected{% endif %}>{{ texte }}</option>{% endfor %}
+  </select>
+  {% if erreurs.get(nom) %}<div class="message-erreur">{{ erreurs[nom] }}</div>{% endif %}
+</div>
+{% endmacro %}
+{% macro date(nom, libelle, obligatoire=False, aide=None) %}
+<div class="{% if erreurs.get(nom) %}erreur-champ{% endif %}">
+  <label for="{{ nom }}">{{ libelle }}{% if obligatoire %} <span class="obligatoire">*</span>{% endif %}</label>
+  <input id="{{ nom }}" name="{{ nom }}" type="date" value="{{ valeurs.get(nom) or '' }}">
+  {% if erreurs.get(nom) %}<div class="message-erreur">{{ erreurs[nom] }}</div>{% elif aide %}<div class="aide">{{ aide }}</div>{% endif %}
+</div>
+{% endmacro %}
+{% block contenu %}
+<div class="carte formulaire">
+  <div class="entete-page">
+    <h2>{% if demande %}✏️ Modifier la demande{% else %}➕ Nouvelle demande{% endif %}</h2>
+  </div>
+  {% if erreurs.get("formulaire") %}<div class="bandeau erreur">{{ erreurs.formulaire }}</div>
+  {% elif erreurs %}<div class="bandeau erreur">Quelque chose cloche dans le formulaire : regarde les champs en rouge.</div>{% endif %}
+  {% if not clients %}
+  <div class="bandeau erreur">Il faut d'abord créer la fiche du client. <a href="/clients/nouveau">➕ Créer un client</a></div>
+  {% endif %}
+  <form method="post" action="{% if demande %}/demandes/{{ demande.id }}/modifier{% else %}/demandes/nouvelle{% endif %}" novalidate>
+    <div class="grille-champs">
+      <div>
+        {{ liste("client_id", "Client", clients, vide="— Choisis dans la liste —", obligatoire=True) }}
+        <div class="aide">Pas encore dans la liste ? <a class="discret" href="/clients/nouveau">Créer sa fiche</a></div>
+      </div>
+      {{ liste("canal", "Arrivée par", canaux.items(), vide="— Choisis —", obligatoire=True) }}
+      {{ liste("type_seance", "Type de séance", types_seance.items(), vide="— Pas encore précisé —") }}
+      {{ liste("statut", "Étape", statuts.items()) }}
+      {{ date("date_demande", "Reçue le", obligatoire=True) }}
+      {% if demande %}{{ date("date_reponse", "Répondu le", aide="Remplie toute seule au passage à « Devis envoyé ».") }}{% endif %}
+    </div>
+    <label for="contenu_message">Message reçu</label>
+    <textarea id="contenu_message" name="contenu_message" placeholder="Colle ici le message de la personne (facultatif)">{{ valeurs.get('contenu_message') or '' }}</textarea>
+    {% if erreurs.get('contenu_message') %}<div class="message-erreur">{{ erreurs.contenu_message }}</div>{% endif %}
+    {% if demande %}
+    <label for="reponse_envoyee">Ta réponse</label>
+    <textarea id="reponse_envoyee" name="reponse_envoyee" placeholder="Ce que tu as répondu (facultatif)">{{ valeurs.get('reponse_envoyee') or '' }}</textarea>
+    {% endif %}
+    <div class="entete-page" style="margin-top:1rem">
+      <button class="primaire" type="submit" style="margin-top:0">{% if demande %}Enregistrer les modifications{% else %}Créer la demande{% endif %}</button>
+      <a class="discret" href="{% if demande %}/demandes/{{ demande.id }}{% else %}/demandes{% endif %}">Annuler</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

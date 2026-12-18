@@ -16,15 +16,16 @@
     <dt>E-mail</dt><dd>{% if client.email %}<a href="mailto:{{ client.email }}">{{ client.email }}</a>{% else %}—{% endif %}</dd>
     <dt>Téléphone</dt><dd>{% if client.telephone %}<a href="tel:{{ client.telephone }}">{{ client.telephone }}</a>{% else %}—{% endif %}</dd>
     <dt>Provenance</dt><dd>{{ sources.get(client.source, "—") if client.source else "—" }}</dd>
-    <dt>Date de naissance</dt><dd>{% if client.date_naissance %}{{ client.date_naissance[8:10] }}/{{ client.date_naissance[5:7] }}/{{ client.date_naissance[:4] }}{% else %}—{% endif %}</dd>
+    <dt>Date de naissance</dt><dd>{{ client.date_naissance|date_fr }}</dd>
     <dt>Notes</dt><dd style="white-space: pre-line">{{ client.notes or "—" }}</dd>
   </dl>
 </div>
 <div class="grille">
   <div class="carte">
     <h2>📥 Demandes</h2>
-    {% if demandes %}<ul class="verifs">{% for d in demandes %}<li>{{ d.date_demande[:10] }} · {{ d.type_seance or "type non précisé" }} · {{ d.statut }}</li>{% endfor %}</ul>
+    {% if demandes %}<ul class="verifs">{% for d in demandes %}<li><a href="/demandes/{{ d.id }}">{{ d.date_demande|date_fr }}</a> · {{ types_seance.get(d.type_seance, "type non précisé") }} · {{ statuts.get(d.statut, d.statut) }}</li>{% endfor %}</ul>
     {% else %}<p class="aide">Aucune demande pour l'instant.</p>{% endif %}
+    <p><a class="bouton" href="/demandes/nouvelle?client_id={{ client.id }}">➕ Nouvelle demande</a></p>
   </div>
   <div class="carte">
     <h2>📸 Séances</h2>

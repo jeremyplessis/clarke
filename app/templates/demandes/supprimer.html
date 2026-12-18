@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titre %}Supprimer la demande · Clarke{% endblock %}
+{% block contenu %}
+<div class="carte etroite">
+  <h2>🗑️ Supprimer cette demande ?</h2>
+  <p>Demande de <strong>{{ d.client_nom }}</strong>, reçue le {{ d.date_demande|date_fr }} ({{ canaux.get(d.canal, d.canal) }}).</p>
+  <p>⚠️ C'est <strong>définitif</strong>. La fiche du client, elle, est conservée.</p>
+  <form method="post" action="/demandes/{{ d.id }}/supprimer">
+    <div class="entete-page">
+      <button class="danger" type="submit">Oui, supprimer définitivement</button>
+      <a class="bouton" href="/demandes/{{ d.id }}">Non, garder la demande</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

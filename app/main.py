@@ -10,7 +10,7 @@ from fastapi.templating import Jinja2Templates
 
 from app import config
 from app.database import creer_moteur, fabrique_sessions, initialiser_base
-from app.routes import accueil, auth, clients, sante
+from app.routes import accueil, auth, clients, demandes, sante
 from app.services import sauvegarde
 from app.version import version
 
@@ -27,6 +27,16 @@ def _sauvegarde_au_demarrage(reglages: config.Parametres) -> None:
         sauvegarde.sauvegarde_complete(reglages.chemin_base, reglages.dossier_sauvegardes)
 
 
+def date_fr(valeur) -> str:
+    """« 2026-12-18T09:10:00 » → « 18/12/2026 » (gabarits)."""
+    if not valeur:
+        return "—"
+    texte = str(valeur)
+    if len(texte) < 10:
+        return texte
+    return f"{texte[8:10]}/{texte[5:7]}/{texte[:4]}"
+
+
 def creer_application(reglages: config.Parametres | None = None) -> FastAPI:
     reglages = reglages or config.charger()
     initialiser_base(reglages.chemin_base)
@@ -38,6 +48,7 @@ def creer_application(reglages: config.Parametres | None = None) -> FastAPI:
     application.state.gabarits = Jinja2Templates(directory=DOSSIER_APP / "templates")
     application.state.gabarits.env.globals["version"] = version()
     application.state.gabarits.env.globals["environnement"] = reglages.environnement
+    application.state.gabarits.env.filters["date_fr"] = date_fr
 
     if reglages.https_obligatoire:
         @application.middleware("http")
@@ -54,6 +65,8 @@ def creer_application(reglages: config.Parametres | None = None) -> FastAPI:
     application.include_router(accueil.routeur)
     application.include_router(clients.routeur_api)
     application.include_router(clients.routeur_web)
+    application.include_router(demandes.routeur_api)
+    application.include_router(demandes.routeur_web)
     return application
 
 

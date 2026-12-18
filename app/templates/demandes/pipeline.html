@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block titre %}Demandes · Clarke{% endblock %}
+{% block contenu %}
+{% if message == "supprimee" %}<div class="bandeau succes">✅ La demande a été supprimée.</div>{% endif %}
+<div id="message-pipeline" class="bandeau erreur" hidden role="alert"></div>
+<div class="carte">
+  <div class="entete-page">
+    <h2>📥 Demandes <span class="aide">({{ total }})</span></h2>
+    <div class="actions"><a class="bouton primaire" href="/demandes/nouvelle">➕ Nouvelle demande</a></div>
+  </div>
+  <form class="barre" method="get" action="/demandes">
+    <div class="champ">
+      <label for="canal">Arrivée par</label>
+      <select id="canal" name="canal">
+        <option value="">Tous les canaux</option>
+        {% for code, libelle in canaux.items() %}<option value="{{ code }}" {% if canal_filtre == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="champ">
+      <label for="type_seance">Type de séance</label>
+      <select id="type_seance" name="type_seance">
+        <option value="">Tous les types</option>
+        {% for code, libelle in types_seance.items() %}<option value="{{ code }}" {% if type_filtre == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+      </select>
+    </div>
+    {% if tout %}<input type="hidden" name="tout" value="1">{% endif %}
+    <button class="secondaire" type="submit">Filtrer</button>
+    {% if filtres_actifs %}<a class="discret" href="/demandes{% if tout %}?tout=1{% endif %}">Tout afficher</a>{% endif %}
+  </form>
+  <p class="aide astuce-ordi">💡 Fais glisser une carte d'une colonne à l'autre pour changer son étape.</p>
+  <p class="aide astuce-mobile">💡 Utilise les flèches ◀ ▶ d'une carte pour changer son étape.</p>
+</div>
+
+<div class="pipeline" id="pipeline">
+  {% for statut, libelle in statuts.items() %}
+  {% set rang = loop.index0 %}
+  <section class="colonne" data-statut="{{ statut }}" aria-label="{{ libelle }}">
+    <h3>{{ libelle }} <span class="compteur">{{ colonnes[statut]|length }}</span></h3>
+    <div class="cartes">
+      {% for ligne in colonnes[statut] %}{% set d = ligne.demande %}
+      <article class="carte-demande" draggable="true" data-id="{{ d.id }}" data-statut="{{ d.statut }}">
+        <a class="titre" href="/demandes/{{ d.id }}">{{ ligne.client_nom }}</a>
+        <div class="infos">
+          <span class="pastille">{{ canaux.get(d.canal, d.canal) }}</span>
+          {% if d.type_seance %}<span class="pastille type">{{ types_seance.get(d.type_seance) }}</span>{% endif %}
+        </div>
+        <div class="aide">Reçue le {{ d.date_demande|date_fr }}</div>
+        <div class="fleches">
+          {% if rang > 0 %}
+          <form method="post" action="/demandes/{{ d.id }}/statut">
+            <input type="hidden" name="statut" value="{{ ordre_statuts[rang - 1] }}">
+            <input type="hidden" name="retour" value="{{ retour }}">
+            <button class="secondaire petit" type="submit" title="Reculer vers « {{ statuts[ordre_statuts[rang - 1]] }} »" aria-label="Reculer vers {{ statuts[ordre_statuts[rang - 1]] }}">◀</button>
+          </form>
+          {% endif %}
+          {% if rang < ordre_statuts|length - 1 %}
+          <form method="post" action="/demandes/{{ d.id }}/statut">
+            <input type="hidden" name="statut" value="{{ ordre_statuts[rang + 1] }}">
+            <input type="hidden" name="retour" value="{{ retour }}">
+            <button class="secondaire petit" type="submit" title="Avancer vers « {{ statuts[ordre_statuts[rang + 1]] }} »" aria-label="Avancer vers {{ statuts[ordre_statuts[rang + 1]] }}">▶</button>
+          </form>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+      <p class="vide-colonne" {% if colonnes[statut] %}hidden{% endif %}>Aucune demande</p>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% if masquees and not tout %}
+<p class="aide" style="text-align:center">{{ masquees }} demande{{ "s" if masquees > 1 }} acceptée{{ "s" if masquees > 1 }} ou refusée{{ "s" if masquees > 1 }} de plus de 6 mois {{ "sont masquées" if masquees > 1 else "est masquée" }}. <a class="discret" href="/demandes?{{ query_filtres }}{% if query_filtres %}&amp;{% endif %}tout=1">Les afficher</a></p>
+{% elif tout %}
+<p class="aide" style="text-align:center"><a class="discret" href="/demandes{% if query_filtres %}?{{ query_filtres }}{% endif %}">Masquer les demandes closes de plus de 6 mois</a></p>
+{% endif %}
+<script src="/static/js/pipeline.js" defer></script>
+{% endblock %}

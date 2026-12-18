@@ -211,6 +211,79 @@ curl -s -X DELETE -H &quot;Authorization: Bearer $JETON&quot; http://127.0.0.1:8
 - La fiche anonyme n'apparaît jamais dans la liste des clients.
 
 </details>
+
+<h2>📥 Demandes (F03)</h2>
+<table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Adresse</th>
+<th>Rôle</th>
+<th>Réponses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/demandes?canal=&amp;type_seance=&amp;statut=&amp;client_id=&amp;page=&amp;par_page=</code></td>
+<td>Liste paginée (50 par page), plus récentes d'abord, filtres combinables</td>
+<td><code>200</code>, <code>422</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/demandes</code></td>
+<td>Créer une demande (statut initial <code>recue</code>)</td>
+<td><code>201</code>, <code>409</code>, <code>422</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/demandes/{id}</code></td>
+<td>Détail d'une demande</td>
+<td><code>200</code>, <code>404</code></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/demandes/{id}</code></td>
+<td>Modifier (statut, réponse, dates…) ; seuls les champs envoyés changent</td>
+<td><code>200</code>, <code>404</code>, <code>409</code>, <code>422</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/demandes/{id}</code></td>
+<td>Supprimer</td>
+<td><code>204</code>, <code>404</code></td>
+</tr>
+</tbody>
+</table>
+<p>Valeurs autorisées : <code>canal</code> ∈ <code>formulaire</code>, <code>instagram</code>, <code>whatsapp</code>, <code>telephone</code> · <code>type_seance</code> ∈ <code>famille</code>, <code>naissance</code>, <code>grossesse</code>, <code>mariage</code>, <code>identite</code>, <code>oeuvre</code> · <code>statut</code> ∈ <code>recue</code>, <code>qualifiee</code>, <code>devis_envoye</code>, <code>acceptee</code>, <code>refusee</code> (ordre libre) · dates <code>AAAA-MM-JJ</code> ou <code>AAAA-MM-JJTHH:MM:SS</code>.</p>
+<p>Règles :
+- <code>client_id</code> est <strong>obligatoire</strong> et doit désigner un client existant, sinon <code>422</code>.
+- <code>date_demande</code> absente → horodatage du serveur.
+- Passage à <code>devis_envoye</code> sans <code>date_reponse</code> → <code>date_reponse</code> horodatée par le serveur.
+- <strong>Anti-doublon</strong> (pour le hub, flow F09) : une demande identique (même client, canal, <code>date_demande</code> et message) répond <code>409</code> avec l'identifiant de la demande existante, sans rien créer. Un webhook rejoué est donc sans danger : il suffit de traiter <code>409</code> comme un succès.</p>
+<pre><code class="language-bash">curl -s -H &quot;Authorization: Bearer $JETON&quot; -H &quot;Content-Type: application/json&quot; \
+     -d '{&quot;client_id&quot;:1,&quot;canal&quot;:&quot;formulaire&quot;,&quot;type_seance&quot;:&quot;naissance&quot;,&quot;date_demande&quot;:&quot;2026-12-18T09:30:00&quot;,&quot;contenu_message&quot;:&quot;Bonjour, bébé prévu en mars&quot;}' \
+     http://127.0.0.1:8420/api/v1/demandes
+
+
+curl -s -X PATCH -H &quot;Authorization: Bearer $JETON&quot; -H &quot;Content-Type: application/json&quot; \
+     -d '{&quot;statut&quot;:&quot;devis_envoye&quot;}' http://127.0.0.1:8420/api/v1/demandes/1
+
+curl -s -H &quot;Authorization: Bearer $JETON&quot; &quot;http://127.0.0.1:8420/api/v1/demandes?canal=instagram&amp;type_seance=mariage&quot;
+
+curl -s -H &quot;Authorization: Bearer $JETON&quot; -H &quot;Content-Type: application/json&quot; \
+     -d '{&quot;client_id&quot;:999,&quot;canal&quot;:&quot;formulaire&quot;}' http://127.0.0.1:8420/api/v1/demandes
+</code></pre>
+<details>
+<summary>🔎 Pour les curieux · l'écran pipeline</summary>
+
+- L'écran `/demandes` (connexion par cookie) range les demandes en 5 colonnes, une par statut.
+- Le glisser-déposer appelle `POST /demandes/{id}/statut` en JSON (`{"statut": "..."}`) ; si le serveur refuse, la carte revient à sa place et un message s'affiche.
+- Sur iPhone, des boutons ◀ ▶ envoient le même changement par formulaire classique.
+- Les demandes acceptées ou refusées depuis plus de 6 mois sont masquées par défaut (`?tout=1` pour les voir).
+- L'unicité est aussi garantie par la base : index unique `ux_demandes_metier` (migration `0002_demandes_unicite.sql`).
+
+</details>
   </section>
   <footer>Cécile Plessis Photographe <span class="sep">•</span> Clarke</footer>
 </div>
