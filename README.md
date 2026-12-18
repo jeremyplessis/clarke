@@ -9,7 +9,7 @@ L'outil sur mesure de **Cécile Plessis Photographe** : compta, charges, [KPI](d
 | Étape | Contenu | État |
 |---|---|---|
 | F01 | Socle technique : base de données, connexion sécurisée, sauvegardes | ✅ v20261217T1631 |
-| F02 | Module clients : fiches, recherche, filtres, effacement RGPD | 🟡 en recette |
+| F02 | Module clients : fiches, recherche, filtres, effacement RGPD | ✅ validé |
 | F03 → F17 | Demandes, factures, compta, KPI, hub, agent IA… | ⏳ à venir |
 
 ## 🚀 Lancer Clarke sur le Mac de Cécile
